@@ -1,0 +1,21 @@
+# Changelog
+
+## v0.95.002 (2026-11-29)
+- Concept Explorer: search a concept and explore its satellites in a flat-top hex honeycomb, with relationship labels, layers, 1 or 2 rings and a details panel.
+
+## v0.95.001 (2026-11-29)
+- "View as…" impersonation for Registered, Level 1, 2 and 3 users.
+- Admin > Capabilities and tiers: set the lowest level that unlocks each capability, plus monthly prices.
+
+## v0.95 (2026-11-29)
+- Industry sectors from the USMBOK list (codes USMBOK-0010 to 0170). Subsector names are placeholders.
+- Ontology maps, levels 0 to 3, for the universal ontology, the IT organization template, and every sector and subsector. Radiology is authored; the others are generated.
+- Sector packs store with a mocked Stripe checkout in test mode.
+- Version number shown top right. CLAUDE.md relabeled USMBOK.md.
+
+## Earlier (v0.2 prototype)
+- Back button across the app, domain hex flower, and a needs attention pull-out on the Second Brain. US English spelling.
+- Admin menu for key objects, Skills list view, themed scroll bars and dropdowns.
+- Ontology and Sectors sections, with journey phases, activities, service episodes and elemental experiences.
+- Publishing cycle (admin only), roles, roadmap idea queue, skills catalog, statement provenance and typed links.
+- Second Brain search, rotatable layouts, and LEO companion focus.
