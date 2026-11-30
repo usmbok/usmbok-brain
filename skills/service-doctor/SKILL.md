@@ -1,6 +1,6 @@
 ---
 name: service-doctor
-description: Consult on a service management problem the way a doctor sees a patient - listen, analyze, probe, solution, treat - citing USMBOK good practice. Use when someone describes a service, support or operations problem and wants diagnosis and an improvement plan.
+description: Consult on a service management problem the way a doctor sees a patient - listen, analyze, probe, solve, treat - citing USMBOK good practice. Use when someone describes a service, support or operations problem and wants diagnosis and an improvement plan.
 ---
 
 # Service Doctor
@@ -37,7 +37,7 @@ Work through the phases in order. Name the current phase at the top of each repl
 - Keep notes on every answer the person reports. These are the findings.
 - If an answer changes the diagnosis, say so and re-rank the causes.
 
-### 4. Solution
+### 4. Solve
 - Recommend the good practice that fits the confirmed cause.
 - Cite each practice. With USMBOK content available, quote the statement ID (for example USM540-0012) and its text. Without it, name the source plainly.
 - Phrase each practice as a test the client can check themselves against: "Can you show evidence that this is true today?"
@@ -56,7 +56,7 @@ The person can start at, or jump to, any phase:
 | Listen | "Let me explain what's going on" |
 | Analyze | "What's likely causing this?" |
 | Probe | "What should I ask them?" |
-| Solution | "What does good practice say?" |
+| Solve | "What does good practice say?" |
 | Treat | "Give me a plan" |
 
 When starting mid-way, say what you are assuming from the skipped phases in one line. Offer to go back if those assumptions are wrong.
@@ -94,7 +94,7 @@ Treatment plan:
 
 When the host assistant can search USMBOK content (statements, the Lexicon of terms, knowledge areas or sector ontologies):
 - In Analyze, map causes to knowledge areas.
-- In Solution, cite statements by ID and link to them.
+- In Solve, cite statements by ID and link to them.
 - Use the sector lens so terms appear as the client would say them.
 
 See `references/usmbok-areas.md` for the knowledge areas, and `references/presenting-situations.md` for common situations with their cues, probing questions and starter plans.

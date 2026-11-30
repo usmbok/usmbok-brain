@@ -1,6 +1,6 @@
 # Service Doctor skill
 
-The USMBOK doctor method (listen, analyze, probe, solution, treat), packaged so any AI assistant can use it. It is the same method LEO uses in the USMBOK Brain.
+The USMBOK doctor method (listen, analyze, probe, solve, treat), packaged so any AI assistant can use it. It is the same method LEO uses in the USMBOK Brain.
 
 ## What's in the package
 
@@ -16,7 +16,7 @@ The USMBOK doctor method (listen, analyze, probe, solution, treat), packaged so 
 
 - **Claude (claude.ai, Claude Desktop, Claude Code):** go to Settings > Capabilities > Skills and upload the zip, or save it from the review card in this thread. Claude then uses it whenever someone describes a service problem.
 - **Claude API / Agent SDK:** upload the folder as a skill, or put it in `.claude/skills/service-doctor/` for Claude Code.
-- **Lovable (LEO):** add `PORTABLE-PROMPT.md` to LEO's system prompt in the Lovable AI cloud function. Then connect the reference material to the statements database, so Solution cites real statement IDs.
+- **Lovable (LEO):** add `PORTABLE-PROMPT.md` to LEO's system prompt in the Lovable AI cloud function. Then connect the reference material to the statements database, so Solve cites real statement IDs.
 - **ChatGPT custom GPT, Gemini Gem, Copilot agent:** paste the text from `PORTABLE-PROMPT.md` into the instructions, and upload the two reference files as knowledge.
 - **Any API (OpenAI, Gemini, open models):** use `PORTABLE-PROMPT.md` as the system prompt.
 

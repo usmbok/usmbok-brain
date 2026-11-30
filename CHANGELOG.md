@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.95.019 (Nov 30, 2026)
+- What's new moved off Home into a bell dropdown in the top bar, with an unread count, dismiss, All updates and release notes, and Manage for admins.
+- The Solution phase is now Solve (Listen, Analyze, Probe, Solve, Treat) in LEO and in the Service Doctor skill (v1.0.1).
+
 ## v0.95.018 (Nov 30, 2026)
 - Skills catalog: Service Doctor (Level 1, Consulting, v1.0.0) is listed first and marked New. Its detail shows the real package files from skills/service-doctor.
 
