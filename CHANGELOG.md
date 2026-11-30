@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.95.016 (Nov 30, 2026)
+- LEO perspectives: pick Doctor (listen, analyze, probe, solution, treat), Coach (goal, reality, options, practice, commit), Auditor (scope, inspect, evidence, findings, remediate) or Librarian (find, explain, cite) on Home, in the LEO window, or per conversation on the LEO page. Steps, wording, button labels and the note title follow the choice. The LEO window can hand a question to the full page in the chosen perspective.
+- Second Brain: IA4Service COSMOS is a larger, outlined IA4 hex on the outer applications ring; the outline turns green when connected.
+
 ## v0.95.015 (Nov 30, 2026)
 - Sectors: chevrons in the sector list expand and collapse each sector and subsector, with Expand all and Collapse all. Picking a subsector opens its description. Filtering also matches subsectors. The hierarchy panel uses the same chevrons.
 
