@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.95.014 (Nov 30, 2026)
+- Second Brain: IA4Service COSMOS connector (simulated). Connect with a workspace URL and API key (never saved or sent by the prototype), choose what comes in (services, offerings, request and incident counts, assessments, improvement actions) and what goes out (current statements, Lexicon terms, sector ontology labels), set a schedule, see a sync log. COSMOS also appears as a node on the applications ring. Record mapping is a draft pending the COSMOS API details.
+
 ## v0.95.013 (Nov 30, 2026)
 - Sectors: hierarchy with the sector at L0 and subsectors at L1 to L3 (admins can allow up to L5). Add, rename, reorder and delete in place; deleting asks first and counts what sits below.
 - Sectors: every sector and subsector has a rich text description with dictation and LEO generate and polish.

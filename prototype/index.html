@@ -731,6 +731,13 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
 .hlog{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-2);background:var(--surface);color:var(--muted);border-radius:99px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}.hlog:hover{color:var(--fg);border-color:var(--accent)}.hlog .mono{font-size:11px;color:var(--accent)}
 .hlens{border-style:dashed}
 .popm{max-height:min(420px,70vh);overflow:auto}
+
+.coscard{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line-2);background:var(--surface);color:var(--fg);border-radius:10px;padding:8px 10px;font:inherit;cursor:pointer}.coscard:hover{border-color:var(--accent)}
+.coscard .grow{display:flex;flex-direction:column;min-width:0}.coscard .faint{font-size:11.5px}.cosg{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--accent);color:var(--accent);font-family:var(--font-m);font-size:11px;font-weight:700}
+.cosst{font-size:11px;border-radius:99px;padding:1px 8px;border:1px solid var(--line-2);color:var(--muted)}.cosst.on{border-color:var(--ok);color:var(--ok)}
+.cosstat{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:10px 12px;border:1px solid var(--line-2);border-radius:10px;margin-bottom:10px}.cosstat .faint{flex-basis:100%;font-size:12.5px}.cosstat .dot{width:9px;height:9px;border-radius:50%;background:var(--faint)}.cosstat.on{border-color:var(--ok)}.cosstat.on .dot{background:var(--ok)}
+.coschk{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}.coschk input{margin-top:3px;accent-color:var(--accent)}.coschk span{display:flex;flex-direction:column}.coschk .faint{font-size:12px}
+.coslog li{font-size:13px;margin:4px 0}
 </style>
 
 <div class="backdrop" aria-hidden="true"><img class="pz pz-light" src="puzzle-light.png" alt=""><img class="pz pz-dark" src="puzzle-dark.png" alt=""><canvas id="amb"></canvas></div>
@@ -767,7 +774,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
       <span class="chip-syn" title="IDs, counts, dates and research are synthesized. Statement wording partly comes from the 2026 Guide.">Synthesized</span>
     </div>
     <span class="demochip" id="demoChip" hidden title="You are viewing the shared demo at Level 1">Demo · Level 1</span>
-    <span class="appver" id="appVer" title="Prototype version">v0.95.013</span>
+    <span class="appver" id="appVer" title="Prototype version">v0.95.014</span>
   </header>
 
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle"><div class="gatecard" id="gateCard"><p class="faint" style="margin:0">Checking access…</p></div></div>
@@ -814,6 +821,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
           <div class="cgroup"><span class="lbl">Orientation</span>
             <div class="seg" id="segOrient"><button data-v="all" aria-pressed="true">All</button><button data-v="out" aria-pressed="false">Outside-In</button><button data-v="in" aria-pressed="false">Inside-Out</button></div></div>
           <div class="cgroup"><span class="lbl">Status</span><div id="legend"></div></div>
+          <div class="cgroup"><span class="lbl">Connectors</span><div id="cosCard"></div></div>
           <div class="cgroup"><span class="lbl">Domains</span><div id="domlist"></div>
             <button class="btn small" id="addDomain">+ Add a domain</button>
             <span class="faint" style="font-size:12px">Domains and areas are rows in a table, so a new one slots in and the layout rebalances.</span></div>
@@ -1104,7 +1112,9 @@ const ROUTINES=[
  {t:'Mon 08:00',name:'Weekly OS audit',freq:'Weekly',st:'queued',note:''},
  {t:'1st 09:00',name:'Monthly metrics',freq:'Monthly',st:'queued',note:''},
  {t:'1 Jan',name:'Changed-my-mind and curator',freq:'Quarterly',st:'queued',note:''}];
-const APPS=[{g:'WEB',name:'usmbok.com'},{g:'LMS',name:'Course platform'},{g:'@',name:'Email'},{g:'GH',name:'GitHub vault'},{g:'DB',name:'Statements DB'},{g:'CAL',name:'Calendar'}];
+const APPS=[{g:'WEB',name:'usmbok.com'},{g:'LMS',name:'Course platform'},{g:'@',name:'Email'},{g:'GH',name:'GitHub vault'},{g:'DB',name:'Statements DB'},{g:'CAL',name:'Calendar'},{g:'COS',name:'IA4Service COSMOS',cos:true}];
+const COS_KEY='usmbok-brain-cosmos-v1';const COS={st:'off',url:'',ws:'',dir:'both',sched:'daily',pull:{svc:true,off:true,tix:true,asm:false,imp:true},push:{stm:true,lex:true,ont:false},last:null,log:[],busy:false,tok:''};
+try{const z=JSON.parse(localStorage.getItem(COS_KEY)||'null');if(z){Object.assign(COS,z);COS.tok='';COS.busy=false}}catch(_){}
 /* Ian's sector list (USMBOK Sherlock admin, 2026-11-29): codes, names and descriptions are his.
    Subsector names are placeholders matching his counts until he sends the real ones. */
 const SECTOR_SRC=`USMBOK-0010|Aerospace and Defense|Military, aviation and space industries|Mission customer|Prime contractor|Commercial aviation;Military aviation;Space systems;Defense electronics;Maintenance, repair and overhaul;Missiles and munitions;Training and simulation
@@ -1301,7 +1311,7 @@ function drawNodes(ctx,g,o,k){const fg=tok('--fg'),muted=tok('--muted'),surf2=to
     const bx=nd.x+nd.r*.8,by=nd.y-nd.r*.8,lbl=s.days+'D';ctx.font=`600 ${9/k}px "IBM Plex Mono",monospace`;const w=ctx.measureText(lbl).width+6/k;ctx.fillStyle=s.days>=14?SC[3]:acc;ctx.beginPath();ctx.roundRect(bx-w/2,by-6/k,w,12/k,3/k);ctx.fill();ctx.fillStyle=s.days>=14?'#fff':tok('--accent-fg');ctx.fillText(lbl,bx,by+.5/k)}}
   else if(nd.type==='routine'){ctx.beginPath();ctx.arc(nd.x,nd.y,nd.r*.7,0,7);ctx.fillStyle=surf2;ctx.fill();ctx.strokeStyle=ROUTINES[nd.ref].st==='fired'?tok('--ok'):acc;ctx.stroke();ctx.beginPath();ctx.arc(nd.x,nd.y,nd.r*.25,0,7);ctx.fillStyle=ROUTINES[nd.ref].st==='fired'?tok('--ok'):acc;ctx.fill();
    if(o.labels){ctx.fillStyle=muted;ctx.textAlign='center';ctx.textBaseline='top';ctx.font=`${10/k}px Inter,sans-serif`;ctx.fillText(ROUTINES[nd.ref].name.split(' ')[0]+' '+ROUTINES[nd.ref].t,nd.x,nd.y+nd.r+3/k)}}
-  else{hexPath(ctx,nd.x,nd.y,nd.r);ctx.fillStyle=HEXC.centre;ctx.fill();ctx.strokeStyle=HEXC.line;ctx.stroke();
+  else{hexPath(ctx,nd.x,nd.y,nd.r);ctx.fillStyle=HEXC.centre;ctx.fill();ctx.strokeStyle=HEXC.line;ctx.stroke();if(APPS[nd.ref].cos){ctx.beginPath();ctx.arc(nd.x+nd.r*.8,nd.y-nd.r*.7,nd.r*.22,0,7);ctx.fillStyle=COS.st==='on'?tok('--ok'):muted;ctx.fill()}
    if(o.labels){ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`600 ${Math.max(8,nd.r*.5)/k}px "IBM Plex Mono",monospace`;ctx.fillStyle=HEXC.code;ctx.fillText(APPS[nd.ref].g,nd.x,nd.y);ctx.fillStyle=muted;ctx.textBaseline='top';ctx.font=`${10/k}px Inter,sans-serif`;ctx.fillText(APPS[nd.ref].name,nd.x,nd.y+nd.r+3/k)}}}
 }
 function related(i){const r=mulberry32(i*13+7);const a=areas[st.area[i]];const out=[];
@@ -1458,7 +1468,7 @@ function showTip(h,e){if(!h){tip.hidden=true;return}let html='';
  else if(h.type==='domain'){const d=domains[h.di];html=`<strong>${d.code} ${esc(d.name)}</strong><br><span class="muted">${d.orient==='in'?'Inside-Out':d.orient==='out'?'Outside-In':'Orientation not set'} · ${d.areas.length} areas</span>`}
  else if(h.type==='skill'){const s=SKILLS[h.ref];html=`<strong class="mono">/${s.id}</strong><br><span class="muted">${s.model} · ${s.effort} · last run ${s.days?s.days+' days ago':'today'}</span>`}
  else if(h.type==='routine'){const r=ROUTINES[h.ref];html=`<strong>${r.name}</strong><br><span class="muted">${r.freq} ${r.t} · ${r.st}</span>`}
- else if(h.type==='app'){html=`<strong>${APPS[h.ref].name}</strong><br><span class="muted">Connected application</span>`}
+ else if(h.type==='app'){html=`<strong>${APPS[h.ref].name}</strong><br><span class="muted">${APPS[h.ref].cos?(COS.st==='on'?'Connector: connected':'Connector: not connected. Click to set up.'):'Connected application'}</span>`}
  else if(h.type==='claude'){html='<strong class="mono">USMBOK.md</strong><br><span class="muted">Master router. Click to view.</span>'}
  tip.innerHTML=html;tip.hidden=false;const x=Math.min(e.clientX+14,innerWidth-330),y=Math.min(e.clientY+14,innerHeight-140);tip.style.left=x+'px';tip.style.top=y+'px'}
 let drag=null;
@@ -1557,7 +1567,7 @@ function openDomain(di){B.selDom=di;B.sel=null;B.selArea=null;drawBrain();const 
 - Pages: wiki/domains/${d.code}.md, wiki/areas/</pre></div>`)}
 function openSkill(k){const s=SKILLS[k];openDrawer(`<div class="eyebrow">Skill</div><h2 class="mono">/${s.id}</h2>`,`<p class="stext">${s.desc}</p><dl class="kv"><dt>Model</dt><dd>${s.model}</dd><dt>Effort</dt><dd>${s.effort}</dd><dt>Last run</dt><dd>${s.days?s.days+' days ago':'Today'}</dd><dt>Reads</dt><dd>statements table, area pages, references</dd><dt>Writes</dt><dd>${s.id==='os-audit'?'audits/ only (read-only audit)':'drafts only, never current statements'}</dd></dl><div class="actions">${s.id==='draft-statement'?`<button class="btn primary" data-draft="-1">Start a draft</button>`:`<button class="btn primary" data-runskill="${s.id}">Run now</button>`}</div>`)}
 function openRoutine(k){const r=ROUTINES[k];openDrawer(`<div class="eyebrow">Routine</div><h2>${r.name}</h2>`,`<dl class="kv"><dt>Schedule</dt><dd>${r.freq}, ${r.t}</dd><dt>Runs on</dt><dd>Cloud, so it fires with the computer off</dd><dt>Status</dt><dd>${r.st}</dd>${r.note?`<dt>Last result</dt><dd>${r.note}</dd>`:''}</dl>`)}
-function openApp(k){openDrawer(`<div class="eyebrow">Application</div><h2>${APPS[k].name}</h2>`,`<p class="muted">Connected application. In the desktop build this opens the app or its connector settings.</p>`)}
+function openApp(k){if(APPS[k].cos){openCosmos();return}openDrawer(`<div class="eyebrow">Application</div><h2>${APPS[k].name}</h2>`,`<p class="muted">Connected application. In the desktop build this opens the app or its connector settings.</p>`)}
 function openClaude(){openDrawer(`<div class="eyebrow">Master router</div><h2 class="mono">USMBOK.md</h2>`,`<pre class="code"># USMBOK Brain: router (sample)
 ## Where things live
 - Statements: db/usmbok.sqlite, table statements. Cite by ID, never copy text.
@@ -3207,6 +3217,7 @@ const CHANGELOG=[
   ['improvement','Home','LEO now greets you by name on the Home page.','all'],
   ['feature','Home','What’s new: announcements about updates, new features and news.','all'],
   ['improvement','Navigation','Pages now fade in gently. Admins can adjust the effect and its speed.','all']]},
+ {v:'0.95.014',d:'Nov 30, 2026',items:[['feature','Second Brain','IA4Service COSMOS connector: connect from the Second Brain, choose what comes in and what goes out, set a schedule and see the sync log. Simulated in the prototype.','all']]},
  {v:'0.95.013',d:'Nov 30, 2026',items:[['feature','Sectors','Sectors now have a hierarchy: the sector is L0 and subsectors go down to L3. Add, rename, reorder and delete them in place. Admins can allow up to L5.','all'],['feature','Home','Home has a Change log button beside the greeting, and an All sectors dropdown under the prompt to set any sector as the lens.','all'],['feature','Sectors','Every sector and subsector has a description you can write in a rich text editor, with dictation and LEO drafting and polishing.','all']]},
  {v:'0.95.012',d:'Nov 30, 2026',items:[['feature','LEO','The floating LEO window has a past conversations button that opens your conversation history in a left panel.','all']]},
  {v:'0.95.011',d:'Nov 30, 2026',items:[['feature','LEO','LEO now opens full page when you engage it from Home: past conversations on the left, cited answers that follow the consultation stages, and a consult note that fills in as you go.','all']]},
@@ -3220,7 +3231,7 @@ const CHANGELOG=[
  {v:'0.95.002',d:'Nov 29, 2026',items:[['feature','Concept Explorer','Search a concept and explore its satellites in a honeycomb.','all']]},
  {v:'0.95.001',d:'Nov 29, 2026',items:[['feature','Sectors','Industry sectors and subsectors, each with ontology maps at levels 0 to 3.','all'],['feature','Store','Sector packs you can buy (test mode).','all'],['feature','Admin','View as any tier, and set which tier unlocks each capability.','staff'],['improvement','Navigation','A Back button across the app.','all']]}];
 CHANGELOG.sort((a,b)=>b.v.localeCompare(a.v,undefined,{numeric:true}));CHANGELOG.forEach(r=>r.items=r.items.map((x,n)=>({id:r.v+'.'+n,t:x[0],area:x[1],text:x[2],aud:x[3]})));
-const APP_VER='0.95.013';
+const APP_VER='0.95.014';
 const ANN_SEED=[{id:'a4',title:'Meet the Lexicon',type:'feature',ver:'0.95.007',date:'Nov 30, 2026',pin:true,aud:0,live:true,src:['0.95.007.0','0.95.007.1'],body:'The Glossary is now the Lexicon. It opens on a mind map, so you can see broader, narrower and related terms at a glance. Click any term to move to it, or switch to the list to search.'},
  {id:'a3',title:'Resizable LEO window',type:'improvement',ver:'0.95.006',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.006.0'],body:'Drag any edge or corner of the LEO window to make it the size you want. It remembers your choice.'},
  {id:'a2',title:'Start a consultation with LEO',type:'feature',ver:'0.95.003',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.003.0'],body:'Tell LEO what brings you in today. It walks you through listen, analyze, probe, solution and treat, and ends with a consult note you can copy.'},
@@ -3502,6 +3513,47 @@ function sxKey(e,S){if(e.target.id==='sxNew'){if(e.key==='Enter'){e.preventDefau
 function sxChange(e,S){if(e.target.id==='sxMax'){const v=+e.target.value;const deep=(l,d)=>l.reduce((m,x)=>Math.max(m,d,deep(x.k,d+1)),0);const used=Math.max(...SECTORS.map(x=>deep(x.tree,1)));SECX.maxL=v;sxSync(S);renderSectors();toast(v<used?`Levels allowed set to L${v}. Existing subsectors deeper than L${v} stay, but no new ones can be added there.`:`Subsectors can now go to L${v}.`)}}
 document.addEventListener('mousedown',e=>{if(e.target.closest('#secDetail .rtb'))e.preventDefault()});
 document.addEventListener('input',e=>{if(e.target.id==='sxEd'&&SECX.rte){SECX.rte.dirty=true}});
+
+
+/* ============ IA4Service COSMOS connector (simulated): connect, choose what syncs each way, map records to knowledge areas, sync log ============ */
+const COS_PULL=[['svc','Services','Service portfolio entries become concept links and sector tags'],['off','Service offerings','Linked to USM2XX offering and catalog areas'],['tix','Requests and incidents (counts only)','Feed Needs attention and area heat'],['asm','Assessment results','Shade the hex map by gap'],['imp','Improvement actions','Linked to the statements they implement']];
+const COS_PUSH=[['stm','Published best practice statements','Approved and published only'],['lex','Lexicon terms and definitions','Published terms only'],['ont','Sector ontology labels','By sector and subsector']];
+const COS_MAP=[['Service','USM210 Service Portfolio'],['Service offering','USM220 Service Catalog'],['Request','USM530 Service Request'],['Incident','USM540 Service Incident'],['Improvement action','USM910 Service Improvement']];
+function cosSave(){try{const{tok,busy,...z}=COS;localStorage.setItem(COS_KEY,JSON.stringify(z))}catch(_){}}
+const cosWhen=t=>t?new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'Never';
+function renderCosCard(){const c=$('#cosCard');if(!c)return;const on=COS.st==='on';
+ c.innerHTML=`<button class="coscard" id="cosOpen"><span class="cosg">COS</span><span class="grow"><b>IA4Service COSMOS</b><span class="faint">${on?`Connected · last sync ${cosWhen(COS.last)}`:'Not connected'}</span></span><span class="cosst ${on?'on':''}">${on?'On':'Set up'}</span></button>`}
+function cosBody(){const on=COS.st==='on',A=ROLE==='admin';const ck=(grp,[k,l,d])=>`<label class="coschk"><input type="checkbox" data-cosck="${grp}.${k}" ${COS[grp][k]?'checked':''} ${A?'':'disabled'}><span><b>${l}</b><span class="faint">${d}</span></span></label>`;
+ return`<div class="cosstat ${on?'on':''}"><span class="dot"></span><b>${on?'Connected':'Not connected'}</b><span class="faint">${on?esc(COS.ws||COS.url):'Connect to bring COSMOS service data into the Second Brain and send USMBOK content back.'}</span></div>
+ ${!A?'<p class="faint">Only an admin can change this connector.</p>':''}
+ <div class="dsec"><h4>Connection</h4>
+  <label class="fgroup"><span class="lbl">COSMOS workspace URL</span><input class="inp" id="cosUrl" value="${esc(COS.url)}" placeholder="https://your-org.ia4service.com" ${A&&!on?'':'disabled'}></label>
+  <label class="fgroup" style="margin-top:8px"><span class="lbl">API key</span><input class="inp" id="cosTok" type="password" autocomplete="off" placeholder="${on?'Stored in the connector vault':'Paste a COSMOS API key'}" ${A&&!on?'':'disabled'}></label>
+  <p class="faint" style="font-size:12px;margin:6px 0 0">The prototype never saves or sends the key. In production it is held server-side by the connector, never in the browser.</p>
+  <div class="actions">${on?`<button class="btn primary" data-cos="sync" ${COS.busy?'disabled':''}>${COS.busy?'Syncing…':'Sync now'}</button><button class="btn ghost danger" data-cos="off" ${A?'':'disabled'}>Disconnect</button>`:`<button class="btn" data-cos="test" ${A?'':'disabled'}>Test connection</button><button class="btn primary" data-cos="on" ${A?'':'disabled'}>Connect</button>`}</div></div>
+ <div class="dsec"><h4>Bring in from COSMOS</h4>${COS_PULL.map(x=>ck('pull',x)).join('')}</div>
+ <div class="dsec"><h4>Send to COSMOS</h4>${COS_PUSH.map(x=>ck('push',x)).join('')}</div>
+ <div class="dsec"><h4>Schedule</h4><div class="seg" id="cosSched">${[['manual','Manual'],['hourly','Hourly'],['daily','Daily, 6 AM']].map(([v,l])=>`<button data-cossch="${v}" aria-pressed="${COS.sched===v}" ${A?'':'disabled'}>${l}</button>`).join('')}</div><p class="faint" style="font-size:12px;margin:6px 0 0">Scheduled syncs run in the cloud, so they run with your computer off.</p></div>
+ <div class="dsec"><h4>Record mapping (draft)</h4><div class="tscroll"><table class="t"><tr><th>COSMOS record</th><th>USMBOK knowledge area</th></tr>${COS_MAP.map(([a,b])=>`<tr><td>${a}</td><td><span class="idtag">${b.slice(0,6)}</span> ${esc(b.slice(7))}</td></tr>`).join('')}</table></div><p class="faint" style="font-size:12px;margin:6px 0 0">Assumed record types. Confirm them against the COSMOS API before the Lovable build.</p></div>
+ <div class="dsec"><h4>Sync log</h4>${COS.log.length?`<ul class="clean coslog">${COS.log.slice(0,8).map(l=>`<li><span class="faint mono">${esc(l[0])}</span> ${esc(l[1])}</li>`).join('')}</ul>`:'<p class="faint">No syncs yet.</p>'}</div>`}
+function openCosmos(re){const t=`<div class="eyebrow">Connector · Second Brain</div><h2 style="margin:2px 0 0;font-size:18px">IA4Service COSMOS</h2>`;if(re&&$('#cosBodyMark'))openDrawer(t,'<span id="cosBodyMark"></span>'+cosBody(),true);else openDrawer(t,'<span id="cosBodyMark"></span>'+cosBody())}
+function cosLog(m){COS.log.unshift([cosWhen(Date.now()),m]);COS.log=COS.log.slice(0,30)}
+function cosSync(){COS.busy=true;openCosmos(true);setTimeout(()=>{const h=hashStr(String(Date.now()));const parts=[];
+ if(COS.pull.svc)parts.push(`${12+h%9} services`);if(COS.pull.off)parts.push(`${30+h%25} offerings`);if(COS.pull.tix)parts.push(`${fmtN(1200+h%900)} request and incident counts`);if(COS.pull.asm)parts.push(`${3+h%4} assessments`);if(COS.pull.imp)parts.push(`${8+h%11} improvement actions`);
+ const push=[];if(COS.push.stm){let n=0;for(let i=0;i<st.area.length;i++)if(statusAt(i,NOW)===0)n++;push.push(`${fmtN(n)} current statements`)}if(COS.push.lex)push.push(`${fmtN(TERMS.filter(t=>!t.gone).length)} terms`);if(COS.push.ont)push.push(`${SECTORS.length} sector ontologies`);
+ if(parts.length)cosLog('Brought in '+parts.join(', ')+'.');if(push.length)cosLog('Sent '+push.join(', ')+'.');if(!parts.length&&!push.length)cosLog('Nothing selected to sync.');
+ COS.last=Date.now();COS.busy=false;cosSave();renderCosCard();if(viewNow==='brain'&&typeof drawBrain==='function')try{drawBrain()}catch(_){}openCosmos(true);toast('COSMOS sync finished (simulated).')},reduceMotion?200:900)}
+document.addEventListener('click',e=>{if(e.target.closest('#cosOpen')){openCosmos();return}
+ if(!$('#cosBodyMark'))return;const b=e.target.closest('[data-cos],[data-cossch]');if(!b||b.disabled)return;
+ if(b.dataset.cossch){COS.sched=b.dataset.cossch;cosSave();cosLog(`Schedule set to ${b.textContent}.`);openCosmos(true);return}
+ const a=b.dataset.cos;const url=($('#cosUrl')||{}).value||'';const tok=($('#cosTok')||{}).value||'';
+ if(a==='test'||a==='on'){if(!/^https:\/\/[^\s/]+\.[^\s]+/.test(url.trim())){toast('Enter the COSMOS workspace URL, starting with https://');$('#cosUrl').focus();return}if(!tok.trim()){toast('Paste an API key to connect.');$('#cosTok').focus();return}
+  if(a==='test'){toast('Connection test passed (simulated). Nothing was sent.');return}
+  COS.url=url.trim();COS.ws=COS.url.replace(/^https:\/\//,'').replace(/\/.*$/,'');COS.st='on';cosLog('Connected to '+COS.ws+'.');cosSave();renderCosCard();openCosmos(true);toast('Connected to IA4Service COSMOS (simulated).');try{drawBrain()}catch(_){}return}
+ if(a==='sync'){cosSync();return}
+ if(a==='off'){confirmBox('Disconnect IA4Service COSMOS?','Scheduled syncs stop. Data already brought in stays in the Second Brain until you remove it.','Disconnect',true).then(ok=>{if(!ok)return;COS.st='off';cosLog('Disconnected.');cosSave();renderCosCard();openCosmos(true);try{drawBrain()}catch(_){}})}});
+document.addEventListener('change',e=>{const c=e.target.closest('[data-cosck]');if(!c)return;const[g,k]=c.dataset.cosck.split('.');COS[g][k]=c.checked;cosSave()});
+renderCosCard();
 
 /* ============ init ============ */
 readColors();buildGlossary();buildAreaConcepts();seedSources();
