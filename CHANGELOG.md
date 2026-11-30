@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.95.005 (2026-11-30)
+- Research: edit any source (title, type, sector, target areas, notes) or candidate statement (text, area, concepts).
+- Compare a candidate with its closest existing statement, side by side with a word-level diff that updates as you type; use the existing wording or reject as a duplicate.
+- Dictate into the editor (real speech-to-text where the viewer's app supports it, simulated otherwise) and polish wording with LEO (simulated), with accept or keep mine.
+- Save, Save and close, and Back to list, with a prompt before discarding unsaved changes.
+- Every delete (source or candidate) asks for confirmation in a themed dialog. Editing and deleting research is staff-only by default.
+
+## v0.95.004 (2026-11-30)
+- Shared-link registration gate: anyone other than the owner registers and sees Level 1 only (demo gate; real enforcement belongs server-side).
+
 ## v0.95.003 (2026-11-30)
 - New Home for subscribers: "What brings you in today?" search across situations, concepts, statements and areas, with common presenting situations by sector.
 - Consultation path based on the doctor-patient metaphor: Listen, Analyze, Probe, Solution, Treat, ending in a copyable consult note. Probe questions are not scored.

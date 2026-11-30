@@ -544,6 +544,27 @@ ul.clean{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
 .insp{margin:0;padding-left:20px;line-height:1.7}
 .policy{white-space:pre-wrap;font-family:var(--font-m);font-size:12.5px;line-height:1.55;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:14px;margin:6px 0 0;max-height:360px;overflow:auto}
 .cpside{display:flex;flex-direction:column;gap:12px}.cpside .panel{padding:12px}.cpside h4{margin:0 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}
+.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:auto}
+.gatecard{width:min(440px,100%);background:var(--surface);border:1px solid var(--line-2);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+.gatecard h2{margin:14px 0 4px;font-size:21px}.gatecard form{display:flex;flex-direction:column;gap:10px}.gatecard .fgroup{display:flex;flex-direction:column;gap:4px}
+.gatebrand{display:flex;align-items:center;gap:10px}.gatebrand .wordmark{font-size:22px}.gatebrand .app-name{color:var(--accent);font-weight:600}
+.gatechk{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4}.gatechk input{margin-top:3px;accent-color:var(--accent)}
+.gateerr{color:var(--s-stale);font-size:13px;margin:0;min-height:1em}
+.demochip{position:absolute;top:12px;right:calc(max(16px,env(safe-area-inset-right,0px)) + 92px);font-size:11px;font-weight:700;color:#7a5200;background:color-mix(in srgb,#F0B53A 30%,var(--bg));border:1px solid color-mix(in srgb,#F0B53A 60%,transparent);padding:2px 9px;border-radius:99px}
+:root[data-theme="dark"] .demochip{color:#F0B53A}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .demochip{color:#F0B53A}}
+@media (min-width:1001px){body.visitor .top{padding-right:210px}}
+.srcwrap{display:flex;align-items:stretch;gap:4px}.srcwrap .src{flex:1;min-width:0}.srcdel{align-self:center;opacity:.55}.srcwrap:hover .srcdel,.srcdel:focus{opacity:1}
+.btn.danger{color:var(--s-stale)}.btn.danger:hover{border-color:var(--s-stale)}.dangerbtn{background:var(--s-stale)!important;border-color:var(--s-stale)!important;color:#fff!important}
+.cfm{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.cfmcard{width:min(420px,100%);background:var(--surface);border:1px solid var(--line-2);border-radius:14px;padding:20px;box-shadow:var(--shadow)}.cfmcard h3{margin:0 0 6px}.cfmcard p{margin:0 0 14px;line-height:1.5}
+.redform{display:flex;flex-direction:column;gap:12px}.redform .fgroup{display:flex;flex-direction:column;gap:5px}
+.redtools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.redtools .rec{color:var(--s-stale);font-size:12.5px;animation:blink 1.2s infinite}@keyframes blink{50%{opacity:.35}}
+.redbar{position:sticky;bottom:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px;padding:10px 0 2px;background:var(--surface);border-top:1px solid var(--line)}
+.polbox{border:1px solid var(--accent);border-radius:10px;padding:10px 12px;background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.cmp{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface-2)}.cmpgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}@media (max-width:760px){.cmpgrid{grid-template-columns:minmax(0,1fr)}}
+.cmphd{font-size:12px;margin-bottom:4px}.cmptxt{font-size:14px;line-height:1.55;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px}
+.cmptxt del{background:color-mix(in srgb,var(--s-stale) 22%,transparent);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--s-stale) 70%,transparent);border-radius:3px;padding:0 2px}
+.cmptxt ins{background:color-mix(in srgb,var(--ok) 22%,transparent);text-decoration:none;border-radius:3px;padding:0 2px}
 </style>
 
 <div class="backdrop" aria-hidden="true"><img class="pz pz-light" src="puzzle-light.png" alt=""><img class="pz pz-dark" src="puzzle-dark.png" alt=""><canvas id="amb"></canvas></div>
@@ -579,9 +600,11 @@ ul.clean{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
       <button class="iconbtn" id="themeBtn" title="Switch light or dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       <span class="chip-syn" title="IDs, counts, dates and research are synthesized. Statement wording partly comes from the 2026 Guide.">Synthesized</span>
     </div>
-    <span class="appver" id="appVer" title="Prototype version">v0.95.003</span>
+    <span class="demochip" id="demoChip" hidden title="You are viewing the shared demo at Level 1">Demo · Level 1</span>
+    <span class="appver" id="appVer" title="Prototype version">v0.95.005</span>
   </header>
 
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle"><div class="gatecard" id="gateCard"><p class="faint" style="margin:0">Checking access…</p></div></div>
   <div class="impbar" id="impBar" hidden role="status"><span class="dotlive"></span><span id="impTxt"></span><span class="grow"></span><span class="seg" id="impSeg"></span><button class="btn small" id="impPlans">Plans</button><button class="btn small primary" id="impExit">Exit</button></div>
   <main>
     <!-- COMMAND CENTER -->
@@ -1470,8 +1493,9 @@ try{const saved=JSON.parse(localStorage.getItem(BOARD_KEY)||'null');if(saved)app
 /* ============ research view ============ */
 const STEPS=['received','transformed','mined','reviewed'];
 function renderResearch(){$('#rCount').textContent=`${sources.length} sources`;
- $('#rInbox').innerHTML=sources.map((s,k)=>{const pend=s.cands.filter(c=>c.state==='pending').length;return`<button class="src" data-rsel="${k}" aria-current="${k===srcSel}"><span class="ftype ${s.type}">${s.type}</span><span class="grow"><span style="display:block;font-weight:600" class="ellip">${esc(s.name)}</span><span class="faint" style="font-size:12px">${s.added} · ${s.via} · ${s.status}${pend?` · ${pend} to review`:''}</span></span></button>`}).join('');
+ $('#rInbox').innerHTML=sources.map((s,k)=>{const pend=s.cands.filter(c=>c.state==='pending').length;return`<div class="srcwrap"><button class="src" data-rsel="${k}" aria-current="${k===srcSel}"><span class="ftype ${s.type}">${s.type}</span><span class="grow"><span style="display:block;font-weight:600" class="ellip">${esc(s.name)}</span><span class="faint" style="font-size:12px">${s.added} · ${s.via} · ${s.status}${pend?` · ${pend} to review`:''}</span></span></button><button class="ico srcdel" data-rdel="${k}" title="Delete source" aria-label="Delete ${esc(s.name)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>`}).join('');
  const s=sources[srcSel];if(!s){$('#rDetail').innerHTML='<p class="muted">Pick a source.</p>';return}
+ if(RED&&RED.src===srcSel){renderREditor();return}
  const si=STEPS.indexOf(s.status);
  const pipe=`<div class="pipe">${STEPS.map((x,k)=>`<span class="step ${k<si||(k===si&&k===3)?'done':k===si?'now':''}">${(x==='transformed'?'Converted':x[0].toUpperCase()+x.slice(1))}</span>${k<3?'<span class="arr">→</span>':''}`).join('')}</div>`;
  let transform='';
@@ -1485,14 +1509,14 @@ function renderResearch(){$('#rCount').textContent=`${sources.length} sources`;
    <div class="meta"><select class="inp" style="width:auto;padding:3px 6px" data-carea="${k}" ${c.state!=='pending'?'disabled':''} aria-label="Knowledge area">${areaOptions(c.area)}</select><span class="conf">${Math.round(c.conf*100)}% fit</span>${s.sector!=null?`<span class="chip">${esc(SECTORS[s.sector].name)}</span>`:''}</div>
    <div class="chips">${c.concepts.map(t=>`<button class="chip" data-term="${t}">${esc(TERMS[t]?TERMS[t].name:'')}</button>`).join('')}</div>
    ${c.dup?`<div class="dup">Likely duplicate of <button class="idtag" data-open="${c.dup.i}">${sid(c.dup.i)}</button> (${c.dup.score}% similar)</div>`:''}
-   <div class="actions">${c.state==='pending'?`<button class="btn small primary" data-cacc="${k}">Accept as draft</button><button class="btn small ghost" data-crej="${k}">Reject</button>`:`<span class="faint" style="font-size:12.5px">${c.state==='accepted'?'Accepted as a draft'+(c.id?' · <button class="idtag" data-open="'+c.id+'">'+sid(c.id)+'</button>':''):'Rejected'}</span>`}</div></div>`).join('')}</div>`:'';
+   <div class="actions">${c.state==='pending'?`<button class="btn small primary" data-cacc="${k}">Accept as draft</button><button class="btn small" data-cedit="${k}">Edit and compare</button><button class="btn small ghost" data-crej="${k}">Reject</button><button class="btn small ghost danger" data-cdel="${k}">Delete</button>`:`<span class="faint" style="font-size:12.5px">${c.state==='accepted'?'Accepted as a draft'+(c.id?' · <button class="idtag" data-open="'+c.id+'">'+sid(c.id)+'</button>':''):'Rejected'}</span>`}</div></div>`).join('')}</div>`:'';
  const action=s.status==='received'?`<button class="btn primary" id="rRun">Transform and mine</button>`:s.status==='transformed'?`<button class="btn primary" id="rRun">Mine for statements</button>`:'';
- $('#rDetail').innerHTML=`<div class="ph"><div class="grow"><div class="eyebrow">${s.type} · ${s.via}</div><h2 style="font-size:17px">${esc(s.name)}</h2></div>${action}</div>${pipe}${transform}${cands}${!transform&&!cands?'<p class="muted">Not transformed yet. Transform extracts text and tables from Word and PDF, and maps workbook columns to the statements table.</p>':''}`;
+ $('#rDetail').innerHTML=`<div class="ph"><div class="grow"><div class="eyebrow">${s.type} · ${s.via}</div><h2 style="font-size:17px">${esc(s.name)}</h2>${s.notes?`<p class="muted" style="margin:4px 0 0;font-size:13px">${esc(s.notes)}</p>`:''}</div><button class="btn small" data-redit="1">Edit details</button>${action}</div>${pipe}${transform}${cands}${!transform&&!cands?'<p class="muted">Not transformed yet. Transform extracts text and tables from Word and PDF, and maps workbook columns to the statements table.</p>':''}`;
  const run=$('#rRun');if(run)run.onclick=()=>runPipeline(srcSel)}
 function runPipeline(k){const s=sources[k];const steps=s.status==='received'?['transformed','mined']:['mined'];let q=0;
  const next=()=>{if(q>=steps.length){addActivity(`/mine-research: ${s.cands.length} candidates from ${s.name}`);renderCCResearch();return}s.status=steps[q++];if(s.status==='mined'&&!s.cands.length){if(!s.areas.length)s.areas=[540,930,250];s.cands=mkCands(s,s.n||5,hashStr(s.name))}renderResearch();setTimeout(next,900)};
  toast('Running transform and mining (simulated)');setTimeout(next,700)}
-$('#rInbox').addEventListener('click',e=>{const b=e.target.closest('[data-rsel]');if(!b)return;srcSel=+b.dataset.rsel;renderResearch()});
+$('#rInbox').addEventListener('click',async e=>{const b=e.target.closest('[data-rsel]');if(!b)return;const k=+b.dataset.rsel;if(RED&&!(await closeREditor()))return;srcSel=k;renderResearch()});
 $('#rDetail').addEventListener('change',e=>{const sEl=e.target.closest('[data-carea]');if(sEl)sources[srcSel].cands[+sEl.dataset.carea].area=+sEl.value});
 $('#rDetail').addEventListener('click',e=>{const s=sources[srcSel];const a=e.target.closest('[data-cacc]'),r=e.target.closest('[data-crej]');
  if(a){const c=s.cands[+a.dataset.cacc];const ar=areas[c.area];const next=Math.max(0,...ar.stmts.map(i=>st.num[i]))+1;c.id=addStatement(ar,{num:next,status:1,created:NOW,reviewed:NOW,src:{name:s.name,text:c.text}});c.state='accepted';
@@ -2219,7 +2243,7 @@ const CAP_DEF=[
  ['leo-ask','LEO companion: Ask','LEO',1,'#leoFab,#leoMode [data-v="ask"]'],['leo-focus','LEO focus on what is on screen','LEO',2,'#leoFocus'],['leo-write','LEO dictate and polish','LEO',2,'#leoMode [data-v="dictate"],#leoMode [data-v="polish"],#leoToPolish,#leoMic'],
  ['brain-layout','Save my Second Brain layout','Second Brain',1,'#saveLayout'],['stmt-copy','Copy statements and IDs','Statements',1,'[data-copy]'],
  ['omap-1','Ontology maps: level 1','Ontology maps',1,'#omLevels [data-ol="1"]'],['omap-2','Ontology maps: level 2','Ontology maps',2,'#omLevels [data-ol="2"],.ocard[data-oent]'],['omap-3','Ontology maps: level 3','Ontology maps',3,'#omLevels [data-ol="3"],[data-ochild]'],['omap-export','Export ontology images','Ontology maps',2,'#omExport'],
- ['explore','Concept explorer','Knowledge',2,'[data-explore]'],['skill-run','Run skills in LEO','Skills',2,'[data-runskill],[data-ska^="run:"]'],['research-run','Find and mine research','Research',2,'#rRun,#srAdd'],
+ ['explore','Concept explorer','Knowledge',2,'[data-explore]'],['skill-run','Run skills in LEO','Skills',2,'[data-runskill],[data-ska^="run:"]'],['research-run','Find and mine research','Research',2,'#rRun,#srAdd'],['research-edit','Edit, compare and delete research items','Content (staff)',9,'[data-redit],[data-cedit],[data-rdel],[data-cdel]'],
  ['pack-buy','Buy sector packs','Store',0,'[data-buy]'],
  ['stmt-edit','Draft, revise and save statements','Content (staff)',9,'[data-draft],[data-revise],#leoSave'],['link-review','Accept or reject statement links','Content (staff)',9,'[data-lacc],[data-lrej]'],
  ['content-edit','Edit ontology, sectors and roadmap','Content (staff)',9,'#entAdd,#entSave,#relAdd,#actAdd,#actSave,#epAdd,#elAdd,#secSave,#secAdd,#subAdd,[data-subdel],#ontPub,#secPub,#omDraft,#rmAdd,#secNew,#subNew']];
@@ -2248,7 +2272,7 @@ $('#impBtn').onclick=e=>{let m=$('#impMenu');if(m){m.remove();return}m=document.
 function openPlans(need){const caps=t=>CAP_DEF.filter(c=>CAPS[c[0]]===t);
  openDrawer('<div class="eyebrow">Subscription plans</div><h2 style="margin:2px 0 0;font-size:18px">Choose a level</h2>',`${IMP!=null?'<p class="src-note" style="margin-top:0">You are impersonating. Choosing a plan here switches the preview to that level. Billing would go through Stripe.</p>':''}
  ${TIER_DEF.map((x,i)=>`<div class="plancard ${i===need?'rec':''} ${curTier()===i?'cur':''}"><div class="ph" style="margin:0"><b class="grow">${x.n}</b><span class="mono">${x.p?'$'+x.p+'/mo':'Free'}</span></div><div class="faint" style="font-size:12.5px;margin:2px 0 6px">${esc(x.d)}</div><ul class="clean">${(i===0?caps(0):caps(i)).slice(0,6).map(c=>`<li>${esc(c[1])}</li>`).join('')||'<li>Everything in the level below</li>'}</ul>${i>0?`<div class="faint" style="font-size:12px;margin-top:4px">Plus everything in ${TIER_DEF[i-1].n}</div>`:''}<div class="actions">${curTier()===i?'<span class="owned big">Current</span>':`<button class="btn small ${i===need?'primary':''}" data-pickplan="${i}">${i===0?'Register free':'Subscribe (test)'}</button>`}</div></div>`).join('')}`);
- $('#dBody').onclick=e=>{const b=e.target.closest('[data-pickplan]');if(!b)return;const t=+b.dataset.pickplan;if(IMP!=null){closeDrawerSoft();setImp(t);toast(`Preview switched to ${TIER_DEF[t].n}. Stripe checkout simulated.`)}else toast(`In the build this opens Stripe Checkout for ${TIER_DEF[t].n}.`)}}
+ $('#dBody').onclick=e=>{const b=e.target.closest('[data-pickplan]');if(!b)return;const t=+b.dataset.pickplan;if(VISITOR){toast(`In the full product this opens Stripe Checkout for ${TIER_DEF[t].n}. The demo stays at Level 1.`);return}if(IMP!=null){closeDrawerSoft();setImp(t);toast(`Preview switched to ${TIER_DEF[t].n}. Stripe checkout simulated.`)}else toast(`In the build this opens Stripe Checkout for ${TIER_DEF[t].n}.`)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-plans]');if(b){e.preventDefault();openPlans(+b.dataset.plans)}});
 function renderTiers(M){const groups=[...new Set(CAP_DEF.map(c=>c[2]))];const cols=[0,1,2,3,9];
  M.innerHTML=`<div class="ph"><h3 class="grow">Capabilities and tiers</h3><button class="btn small" id="capReset">Reset to defaults</button></div>
@@ -2463,6 +2487,97 @@ function renderConcept(){const k=CP.key;const I=exInfo(k);const t=I.term||(termI
  $('#cpCopy').onclick=()=>{try{navigator.clipboard.writeText(policy).then(()=>toast('Policy starter copied.'),()=>toast('Copy is blocked here.'))}catch(_){toast('Copy is blocked here.')}};
  $('#v-concept').scrollTop=0}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cons]');if(!b)return;e.preventDefault();go('home');startConsult(SYMPTOMS[+b.dataset.cons])});
+
+
+/* ============ shared-link access: owner sees all; everyone else registers and sees Level 1 ============ */
+/* Demo gate only. Every viewer gets the same page source, so real enforcement belongs on the server in the production build. */
+let VISITOR=false;const REG_KEY='usmbok-brain-reg-v1';
+function loadReg(){try{return JSON.parse(localStorage.getItem(REG_KEY)||'null')}catch(e){return null}}
+function enterVisitor(){VISITOR=true;document.body.classList.add('visitor');ROLE='member';setImp(1);$('#impBar').hidden=true;$('#impBtn').hidden=true;$('#role').closest('.field').hidden=true;$('#demoChip').hidden=false;
+ const r=loadReg();if(r){$('#gate').remove();toast(`Welcome${r.name?', '+r.name.split(' ')[0]:''}. You're viewing the demo at Level 1.`);if(['publishing','admin','roadmap'].includes(viewNow))go('home')}else showRegForm()}
+function showRegForm(){$('#gateCard').innerHTML=`<div class="gatebrand"><img src="globe.png" alt="" width="40" height="40"><span class="wordmark">USM<span class="bok">BOK</span><sup class="reg">®</sup></span><span class="app-name">Brain</span></div>
+ <h2 id="gateTitle">Register to view the demo</h2><p class="muted" style="margin-top:0">This is a confidential prototype. Register to explore it at Level 1 member access.</p>
+ <form id="regForm" novalidate><label class="fgroup"><span class="lbl">Full name</span><input class="inp" id="regName" required autocomplete="name"></label>
+ <label class="fgroup"><span class="lbl">Organization</span><input class="inp" id="regOrg" required autocomplete="organization"></label>
+ <label class="fgroup"><span class="lbl">Work email</span><input class="inp" id="regEmail" type="email" required autocomplete="email"></label>
+ <label class="fgroup"><span class="lbl">Your role</span><select id="regRole" class="inp"><option>Consultant</option><option>Service manager</option><option>IT leader</option><option>Customer support leader</option><option>HR leader</option><option>Other</option></select></label>
+ <label class="gatechk"><input type="checkbox" id="regOk"> I understand this is a confidential prototype with synthesized data, and I won't share it.</label>
+ <p class="gateerr" id="regErr" role="alert"></p>
+ <button class="btn primary" type="submit" style="width:100%">Register and continue</button></form>
+ <p class="faint" style="font-size:11.5px;margin:10px 0 0">For this demo, your registration is kept in this browser only. Nothing is sent anywhere.</p>`;
+ $('#regForm').onsubmit=e=>{e.preventDefault();const name=$('#regName').value.trim(),org=$('#regOrg').value.trim(),email=$('#regEmail').value.trim();
+  const err=!name?'Please enter your name.':!org?'Please enter your organization.':!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?'Please enter a valid work email.':!$('#regOk').checked?'Please confirm the prototype terms.':'';
+  if(err){$('#regErr').textContent=err;return}try{localStorage.setItem(REG_KEY,JSON.stringify({name,org,email,role:$('#regRole').value,at:new Date().toISOString()}))}catch(_){}
+  $('#gate').remove();toast(`Welcome, ${name.split(' ')[0]}. You're viewing the demo at Level 1.`);go('home')};setTimeout(()=>{const n=$('#regName');if(n)n.focus()},50)}
+function enterOwner(){const g=$('#gate');if(g)g.remove()}
+(async()=>{let owner=false;try{if(window.claude&&claude.use){const u=await claude.use('user');owner=u?!!(await u.isOwner()):false}}catch(e){owner=false}if(owner)enterOwner();else enterVisitor()})();
+/* a visitor can't leave Level 1 */
+const _setImp=setImp;setImp=function(t){if(VISITOR&&t!==1){toast('The shared demo is fixed at Level 1.');t=1}return _setImp(t)};
+
+
+/* ============ research editing: edit any item, compare with the closest match, dictate, polish, save, delete with confirmation ============ */
+let RED=null;
+/* themed confirmation dialog; resolves true or false */
+function confirmBox(title,msg,ok,danger){return new Promise(res=>{const d=document.createElement('div');d.className='cfm';d.setAttribute('role','alertdialog');d.setAttribute('aria-modal','true');
+ d.innerHTML=`<div class="cfmcard"><h3>${esc(title)}</h3><p class="muted">${esc(msg)}</p><div class="actions" style="justify-content:flex-end"><button class="btn" data-cf="0">Cancel</button><button class="btn ${danger?'dangerbtn':'primary'}" data-cf="1">${esc(ok)}</button></div></div>`;
+ document.body.appendChild(d);const done=v=>{d.remove();document.removeEventListener('keydown',kd,true);res(v)};const kd=e=>{if(e.key==='Escape'){e.stopPropagation();done(false)}};document.addEventListener('keydown',kd,true);
+ d.onclick=e=>{const b=e.target.closest('[data-cf]');if(b)done(b.dataset.cf==='1');else if(e.target===d)done(false)};setTimeout(()=>d.querySelector('[data-cf="0"]').focus(),20)})}
+const toks=t=>t.toLowerCase().replace(/[^a-z0-9\s-]/g,' ').split(/\s+/).filter(w=>w.length>3);
+function closeMatch(text,ai,dup){const A=new Set(toks(text));let best=null;const pool=[...(dup?[dup.i]:[]),...(areas[ai]?areas[ai].stmts.slice(0,400):[])];
+ for(const i of pool){const B=new Set(toks(stmtText(i)));let inter=0;A.forEach(w=>{if(B.has(w))inter++});const sc=inter/Math.max(1,A.size+B.size-inter);if(!best||sc>best.sc)best={i,sc}}
+ if(best)best.pct=dup&&best.i===dup.i?dup.score:Math.round(Math.min(.99,best.sc*1.6)*100);return best}
+function wordDiff(a,b){const A=a.split(/\s+/),B=b.split(/\s+/);const n=A.length,m=B.length;const L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=A[i].toLowerCase()===B[j].toLowerCase()?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ let i=0,j=0;const oa=[],ob=[];while(i<n&&j<m){if(A[i].toLowerCase()===B[j].toLowerCase()){oa.push(esc(A[i]));ob.push(esc(B[j]));i++;j++}else if(L[i+1][j]>=L[i][j+1]){oa.push(`<del>${esc(A[i])}</del>`);i++}else{ob.push(`<ins>${esc(B[j])}</ins>`);j++}}
+ while(i<n)oa.push(`<del>${esc(A[i++])}</del>`);while(j<m)ob.push(`<ins>${esc(B[j++])}</ins>`);return[oa.join(' '),ob.join(' ')]}
+/* dictation: real speech-to-text where the viewer's app offers it, otherwise a simulated sample */
+let DICT=null,DCB=null;(async()=>{try{if(window.claude&&claude.use)DICT=await claude.use('dictation');if(DICT){let base='';DICT.onPartial(({text})=>DCB&&DCB.t(base+text,false));DICT.onFinal(({text})=>{base+=text+' ';DCB&&DCB.t(base,true)});DICT.onState(({state})=>{if(state==='listening'&&DCB&&!DCB.on){DCB.on=1;base=''}if(state==='idle'&&DCB){const d=DCB.d;DCB=null;base='';d()}})}}catch(e){DICT=null}})();
+const DICT_SAMPLE='um so I think when a patient books online we need to make sure that they get a confirmation straight away and also we should try to tell them who to contact if something changes';
+function startDictation(onText,onDone){if(DICT){try{DCB={t:onText,d:onDone,on:0};DICT.start().catch(e=>{toast(e&&e.code==='not_granted'?'Dictation is turned off for this page.':'Dictation could not start.');onDone()});return()=>{try{DICT.stop()}catch(_){}}}catch(e){}}
+ const w=DICT_SAMPLE.split(' ');let k=0,txt='';const t=setInterval(()=>{txt+=(k?' ':'')+w[k++];onText(txt,false);if(k>=w.length){clearInterval(t);onText(txt,true);onDone()}},90);return()=>{clearInterval(t);onText(txt,true);onDone()}}
+function openREditor(kind,k){const s=sources[srcSel];if(kind==='cand'){const c=s.cands[k];RED={src:srcSel,kind,k,draft:{text:c.text,area:c.area,concepts:[...c.concepts]},dirty:false,pol:null,rec:null}}
+ else RED={src:srcSel,kind:'src',draft:{name:s.name,type:s.type,sector:s.sector==null?-1:s.sector,areas:[...(s.areas||[])],notes:s.notes||''},dirty:false,pol:null,rec:null};renderResearch()}
+async function closeREditor(force){if(!force&&RED&&RED.dirty&&!(await confirmBox('Discard your changes?','You have edits that are not saved.','Discard changes',true)))return false;if(RED&&RED.rec)RED.rec();RED=null;renderResearch();return true}
+function saveREditor(){const s=sources[RED.src],d=RED.draft;if(RED.kind==='cand'){const c=s.cands[RED.k];if(!d.text.trim()){toast('The statement text is empty.');return false}c.text=d.text.trim();c.area=d.area;c.concepts=d.concepts;c.edited=true}
+ else{if(!d.name.trim()){toast('The source needs a name.');return false}s.name=d.name.trim();s.type=d.type;s.sector=d.sector<0?null:d.sector;s.areas=d.areas;s.notes=d.notes.trim()}
+ RED.dirty=false;toast('Saved.');renderCCResearch();return true}
+function renderREditor(){const s=sources[RED.src],d=RED.draft,E=$('#rDetail');const btns=`<div class="redbar"><button class="btn" data-rx="back">← Back to list</button><span class="grow"></span>${RED.dirty?'<span class="faint" style="font-size:12px">Unsaved changes</span>':''}<button class="btn" data-rx="save">Save</button><button class="btn primary" data-rx="saveclose">Save and close</button></div>`;
+ if(RED.kind==='src'){E.innerHTML=`<div class="ph"><div class="grow"><div class="eyebrow">Edit source</div><h2 style="font-size:17px">${esc(s.name)}</h2></div><button class="btn small ghost danger" data-rx="delsrc">Delete source</button></div>
+  <div class="redform"><label class="fgroup"><span class="lbl">Title</span><input class="inp" data-rf="name" value="${esc(d.name)}"></label>
+  <div class="dest"><label class="fgroup"><span class="lbl">Type</span><select class="inp" data-rf="type">${['PDF','DOCX','XLSX','CSV','TXT','URL'].map(t=>`<option ${t===d.type?'selected':''}>${t}</option>`).join('')}</select></label>
+  <label class="fgroup"><span class="lbl">Sector</span><select class="inp" data-rf="sector"><option value="-1">Universal</option>${SECTORS.map(x=>`<option value="${x.i}" ${x.i===d.sector?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label></div>
+  <div class="fgroup"><span class="lbl">Target knowledge areas</span><div class="chips">${d.areas.map((c,i)=>{const a=areaByCode(c);return`<span class="chip">${a?a.id+' '+esc(a.name):c}<button class="xbtn" data-rarm="${i}" aria-label="Remove">✕</button></span>`}).join('')||'<span class="faint">None yet</span>'}<select class="inp" data-rf="addarea" style="width:auto;padding:3px 6px"><option value="">Add an area…</option>${areas.filter(a=>!d.areas.includes(a.code)).map(a=>`<option value="${a.code}">${a.id} ${esc(a.name)}</option>`).join('')}</select></div></div>
+  <div class="fgroup"><span class="lbl">Notes</span>${toolbarHTML(false)}<textarea class="inp" rows="5" data-rf="notes" id="redText">${esc(d.notes)}</textarea></div></div>${btns}`}
+ else{
+  E.innerHTML=`<div class="ph"><div class="grow"><div class="eyebrow">Edit candidate statement · from ${esc(s.name)}</div></div><button class="btn small ghost danger" data-rx="delcand">Delete candidate</button></div>
+  <div class="redform"><div class="fgroup"><span class="lbl">Statement</span>${toolbarHTML(true)}<textarea class="inp" rows="4" data-rf="text" id="redText">${esc(d.text)}</textarea></div>
+  ${RED.pol?`<div class="polbox"><div class="eyebrow">LEO suggests</div>${RED.pol.out.map(x=>`<p style="margin:6px 0">${esc(x)}</p>`).join('')}<ul class="clean">${RED.pol.changes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="actions"><button class="btn small primary" data-rx="polapply">Use this wording</button><button class="btn small" data-rx="poldiscard">Keep mine</button></div></div>`:''}
+  <div class="dest"><label class="fgroup"><span class="lbl">Knowledge area</span><select class="inp" data-rf="area">${areaOptions(d.area)}</select></label><div class="fgroup"><span class="lbl">Concepts</span><div class="chips">${d.concepts.map((t,i)=>`<span class="chip">${esc(TERMS[t]?TERMS[t].name:'')}<button class="xbtn" data-rcrm="${i}" aria-label="Remove">✕</button></span>`).join('')||'<span class="faint">None</span>'}</div></div></div>
+  ${cmpHTML()}</div>${btns}`}}
+function cmpHTML(){const d=RED.draft,c=sources[RED.src].cands[RED.k];const m=closeMatch(d.text,d.area,c.dup);const[da,db]=m?wordDiff(stmtText(m.i),d.text):['',''];
+ return`<div class="cmp"><div class="ph" style="margin:0"><h4 class="grow" style="margin:0">Compare with the closest match</h4>${m?`<span class="conf">${m.pct}% similar</span>`:''}</div>
+   ${m?`<div class="cmpgrid"><div><div class="faint cmphd">Existing · <button class="idtag" data-open="${m.i}">${sid(m.i)}</button></div><div class="cmptxt">${da}</div></div><div><div class="faint cmphd">This candidate</div><div class="cmptxt">${db}</div></div></div>
+   <div class="actions"><button class="btn small" data-rx="useexisting">Use the existing wording</button><button class="btn small" data-rx="markdup">It's a duplicate: reject</button><span class="faint" style="font-size:12px">Red is only in the existing statement, green only in the candidate.</span></div>`:'<p class="faint">No close match found in this area.</p>'}</div>`}
+function toolbarHTML(pol){const on=!!(RED&&RED.rec);return`<div class="redtools"><button class="btn small ${on?'primary':''}" data-rx="dict" aria-pressed="${on}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> ${on?'Stop dictation':'Dictate'}</button>${pol?'<button class="btn small" data-rx="polish">✦ Polish with LEO</button>':''}${on?'<span class="faint rec">● Listening…</span>':''}</div>`}
+$('#rDetail').addEventListener('input',e=>{if(!RED)return;const f=e.target.dataset.rf;if(!f||f==='addarea')return;RED.draft[f]=e.target.value;RED.dirty=true;if(f==='text'){clearTimeout(RED.ct);RED.ct=setTimeout(()=>{const x=$('#rDetail .cmp');if(x&&RED)x.outerHTML=cmpHTML()},350)}const bar=$('#rDetail .redbar .faint');if(!bar){const g=$('#rDetail .redbar .grow');if(g)g.insertAdjacentHTML('afterend','<span class="faint" style="font-size:12px">Unsaved changes</span>')}});
+$('#rDetail').addEventListener('change',e=>{if(!RED)return;const f=e.target.dataset.rf;if(!f)return;if(f==='addarea'){if(e.target.value){RED.draft.areas.push(+e.target.value);RED.dirty=true;renderREditor()}return}
+ RED.draft[f]=f==='area'||f==='sector'?+e.target.value:e.target.value;RED.dirty=true;if(f==='area')renderREditor()});
+$('#rDetail').addEventListener('click',async e=>{const ed=e.target.closest('[data-cedit]');if(ed){openREditor('cand',+ed.dataset.cedit);return}if(e.target.closest('[data-redit]')){openREditor('src');return}
+ const cd=e.target.closest('[data-cdel]');if(cd){const s=sources[srcSel];const c=s.cands[+cd.dataset.cdel];if(await confirmBox('Delete this candidate?',`“${c.text.slice(0,90)}${c.text.length>90?'…':''}” will be removed from this source. This can't be undone.`,'Delete',true)){s.cands.splice(+cd.dataset.cdel,1);toast('Candidate deleted.');renderResearch();renderCCResearch()}return}
+ if(!RED)return;const rm=e.target.closest('[data-rarm]');if(rm){RED.draft.areas.splice(+rm.dataset.rarm,1);RED.dirty=true;renderREditor();return}
+ const cr=e.target.closest('[data-rcrm]');if(cr){RED.draft.concepts.splice(+cr.dataset.rcrm,1);RED.dirty=true;renderREditor();return}
+ const b=e.target.closest('[data-rx]');if(!b)return;const a=b.dataset.rx;const s=sources[RED.src];
+ if(a==='back')closeREditor();else if(a==='save'){if(saveREditor())renderREditor()}else if(a==='saveclose'){if(saveREditor())closeREditor(true)}
+ else if(a==='dict'){if(RED.rec){RED.rec();return}const f=RED.kind==='cand'?'text':'notes';const start=RED.draft[f]?RED.draft[f].replace(/\s*$/,' '):'';
+  RED.rec=startDictation((txt)=>{RED.draft[f]=start+txt;RED.dirty=true;const ta=$('#redText');if(ta)ta.value=RED.draft[f]},()=>{if(RED){RED.rec=null;renderREditor()}});renderREditor()}
+ else if(a==='polish'){RED.pol=polish(RED.draft.text);renderREditor();toast('LEO polished the wording (simulated). Review before using it.')}
+ else if(a==='polapply'){RED.draft.text=RED.pol.out.join(' ');RED.pol=null;RED.dirty=true;renderREditor()}else if(a==='poldiscard'){RED.pol=null;renderREditor()}
+ else if(a==='useexisting'){const m=closeMatch(RED.draft.text,RED.draft.area,s.cands[RED.k].dup);if(m){RED.draft.text=stmtText(m.i);RED.dirty=true;renderREditor()}}
+ else if(a==='markdup'){if(await confirmBox('Reject as a duplicate?','The candidate will be marked rejected and linked to the existing statement.','Reject as duplicate')){const c=s.cands[RED.k];c.state='rejected';c.dupOf=closeMatch(RED.draft.text,RED.draft.area,c.dup).i;if(s.cands.every(x=>x.state!=='pending'))s.status='reviewed';closeREditor(true);toast('Rejected as a duplicate.')}}
+ else if(a==='delcand'){if(await confirmBox('Delete this candidate?',"It will be removed from this source. This can't be undone.",'Delete',true)){s.cands.splice(RED.k,1);RED=null;renderResearch();renderCCResearch();toast('Candidate deleted.')}}
+ else if(a==='delsrc'){if(await confirmBox('Delete this source?',`“${s.name}” and its ${s.cands.length} candidate statements will be removed. Statements already accepted stay in the library. This can't be undone.`,'Delete source',true)){sources.splice(RED.src,1);RED=null;srcSel=0;renderResearch();renderCCResearch();toast('Source deleted.')}}});
+$('#rInbox').addEventListener('click',async e=>{const d=e.target.closest('[data-rdel]');if(!d)return;e.stopPropagation();const k=+d.dataset.rdel;const s=sources[k];
+ if(await confirmBox('Delete this source?',`“${s.name}” and its ${s.cands.length} candidate statements will be removed. Statements already accepted stay in the library. This can't be undone.`,'Delete source',true)){sources.splice(k,1);if(RED&&RED.src===k)RED=null;srcSel=Math.min(srcSel,sources.length-1);renderResearch();renderCCResearch();toast('Source deleted.')}},true);
 
 /* ============ init ============ */
 readColors();buildGlossary();buildAreaConcepts();seedSources();
