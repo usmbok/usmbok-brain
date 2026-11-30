@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.95.006 (2026-11-30)
+- LEO window resizes from any edge or corner, to any size within the app window (minimum 300 by 260). Docked LEO resizes from its left edge. The size is remembered in the browser; double-click an edge to reset.
+
 ## v0.95.005 (2026-11-30)
 - Research: edit any source (title, type, sector, target areas, notes) or candidate statement (text, area, concepts).
 - Compare a candidate with its closest existing statement, side by side with a word-level diff that updates as you type; use the existing wording or reject as a duplicate.

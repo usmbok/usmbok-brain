@@ -262,10 +262,10 @@ textarea.inp,input.inp,select.inp{width:100%;border:1px solid var(--line-2);back
 /* LEO assistant */
 .leo-fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(40px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;align-items:center;gap:8px;border:1px solid var(--line-2);background:var(--bg);color:var(--fg);border-radius:999px;padding:6px 14px 6px 6px;font-weight:700;box-shadow:var(--shadow)}
 .leo-fab .orb,.leo-orb{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--accent-strong),var(--accent) 55%,var(--glow-2) 100%);display:grid;place-items:center;color:var(--accent-fg);font-size:12px;font-weight:800;letter-spacing:.02em}
-.leo{position:fixed;left:0;top:0;width:min(440px,calc(100vw - 32px));height:min(560px,calc(100vh - 120px));min-width:300px;min-height:300px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);resize:both;z-index:35;background:var(--bg);border:1px solid var(--line-2);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.leo{position:fixed;left:0;top:0;width:min(440px,calc(100vw - 32px));height:min(560px,calc(100vh - 120px));min-width:300px;min-height:300px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);z-index:35;background:var(--bg);border:1px solid var(--line-2);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
 .leo-head{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:move;user-select:none;flex-wrap:wrap}
 .leo-body{flex:1}
-.leo.docked{left:auto!important;right:0!important;top:var(--top-h,58px)!important;height:calc(100% - var(--top-h,58px))!important;border-radius:0;border-right:0;border-bottom:0;resize:horizontal;max-height:none}
+.leo.docked{left:auto!important;right:0!important;top:var(--top-h,58px)!important;height:calc(100% - var(--top-h,58px))!important;border-radius:0;border-right:0;border-bottom:0;max-height:none;max-width:calc(100vw - 120px)}
 .leo.docked .leo-head{cursor:default}
 .leo-tools{display:flex;gap:4px;margin-left:auto}
 .leo-body{padding:14px;overflow:auto;display:flex;flex-direction:column;gap:10px}
@@ -565,6 +565,13 @@ ul.clean{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
 .cmphd{font-size:12px;margin-bottom:4px}.cmptxt{font-size:14px;line-height:1.55;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px}
 .cmptxt del{background:color-mix(in srgb,var(--s-stale) 22%,transparent);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--s-stale) 70%,transparent);border-radius:3px;padding:0 2px}
 .cmptxt ins{background:color-mix(in srgb,var(--ok) 22%,transparent);text-decoration:none;border-radius:3px;padding:0 2px}
+.lrz{position:absolute;z-index:3;touch-action:none}.lrz-n,.lrz-s{left:12px;right:12px;height:8px;cursor:ns-resize}.lrz-n{top:-3px}.lrz-s{bottom:-3px}
+.lrz-e,.lrz-w{top:12px;bottom:12px;width:8px;cursor:ew-resize}.lrz-e{right:-3px}.lrz-w{left:-3px}
+.lrz-ne,.lrz-nw,.lrz-se,.lrz-sw{width:16px;height:16px}.lrz-ne{top:-3px;right:-3px;cursor:nesw-resize}.lrz-sw{bottom:-3px;left:-3px;cursor:nesw-resize}.lrz-nw{top:-3px;left:-3px;cursor:nwse-resize}.lrz-se{bottom:-3px;right:-3px;cursor:nwse-resize}
+.lrz-se::after{content:"";position:absolute;right:6px;bottom:6px;width:8px;height:8px;border-right:2px solid var(--line-2);border-bottom:2px solid var(--line-2);border-radius:0 0 3px 0;opacity:.8}
+.lrz:hover{background:color-mix(in srgb,var(--accent) 22%,transparent);border-radius:6px}
+.leo.docked .lrz:not(.lrz-w){display:none}.leo.docked .lrz-w{top:0;bottom:0}
+body.leo-resizing{user-select:none}
 </style>
 
 <div class="backdrop" aria-hidden="true"><img class="pz pz-light" src="puzzle-light.png" alt=""><img class="pz pz-dark" src="puzzle-dark.png" alt=""><canvas id="amb"></canvas></div>
@@ -601,7 +608,7 @@ ul.clean{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
       <span class="chip-syn" title="IDs, counts, dates and research are synthesized. Statement wording partly comes from the 2026 Guide.">Synthesized</span>
     </div>
     <span class="demochip" id="demoChip" hidden title="You are viewing the shared demo at Level 1">Demo · Level 1</span>
-    <span class="appver" id="appVer" title="Prototype version">v0.95.005</span>
+    <span class="appver" id="appVer" title="Prototype version">v0.95.006</span>
   </header>
 
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle"><div class="gatecard" id="gateCard"><p class="faint" style="margin:0">Checking access…</p></div></div>
@@ -858,6 +865,7 @@ ul.clean{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
     <div class="seg" id="leoMode" style="width:100%"><button data-v="ask" aria-pressed="true" style="flex:1">Ask</button><button data-v="dictate" aria-pressed="false" style="flex:1">Dictate</button><button data-v="polish" aria-pressed="false" style="flex:1">Polish</button><button data-v="settings" aria-pressed="false" style="flex:1">Settings</button></div></div>
   <div class="leo-focus" id="leoFocusBar"></div>
   <div class="leo-body" id="leoBody"></div>
+  <div class="lrz lrz-n" data-rz="n" aria-hidden="true"></div><div class="lrz lrz-s" data-rz="s" aria-hidden="true"></div><div class="lrz lrz-e" data-rz="e" aria-hidden="true"></div><div class="lrz lrz-w" data-rz="w" aria-hidden="true"></div><div class="lrz lrz-ne" data-rz="ne" aria-hidden="true"></div><div class="lrz lrz-nw" data-rz="nw" aria-hidden="true"></div><div class="lrz lrz-se" data-rz="se" aria-hidden="true"></div><div class="lrz lrz-sw" data-rz="sw" aria-hidden="true"></div>
 </section>
 <aside class="drawer" id="drawer" aria-label="Details"><div class="dhead"><button class="iconbtn" id="dBack" hidden aria-label="Back to the previous details" title="Back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="grow" id="dTitle"></div><button class="iconbtn" id="dClose" aria-label="Close details">✕</button></div><div class="dbody" id="dBody"></div></aside>
 <div class="tip" id="tip" hidden></div>
@@ -1578,6 +1586,21 @@ $('#leoFab').onclick=()=>{if($('#leo').hidden)leoOpen();else{$('#leo').hidden=tr
  H.addEventListener('pointerdown',e=>{if(L.classList.contains('docked')||e.target.closest('button,select,input'))return;d={x:e.clientX,y:e.clientY,l:L.offsetLeft,t:L.offsetTop};H.setPointerCapture(e.pointerId)});
  H.addEventListener('pointermove',e=>{if(!d)return;L.style.left=Math.min(innerWidth-80,Math.max(-L.offsetWidth+120,d.l+e.clientX-d.x))+'px';L.style.top=Math.min(innerHeight-50,Math.max(0,d.t+e.clientY-d.y))+'px'});
  H.addEventListener('pointerup',()=>d=null);
+ /* resize from any edge or corner, kept inside the app window */
+ const MINW=300,MINH=260,RZK='usmbok-brain-leo-size-v1';let r=null;
+ try{const z=JSON.parse(localStorage.getItem(RZK)||'null');if(z&&z.w&&z.h){L.style.width=z.w+'px';L.style.height=z.h+'px'}}catch(_){}
+ L.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-rz]');if(!h)return;e.preventDefault();e.stopPropagation();const b=L.getBoundingClientRect();r={dir:h.dataset.rz,x:e.clientX,y:e.clientY,l:b.left,t:b.top,w:b.width,h:b.height};h.setPointerCapture(e.pointerId);document.body.classList.add('leo-resizing')});
+ L.addEventListener('pointermove',e=>{if(!r)return;const dx=e.clientX-r.x,dy=e.clientY-r.y,D=r.dir,docked=L.classList.contains('docked');let{l,t,w,h}=r;const W=innerWidth,Hh=innerHeight;
+  if(D.includes('e')){w=Math.min(W-l,Math.max(MINW,r.w+dx))}
+  if(D.includes('w')){const nl=Math.min(r.l+r.w-MINW,Math.max(0,r.l+dx));w=r.w+(r.l-nl);l=nl}
+  if(!docked){if(D.includes('s')){h=Math.min(Hh-t,Math.max(MINH,r.h+dy))}
+   if(D.includes('n')){const nt=Math.min(r.t+r.h-MINH,Math.max(0,r.t+dy));h=r.h+(r.t-nt);t=nt}
+   L.style.left=l+'px';L.style.top=t+'px';L.style.height=h+'px'}
+  L.style.width=w+'px'});
+ const endRz=()=>{if(!r)return;r=null;document.body.classList.remove('leo-resizing');try{localStorage.setItem(RZK,JSON.stringify({w:L.offsetWidth,h:L.classList.contains('docked')?parseFloat(L.style.height)||L.offsetHeight:L.offsetHeight}))}catch(_){}};
+ L.addEventListener('pointerup',endRz);L.addEventListener('pointercancel',endRz);
+ L.addEventListener('dblclick',e=>{if(!e.target.closest('[data-rz]'))return;L.style.width='';L.style.height='';try{localStorage.removeItem(RZK)}catch(_){}});
+ addEventListener('resize',()=>{if(L.hidden||L.classList.contains('docked'))return;const b=L.getBoundingClientRect();if(b.width>innerWidth-16)L.style.width=(innerWidth-16)+'px';if(b.height>innerHeight-16)L.style.height=(innerHeight-16)+'px';const b2=L.getBoundingClientRect();if(b2.right>innerWidth)L.style.left=Math.max(0,innerWidth-b2.width-8)+'px';if(b2.bottom>innerHeight)L.style.top=Math.max(0,innerHeight-b2.height-8)+'px'});
  $('#leoDock').onclick=()=>{const on=L.classList.toggle('docked');document.documentElement.style.setProperty('--top-h',$('.top').offsetHeight+'px');$('#leoDock').textContent=on?'⇤':'⇥';$('#leoDock').title=on?'Float as a window':'Dock to the side'};})();
 $('#leoClose').onclick=()=>{$('#leo').hidden=true;$('#leoFab').setAttribute('aria-expanded','false')};
 function leoModelLabel(){$('#leoModel').textContent=(LEO.provider==='lovable'?'Lovable AI cloud':'Your API key')+' · '+LEO.model+' · simulated'}
