@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.95.009 (2026-11-30)
+- Lexicon: Home button returns to the top of the map (0-9 and A to Z) from any term, in map or list view.
+
 ## v0.95.008 (2026-11-30)
 - Term miner: optional knowledge domain and knowledge area pickers focus mining on that part of the USMBOK. Each candidate shows its area; accepted terms carry the area as a tag and as their publishing destination.
 - Mined term names keep acronyms such as IT.

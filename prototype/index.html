@@ -638,6 +638,7 @@ body.leo-resizing{user-select:none}
 .mnitem input{accent-color:var(--accent)}.mnmain{min-width:0}.mnname{font-weight:600;font-size:14px;display:flex;gap:6px;align-items:center}.mnsub{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mnclose{color:#d9a43a}
 .mnst{width:18px;text-align:center;font-weight:700}.mnst.accepted{color:var(--ok)}.mnst.rejected{color:var(--muted)}
 @media (max-width:700px){.mnitem{flex-wrap:wrap}.mnitem .lxicons{width:100%;justify-content:flex-end}}
+.lxhome{display:inline-flex;align-items:center;gap:6px}.lxhome[aria-current="true"]{border-color:var(--accent);color:var(--accent)}@media (max-width:600px){.lxhome span{display:none}}
 .mnfocus{justify-content:flex-end}.mnareasel{width:auto;max-width:100%;padding:4px 8px;font-size:12.5px}
 .fgroup label.mnchk,.fgroup .mnsrc label.btn,.mnchk,.mnsrc label.btn{font-size:13.5px;text-transform:none;letter-spacing:normal;font-weight:500;color:var(--fg)}
 .mnctx{margin:0;padding:6px 12px;border-left:3px solid var(--line-2);color:var(--muted);font-size:13.5px}.mnnamein{font-size:19px;font-weight:700;width:100%}
@@ -688,7 +689,7 @@ body.leo-resizing{user-select:none}
       <span class="chip-syn" title="IDs, counts, dates and research are synthesized. Statement wording partly comes from the 2026 Guide.">Synthesized</span>
     </div>
     <span class="demochip" id="demoChip" hidden title="You are viewing the shared demo at Level 1">Demo · Level 1</span>
-    <span class="appver" id="appVer" title="Prototype version">v0.95.008</span>
+    <span class="appver" id="appVer" title="Prototype version">v0.95.009</span>
   </header>
 
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle"><div class="gatecard" id="gateCard"><p class="faint" style="margin:0">Checking access…</p></div></div>
@@ -809,6 +810,7 @@ body.leo-resizing{user-select:none}
           <div class="lxhead">
             <div class="grow" style="min-width:0"><div class="eyebrow">USMBOK<sup>®</sup> Lexicon</div><h3 style="margin:2px 0 0">Key Terms and Concepts</h3><span class="meta" id="gMeta"></span></div>
             <div class="field lxfind"><input id="gq" placeholder="Find a term" aria-label="Find a term in the Lexicon" autocomplete="off"><div class="lxres" id="gqRes" hidden></div></div>
+            <button class="btn lxhome" id="lxHome" data-lxmap="R" title="Lexicon home: 0-9 and A to Z" aria-label="Lexicon home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></button>
             <div class="seg" id="lxMode" role="group" aria-label="Lexicon view"><button data-v="map" aria-pressed="true">Map</button><button data-v="list" aria-pressed="false">List</button><button data-v="mine" aria-pressed="false" data-lxmine="1" title="Find new terms for a sector or subsector">⛏ Term miner</button></div>
           </div>
           <div id="lxMap">
@@ -2714,7 +2716,7 @@ const lxIcoBtn=(n,label,attrs,cls='')=>`<button class="ico lxico ${cls}" ${attrs
 function renderGlossary(){const cats=['All','Core','Entity','Concept','Practice','Process','Policy','Artifact','Measure','Role','Added'];
  $('#segCat').innerHTML=cats.map(c=>`<button data-v="${c}" aria-pressed="${c===gCat}">${c}</button>`).join('');
  const live=TERMS.filter(t=>!t.gone);$('#gMeta').textContent=`${fmtN(live.length)} terms · ${fmtN(live.filter(t=>t.core).length)} core`;
- $$('#lxMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===GM.mode));if(GM.mode==='mine'&&!can('lexicon-mine'))GM.mode='map';$$('#lxMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===GM.mode));$('#lxMap').hidden=GM.mode!=='map';$('#lxList').hidden=GM.mode!=='list';$('#lxMine').hidden=GM.mode!=='mine';$('.lxfind').hidden=GM.mode==='mine';
+ $$('#lxMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===GM.mode));if(GM.mode==='mine'&&!can('lexicon-mine'))GM.mode='map';$$('#lxMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===GM.mode));$('#lxMap').hidden=GM.mode!=='map';$('#lxList').hidden=GM.mode!=='list';$('#lxMine').hidden=GM.mode!=='mine';$('.lxfind').hidden=GM.mode==='mine';$('#lxHome').hidden=GM.mode==='mine';$('#lxHome').setAttribute('aria-current',GM.mode==='map'&&GM.cur==='R');
  if(GM.mode==='map')renderGMap();else if(GM.mode==='list')renderTermList();else renderMine();renderSide();
  $('#lcOnt').textContent=`${ONT.entities.length} entities · ${ONT.relations.length} relationships · ${ONT.activities.length} activities across pre-service, service and post-service`;$('#lcSec').textContent=`${SECTORS.length} sectors · ${SECTORS.reduce((n,x)=>n+x.subs.length,0)} subsectors`}
 
@@ -2751,7 +2753,7 @@ function renderGMap(){const C=$('#gmCanvas');if(!C||GM.mode!=='map')return;const
 
 async function lxLeaveOk(){if(!LXED)return true;if(LXED.dirty&&!(await confirmBox('Discard your changes?','The definition you are editing has changes that are not saved.','Discard changes',true)))return false;if(LXED&&LXED.rec)LXED.rec();LXED=null;return true}
 async function gmGo(k){if(!k)return;if(k!==GM.cur||LXED){if(!(await lxLeaveOk()))return}if(k!==GM.cur){GM.hist=GM.hist.filter(x=>x!==GM.cur);GM.hist.push(GM.cur);if(GM.hist.length>20)GM.hist.shift();GM.cur=k;GM.page=0;GM.link=false}
- const i=kIdx(k);if(i!=null)gSel=i;if(GM.mode==='map')renderGMap();else markList();renderSide()}
+ const i=kIdx(k);if(i!=null)gSel=i;$('#lxHome').setAttribute('aria-current',GM.mode==='map'&&GM.cur==='R');if(GM.mode==='map')renderGMap();else markList();renderSide()}
 function selTerm(i,scroll){if(i==null||!TERMS[i])return;gmGo(tKey(i)).then(()=>{if(scroll&&GM.mode==='list'){const el=document.querySelector(`#termlist [data-tsel="${i}"]`);if(el)el.scrollIntoView({block:'nearest'});else{$('#gq').value=TERMS[i].name;gCat='All';renderGlossary()}}})}
 function markList(){$$('#termlist .lxrow').forEach(r=>r.setAttribute('aria-current',r.dataset.k===GM.cur))}
 
@@ -3082,6 +3084,7 @@ const CHANGELOG=[
   ['improvement','Home','LEO now greets you by name on the Home page.','all'],
   ['feature','Home','What’s new: announcements about updates, new features and news.','all'],
   ['improvement','Navigation','Pages now fade in gently. Admins can adjust the effect and its speed.','all']]},
+ {v:'0.95.009',d:'Nov 30, 2026',items:[['improvement','Lexicon','A Home button on the Lexicon returns to the top of the map (0-9 and A to Z) from any term.','all']]},
  {v:'0.95.008',d:'Nov 30, 2026',items:[['improvement','Lexicon','Term miner: optional knowledge domain and knowledge area pickers focus mining on that part of the USMBOK. Accepted terms carry the area as a tag and as their publishing destination.','staff']]},
  {v:'0.95.006',d:'Nov 30, 2026',items:[['improvement','LEO','Resize the LEO window by dragging any edge or corner. It remembers your size.','all']]},
  {v:'0.95.005',d:'Nov 30, 2026',items:[['feature','Research','Edit any source or candidate statement, and compare it side by side with the closest existing statement.','staff'],['feature','Research','Dictate, polish with LEO, Save, Save and close, and confirmation before any delete.','staff']]},
@@ -3090,7 +3093,7 @@ const CHANGELOG=[
  {v:'0.95.002',d:'Nov 29, 2026',items:[['feature','Concept Explorer','Search a concept and explore its satellites in a honeycomb.','all']]},
  {v:'0.95.001',d:'Nov 29, 2026',items:[['feature','Sectors','Industry sectors and subsectors, each with ontology maps at levels 0 to 3.','all'],['feature','Store','Sector packs you can buy (test mode).','all'],['feature','Admin','View as any tier, and set which tier unlocks each capability.','staff'],['improvement','Navigation','A Back button across the app.','all']]}];
 CHANGELOG.sort((a,b)=>b.v.localeCompare(a.v,undefined,{numeric:true}));CHANGELOG.forEach(r=>r.items=r.items.map((x,n)=>({id:r.v+'.'+n,t:x[0],area:x[1],text:x[2],aud:x[3]})));
-const APP_VER='0.95.008';
+const APP_VER='0.95.009';
 const ANN_SEED=[{id:'a4',title:'Meet the Lexicon',type:'feature',ver:'0.95.007',date:'Nov 30, 2026',pin:true,aud:0,live:true,src:['0.95.007.0','0.95.007.1'],body:'The Glossary is now the Lexicon. It opens on a mind map, so you can see broader, narrower and related terms at a glance. Click any term to move to it, or switch to the list to search.'},
  {id:'a3',title:'Resizable LEO window',type:'improvement',ver:'0.95.006',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.006.0'],body:'Drag any edge or corner of the LEO window to make it the size you want. It remembers your choice.'},
  {id:'a2',title:'Start a consultation with LEO',type:'feature',ver:'0.95.003',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.003.0'],body:'Tell LEO what brings you in today. It walks you through listen, analyze, probe, solution and treat, and ends with a consult note you can copy.'},
