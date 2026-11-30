@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.95.007 (2026-11-30)
+- Glossary renamed Lexicon. Opens on a TheBrain-style mind map: broader above, narrower below, related left, siblings right; click to navigate; recent path bar.
+- Term details beside the map, keeping related best practice statements, knowledge areas, relationships and sector labels.
+- Searchable list view with action icons (map, page, explore, edit, delete).
+- Rich text definitions with dictate, LEO generate and LEO polish; Save, Save and close, unsaved-change guard.
+- Drag from the N, S, E or W connector of the selected term to add or link a broader, narrower, related or sibling term, with context-sensitive search, type icons and tags.
+- Term miner: new terms for any sector or subsector from the web or files (PDF, Word, Markdown, text, Excel, CSV, HTML), compared with the Lexicon, reviewed, defined and sent to Publishing as Drafts.
+- Home: "Hi {first name}, I'm LEO, how can I help you today?" and a What's new announcements widget.
+- Admin: Change log and announcements (create announcements from change log items) and Page transitions (fade, 0.5 s default, adjustable).
+- demo-data/: synthetic data exported as JSON.
+
 ## v0.95.006 (2026-11-30)
 - LEO window resizes from any edge or corner, to any size within the app window (minimum 300 by 260). Docked LEO resizes from its left edge. The size is remembered in the browser; double-click an edge to reset.
 

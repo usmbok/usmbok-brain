@@ -1,0 +1,501 @@
+{
+ "ver": "2027.1-draft",
+ "entities": [
+  {
+   "id": "E1",
+   "name": "Service Consumer",
+   "kind": "Base entity",
+   "def": "The person or organization that receives and values a service."
+  },
+  {
+   "id": "E2",
+   "name": "Service Provider",
+   "kind": "Base entity",
+   "def": "The person or organization that offers and delivers a service."
+  },
+  {
+   "id": "E3",
+   "name": "Service",
+   "kind": "Concept",
+   "def": "A means of delivering value by facilitating outcomes the consumer wants."
+  },
+  {
+   "id": "E4",
+   "name": "Service Offering",
+   "kind": "Concept",
+   "def": "A defined package of service the provider makes available."
+  },
+  {
+   "id": "E5",
+   "name": "Service Catalog",
+   "kind": "Artifact",
+   "def": "The published list of service offerings."
+  },
+  {
+   "id": "E6",
+   "name": "Service Portfolio",
+   "kind": "Artifact",
+   "def": "All services in pipeline, catalog and retirement."
+  },
+  {
+   "id": "E7",
+   "name": "Service Portal",
+   "kind": "Artifact",
+   "def": "The place consumers find and request services."
+  },
+  {
+   "id": "E8",
+   "name": "Service Channel",
+   "kind": "Concept",
+   "def": "A route through which consumer and provider interact."
+  },
+  {
+   "id": "E9",
+   "name": "Service Request",
+   "kind": "Concept",
+   "def": "A consumer's formal ask for a service offering."
+  },
+  {
+   "id": "E10",
+   "name": "Service Level Agreement",
+   "kind": "Artifact",
+   "def": "The agreed levels of service between consumer and provider."
+  },
+  {
+   "id": "E11",
+   "name": "Desired Outcome",
+   "kind": "Concept",
+   "def": "The result the consumer wants from the service."
+  },
+  {
+   "id": "E12",
+   "name": "Service Experience",
+   "kind": "Experience",
+   "def": "The consumer's whole experience across pre-service, service and post-service."
+  },
+  {
+   "id": "E13",
+   "name": "Service Episode",
+   "kind": "Experience",
+   "def": "A bounded set of interactions with a clear start and end, such as resolving a billing query."
+  },
+  {
+   "id": "E14",
+   "name": "Elemental Experience",
+   "kind": "Experience",
+   "def": "The smallest experience component inside an episode, such as waiting or verifying identity."
+  },
+  {
+   "id": "E15",
+   "name": "Journey Phase",
+   "kind": "Journey",
+   "def": "One of three common phases: pre-service, service, post-service."
+  },
+  {
+   "id": "E16",
+   "name": "Activity",
+   "kind": "Journey",
+   "def": "A major thing done within a phase, such as Pay invoice."
+  },
+  {
+   "id": "E17",
+   "name": "Touchpoint",
+   "kind": "Journey",
+   "def": "A moment where consumer and provider meet."
+  },
+  {
+   "id": "E18",
+   "name": "Service Support",
+   "kind": "Practice",
+   "def": "Help given to consumers, part of the post-service phase."
+  },
+  {
+   "id": "E19",
+   "name": "Service Owner",
+   "kind": "Role",
+   "def": "Accountable for a service end to end."
+  },
+  {
+   "id": "E20",
+   "name": "Service Agent",
+   "kind": "Role",
+   "def": "A person or AI agent acting for the provider."
+  }
+ ],
+ "relations": [
+  [
+   "Service Consumer",
+   "consumes",
+   "Service"
+  ],
+  [
+   "Service Provider",
+   "offers",
+   "Service Offering"
+  ],
+  [
+   "Service Offering",
+   "listed in",
+   "Service Catalog"
+  ],
+  [
+   "Service Catalog",
+   "part of",
+   "Service Portfolio"
+  ],
+  [
+   "Service Catalog",
+   "published via",
+   "Service Portal"
+  ],
+  [
+   "Service Consumer",
+   "raises",
+   "Service Request"
+  ],
+  [
+   "Service Request",
+   "fulfilled by",
+   "Service Provider"
+  ],
+  [
+   "Service Offering",
+   "bound by",
+   "Service Level Agreement"
+  ],
+  [
+   "Service",
+   "creates",
+   "Desired Outcome"
+  ],
+  [
+   "Service Experience",
+   "spans",
+   "Journey Phase"
+  ],
+  [
+   "Service Experience",
+   "made up of",
+   "Service Episode"
+  ],
+  [
+   "Service Episode",
+   "composed of",
+   "Elemental Experience"
+  ],
+  [
+   "Activity",
+   "belongs to",
+   "Journey Phase"
+  ],
+  [
+   "Activity",
+   "occurs at",
+   "Touchpoint"
+  ],
+  [
+   "Touchpoint",
+   "uses",
+   "Service Channel"
+  ],
+  [
+   "Service Support",
+   "part of",
+   "Journey Phase"
+  ],
+  [
+   "Service Owner",
+   "accountable for",
+   "Service"
+  ],
+  [
+   "Service Owner",
+   "owns",
+   "Service Catalog"
+  ],
+  [
+   "Service Request",
+   "raised from",
+   "Service Catalog"
+  ],
+  [
+   "Service Portal",
+   "provides access to",
+   "Service Request"
+  ],
+  [
+   "Service Portfolio",
+   "governed by",
+   "Service Owner"
+  ]
+ ],
+ "activities": [
+  {
+   "id": "A1",
+   "name": "Discover services",
+   "phase": "pre",
+   "lane": "consumer"
+  },
+  {
+   "id": "A2",
+   "name": "Check eligibility",
+   "phase": "pre",
+   "lane": "front"
+  },
+  {
+   "id": "A3",
+   "name": "Register account",
+   "phase": "pre",
+   "lane": "consumer"
+  },
+  {
+   "id": "A4",
+   "name": "Onboard",
+   "phase": "pre",
+   "lane": "front"
+  },
+  {
+   "id": "A5",
+   "name": "Agree terms",
+   "phase": "pre",
+   "lane": "consumer"
+  },
+  {
+   "id": "A6",
+   "name": "Verify identity",
+   "phase": "pre",
+   "lane": "back"
+  },
+  {
+   "id": "A7",
+   "name": "Request service",
+   "phase": "service",
+   "lane": "consumer"
+  },
+  {
+   "id": "A8",
+   "name": "Book appointment",
+   "phase": "service",
+   "lane": "front"
+  },
+  {
+   "id": "A9",
+   "name": "Receive service",
+   "phase": "service",
+   "lane": "front"
+  },
+  {
+   "id": "A10",
+   "name": "Track progress",
+   "phase": "service",
+   "lane": "consumer"
+  },
+  {
+   "id": "A11",
+   "name": "Use self-service",
+   "phase": "service",
+   "lane": "consumer"
+  },
+  {
+   "id": "A12",
+   "name": "Fulfil request",
+   "phase": "service",
+   "lane": "back"
+  },
+  {
+   "id": "A13",
+   "name": "Schedule resources",
+   "phase": "service",
+   "lane": "back"
+  },
+  {
+   "id": "A14",
+   "name": "Pay invoice",
+   "phase": "post",
+   "lane": "consumer"
+  },
+  {
+   "id": "A15",
+   "name": "Issue invoice",
+   "phase": "post",
+   "lane": "back"
+  },
+  {
+   "id": "A16",
+   "name": "Get support",
+   "phase": "post",
+   "lane": "support"
+  },
+  {
+   "id": "A17",
+   "name": "Report an issue",
+   "phase": "post",
+   "lane": "consumer"
+  },
+  {
+   "id": "A18",
+   "name": "Resolve incident",
+   "phase": "post",
+   "lane": "support"
+  },
+  {
+   "id": "A19",
+   "name": "Give feedback",
+   "phase": "post",
+   "lane": "consumer"
+  },
+  {
+   "id": "A20",
+   "name": "Renew or change",
+   "phase": "post",
+   "lane": "front"
+  },
+  {
+   "id": "A21",
+   "name": "Offboard or unsubscribe",
+   "phase": "post",
+   "lane": "front"
+  }
+ ],
+ "episodes": [
+  {
+   "id": "EP1",
+   "name": "Set up my account",
+   "phase": "pre",
+   "acts": [
+    "A3",
+    "A6",
+    "A5"
+   ],
+   "els": [
+    "Find information",
+    "Fill a form",
+    "Verify identity",
+    "Get confirmation"
+   ]
+  },
+  {
+   "id": "EP2",
+   "name": "First appointment",
+   "phase": "service",
+   "acts": [
+    "A8",
+    "A9"
+   ],
+   "els": [
+    "Wait",
+    "Hand-off between people",
+    "Speak to a person"
+   ]
+  },
+  {
+   "id": "EP3",
+   "name": "Resolve a billing query",
+   "phase": "post",
+   "acts": [
+    "A14",
+    "A16",
+    "A18"
+   ],
+   "els": [
+    "Find information",
+    "Wait",
+    "Speak to a person",
+    "Get confirmation"
+   ]
+  },
+  {
+   "id": "EP4",
+   "name": "Report and fix an outage",
+   "phase": "post",
+   "acts": [
+    "A17",
+    "A18"
+   ],
+   "els": [
+    "Receive notification",
+    "Wait",
+    "Get confirmation"
+   ]
+  },
+  {
+   "id": "EP5",
+   "name": "Leave the service",
+   "phase": "post",
+   "acts": [
+    "A21",
+    "A14"
+   ],
+   "els": [
+    "Fill a form",
+    "Make a payment",
+    "Get confirmation"
+   ]
+  }
+ ],
+ "elements": [
+  {
+   "name": "Find information",
+   "effort": "low",
+   "mot": false
+  },
+  {
+   "name": "Fill a form",
+   "effort": "medium",
+   "mot": false
+  },
+  {
+   "name": "Verify identity",
+   "effort": "medium",
+   "mot": true
+  },
+  {
+   "name": "Wait",
+   "effort": "high",
+   "mot": true
+  },
+  {
+   "name": "Hand-off between people",
+   "effort": "high",
+   "mot": true
+  },
+  {
+   "name": "Receive notification",
+   "effort": "low",
+   "mot": false
+  },
+  {
+   "name": "Make a payment",
+   "effort": "medium",
+   "mot": true
+  },
+  {
+   "name": "Speak to a person",
+   "effort": "medium",
+   "mot": true
+  },
+  {
+   "name": "Get confirmation",
+   "effort": "low",
+   "mot": true
+  }
+ ],
+ "log": [
+  [
+   "Nov 27",
+   "Added Elemental Experience and linked it to Service Episode"
+  ],
+  [
+   "Nov 21",
+   "Moved Service Support into the post-service phase"
+  ],
+  [
+   "Nov 12",
+   "Added activity \"Pay invoice\" (post-service)"
+  ],
+  [
+   "Oct 30",
+   "Version 2026.4 published"
+  ]
+ ]
+}

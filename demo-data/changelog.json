@@ -1,0 +1,184 @@
+[
+ {
+  "v": "0.95.007",
+  "d": "Nov 30, 2026",
+  "items": [
+   {
+    "id": "0.95.007.0",
+    "t": "feature",
+    "area": "Lexicon",
+    "text": "The Glossary is now the Lexicon. It opens on a mind map: broader terms above, narrower below, related to the left and siblings to the right. Click any term to make it the center.",
+    "aud": "all"
+   },
+   {
+    "id": "0.95.007.1",
+    "t": "feature",
+    "area": "Lexicon",
+    "text": "Searchable list view with action icons: show in map, open page, explore, edit and delete.",
+    "aud": "all"
+   },
+   {
+    "id": "0.95.007.2",
+    "t": "feature",
+    "area": "Lexicon",
+    "text": "Write a definition or explanation in a rich text editor. Dictate it, or have LEO draft and polish it.",
+    "aud": "staff"
+   },
+   {
+    "id": "0.95.007.3",
+    "t": "feature",
+    "area": "Lexicon",
+    "text": "Drag from the dot on any side of the selected term to add or link a term, with search, a type icon and tags.",
+    "aud": "staff"
+   },
+   {
+    "id": "0.95.007.4",
+    "t": "feature",
+    "area": "Lexicon",
+    "text": "Term miner: find new terms for any sector or subsector from the web or your files. Only new terms are listed for review, and accepted terms go into Publishing as Drafts.",
+    "aud": "staff"
+   },
+   {
+    "id": "0.95.007.5",
+    "t": "improvement",
+    "area": "Home",
+    "text": "LEO now greets you by name on the Home page.",
+    "aud": "all"
+   },
+   {
+    "id": "0.95.007.6",
+    "t": "feature",
+    "area": "Home",
+    "text": "What’s new: announcements about updates, new features and news.",
+    "aud": "all"
+   },
+   {
+    "id": "0.95.007.7",
+    "t": "improvement",
+    "area": "Navigation",
+    "text": "Pages now fade in gently. Admins can adjust the effect and its speed.",
+    "aud": "all"
+   }
+  ]
+ },
+ {
+  "v": "0.95.006",
+  "d": "Nov 30, 2026",
+  "items": [
+   {
+    "id": "0.95.006.0",
+    "t": "improvement",
+    "area": "LEO",
+    "text": "Resize the LEO window by dragging any edge or corner. It remembers your size.",
+    "aud": "all"
+   }
+  ]
+ },
+ {
+  "v": "0.95.005",
+  "d": "Nov 30, 2026",
+  "items": [
+   {
+    "id": "0.95.005.0",
+    "t": "feature",
+    "area": "Research",
+    "text": "Edit any source or candidate statement, and compare it side by side with the closest existing statement.",
+    "aud": "staff"
+   },
+   {
+    "id": "0.95.005.1",
+    "t": "feature",
+    "area": "Research",
+    "text": "Dictate, polish with LEO, Save, Save and close, and confirmation before any delete.",
+    "aud": "staff"
+   }
+  ]
+ },
+ {
+  "v": "0.95.004",
+  "d": "Nov 30, 2026",
+  "items": [
+   {
+    "id": "0.95.004.0",
+    "t": "feature",
+    "area": "Access",
+    "text": "Shared links ask visitors to register and show Level 1 access only.",
+    "aud": "staff"
+   }
+  ]
+ },
+ {
+  "v": "0.95.003",
+  "d": "Nov 30, 2026",
+  "items": [
+   {
+    "id": "0.95.003.0",
+    "t": "feature",
+    "area": "Home",
+    "text": "\"What brings you in today?\" consultation path: listen, analyze, probe, solution and treat.",
+    "aud": "all"
+   },
+   {
+    "id": "0.95.003.1",
+    "t": "feature",
+    "area": "Concept pages",
+    "text": "Plain-language concept pages with definitions, good practice, how to inspect and a policy starter.",
+    "aud": "all"
+   },
+   {
+    "id": "0.95.003.2",
+    "t": "improvement",
+    "area": "Sectors",
+    "text": "Information Technology is the lead sector, followed by Customer Service and Human Resources.",
+    "aud": "all"
+   }
+  ]
+ },
+ {
+  "v": "0.95.002",
+  "d": "Nov 29, 2026",
+  "items": [
+   {
+    "id": "0.95.002.0",
+    "t": "feature",
+    "area": "Concept Explorer",
+    "text": "Search a concept and explore its satellites in a honeycomb.",
+    "aud": "all"
+   }
+  ]
+ },
+ {
+  "v": "0.95.001",
+  "d": "Nov 29, 2026",
+  "items": [
+   {
+    "id": "0.95.001.0",
+    "t": "feature",
+    "area": "Sectors",
+    "text": "Industry sectors and subsectors, each with ontology maps at levels 0 to 3.",
+    "aud": "all"
+   },
+   {
+    "id": "0.95.001.1",
+    "t": "feature",
+    "area": "Store",
+    "text": "Sector packs you can buy (test mode).",
+    "aud": "all"
+   },
+   {
+    "id": "0.95.001.2",
+    "t": "feature",
+    "area": "Admin",
+    "text": "View as any tier, and set which tier unlocks each capability.",
+    "aud": "staff"
+   },
+   {
+    "id": "0.95.001.3",
+    "t": "improvement",
+    "area": "Navigation",
+    "text": "A Back button across the app.",
+    "aud": "all"
+   }
+  ]
+ }
+]

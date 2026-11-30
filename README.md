@@ -44,3 +44,7 @@ A development specification that Lovable can build from will be added under `doc
 ---
 
 © 2026 Service Management 101 LLC. All Rights Reserved. USMBOK® is a registered trademark.
+
+## Demo data
+
+`demo-data/` holds the synthetic data behind the prototype as JSON (domains, areas, 25,771 statements, 5,594 Lexicon terms, sectors, ontology, research, publishing queue and more). See demo-data/README.md.

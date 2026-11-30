@@ -1,0 +1,57 @@
+[
+ {
+  "id": "a4",
+  "title": "Meet the Lexicon",
+  "type": "feature",
+  "ver": "0.95.007",
+  "date": "Nov 30, 2026",
+  "pin": true,
+  "aud": 0,
+  "live": true,
+  "src": [
+   "0.95.007.0",
+   "0.95.007.1"
+  ],
+  "body": "The Glossary is now the Lexicon. It opens on a mind map, so you can see broader, narrower and related terms at a glance. Click any term to move to it, or switch to the list to search."
+ },
+ {
+  "id": "a3",
+  "title": "Resizable LEO window",
+  "type": "improvement",
+  "ver": "0.95.006",
+  "date": "Nov 30, 2026",
+  "pin": false,
+  "aud": 0,
+  "live": true,
+  "src": [
+   "0.95.006.0"
+  ],
+  "body": "Drag any edge or corner of the LEO window to make it the size you want. It remembers your choice."
+ },
+ {
+  "id": "a2",
+  "title": "Start a consultation with LEO",
+  "type": "feature",
+  "ver": "0.95.003",
+  "date": "Nov 30, 2026",
+  "pin": false,
+  "aud": 0,
+  "live": true,
+  "src": [
+   "0.95.003.0"
+  ],
+  "body": "Tell LEO what brings you in today. It walks you through listen, analyze, probe, solution and treat, and ends with a consult note you can copy."
+ },
+ {
+  "id": "a1",
+  "title": "USMBOK Guide, 2027 edition",
+  "type": "news",
+  "ver": "",
+  "date": "Nov 28, 2026",
+  "pin": false,
+  "aud": 0,
+  "live": true,
+  "src": [],
+  "body": "The 2027 edition of the USMBOK Guide is on its way for January 2027. Subscribers will see updated statements in the Brain as each chapter is published."
+ }
+]
