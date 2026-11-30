@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.95.018 (Nov 30, 2026)
+- Skills catalog: Service Doctor (Level 1, Consulting, v1.0.0) is listed first and marked New. Its detail shows the real package files from skills/service-doctor.
+
 ## v0.95.017 (Nov 30, 2026)
 - LEO modes by icon: Listen, Analyze, Probe, Solution, Treat. Pick one on Home (under the prompt), in the LEO window, or when starting a conversation on the LEO page; the conversation starts at that phase. Coach, Auditor and Librarian perspectives from v0.95.016 are removed.
 

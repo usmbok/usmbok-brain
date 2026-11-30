@@ -804,7 +804,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
       <span class="chip-syn" title="IDs, counts, dates and research are synthesized. Statement wording partly comes from the 2026 Guide.">Synthesized</span>
     </div>
     <span class="demochip" id="demoChip" hidden title="You are viewing the shared demo at Level 1">Demo · Level 1</span>
-    <span class="appver" id="appVer" title="Prototype version">v0.95.017</span>
+    <span class="appver" id="appVer" title="Prototype version">v0.95.018</span>
   </header>
 
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle"><div class="gatecard" id="gateCard"><p class="faint" style="margin:0">Checking access…</p></div></div>
@@ -1891,6 +1891,7 @@ new ResizeObserver(()=>{if(viewNow==='command')drawPulse()}).observe($('#pulseWr
 const TIERS=['Registered','Level 1','Level 2','Level 3'];
 const CLIENTS=['LEO (Lovable AI)','Claude Code','Claude Desktop','Custom API model'];
 const CAT=[
+ ['service-doctor',1,'Consulting','Consult on a service problem the way a doctor sees a patient: listen, analyze, probe, solution, treat. Cites USMBOK good practice, keeps a consult note and ends with a 30/60/90-day plan. Portable to any AI assistant.',[1,2,3,4,5,6,7,8,9],'all'],
  ['polish-statement',0,'Authoring','Rewrite a dictated or rough statement into USMBOK house style, naming the accountable role.',[], 'all'],
  ['find-term',0,'Lexicon','Look up a term, its definition, its sector synonyms and the statements that use it.',[],'all'],
  ['area-summary',0,'Knowledge','Summarize a knowledge area: its purpose, key statements, and what changed this year.',[],'all'],
@@ -1917,6 +1918,8 @@ const CATS=CAT.map(([id,tier,cat,desc,doms,sector],k)=>{const h=hashStr(id);cons
  return{id,tier,cat,desc,doms:doms.length?doms:[1+h%9,1+(h>>4)%9].filter((v,i,a)=>a.indexOf(v)===i),sector,ver,installs:40+h%2400,updated:`${['Sep','Oct','Nov'][h%3]} ${1+h%27}, 2026`,
   clients:CLIENTS.filter((c,i)=>i<2||((h>>i)&1)),edition:tier>=2&&h%2?'2027 (preview)':'2026',
   log:[[ver,'Tightened wording rules and added sector relabelling.'],[`${1+h%3}.${Math.max(0,h%7-1)}.0`,'Added a Claude Desktop variant.'],['1.0.0','First release.']]}});
+(()=>{const c=CATS.find(x=>x.id==='service-doctor');if(!c)return;Object.assign(c,{ver:'1.0.0',installs:1,updated:'Nov 30, 2026',edition:'2026',real:true,isNew:true,clients:['LEO (Lovable AI)','Claude Code','Claude Desktop','Custom API model','ChatGPT, Gemini, Copilot (portable prompt)'],
+ log:[['1.0.0','First release: the five phases, starting at any phase, the consult note, a portable prompt for other assistants, the 54 knowledge areas and common presenting situations.']]})})();
 function skFiltered(){const q=($('#skq').value||'').trim().toLowerCase();return CATS.filter(c=>(skState.tier<0||c.tier===skState.tier)&&(skState.sector==='all'||c.sector==='all'||c.sector===skState.sector)&&(skState.dom<0||c.doms.includes(skState.dom))&&(!q||c.id.includes(q)||c.desc.toLowerCase().includes(q)||c.cat.toLowerCase().includes(q)))}
 let skInit=false;
 function renderSkillCat(){if(!skInit){skInit=true;
@@ -1940,7 +1943,7 @@ function drawSkillGrid(){const L=skFiltered();$('#skShown').textContent=`${L.len
   <td><div class="icoacts">${icoBtn('view',c.id,'View details')}${inst?icoBtn('run',c.id,'Run in LEO')+icoBtn('uninstall',c.id,'Installed. Click to uninstall','on'):locked?icoBtn('upgrade',c.id,'Needs '+TIERS[c.tier]+'. Upgrade'):icoBtn('install',c.id,'Install')}</div></td></tr>`}).join('')}</table></div>`:'<p class="muted">No skills match these filters.</p>';return}
  $('#skGrid').style.display='';
  $('#skGrid').innerHTML=L.map(c=>{const locked=c.tier>skState.plan,inst=skState.installed.has(c.id);return`<button class="skcard" data-sk="${c.id}">
-  <div style="display:flex;gap:6px;align-items:center"><span class="tier t${c.tier}">${TIERS[c.tier]}</span><span class="faint" style="font-size:12px">${c.cat}</span><span class="grow"></span><span class="faint mono" style="font-size:11.5px">v${c.ver}</span></div>
+  <div style="display:flex;gap:6px;align-items:center"><span class="tier t${c.tier}">${TIERS[c.tier]}</span><span class="faint" style="font-size:12px">${c.cat}</span>${c.isNew?'<span class="annbadge feature">New</span>':''}<span class="grow"></span><span class="faint mono" style="font-size:11.5px">v${c.ver}</span></div>
   <h4>/${c.id}</h4><p>${esc(c.desc)}</p>
   <div class="chips">${c.doms.map(n=>`<span class="chip">USM${n}XX</span>`).join('')}${c.sector!=='all'?`<span class="chip">${esc(c.sector)}</span>`:''}</div>
   <div class="skfoot"><span>${fmtN(c.installs)} installs</span><span class="grow"></span>${inst?'<span style="color:var(--ok);font-weight:600">Installed</span>':locked?`<span class="lock">Needs ${TIERS[c.tier]}</span>`:'<span style="color:var(--accent);font-weight:600">Install</span>'}</div></button>`}).join('')||'<p class="muted">No skills match these filters.</p>'}
@@ -1950,7 +1953,7 @@ function openSkill(id){const c=CATS.find(x=>x.id===id);if(!c)return;const locked
  `<div class="chips"><span class="tier t${c.tier}">${TIERS[c.tier]}</span><span class="pill">v${c.ver}</span><span class="pill">Edition ${c.edition}</span><span class="pill">${fmtN(c.installs)} installs</span></div>
  <p class="stext">${esc(c.desc)}</p>
  <div class="dsec"><h4>Works with</h4><div class="chips">${c.clients.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>
- <div class="dsec"><h4>Package</h4><ul class="tree"><li>${c.id}/</li><li>&nbsp;├─ SKILL.md <span class="faint">instructions LEO follows</span></li><li>&nbsp;├─ README.md <span class="faint">for people</span></li><li>&nbsp;├─ metadata.json <span class="faint">catalog entry</span></li><li>&nbsp;├─ references/ <span class="faint">loaded only when needed</span></li><li>&nbsp;└─ variants/ <span class="faint">${c.clients.length} AI tools</span></li></ul></div>
+ <div class="dsec"><h4>Package</h4>${c.real?`<ul class="tree"><li>${c.id}/</li><li>&nbsp;├─ SKILL.md <span class="faint">the method, Agent Skills format</span></li><li>&nbsp;├─ PORTABLE-PROMPT.md <span class="faint">paste into any assistant</span></li><li>&nbsp;├─ README.md <span class="faint">install steps per platform</span></li><li>&nbsp;├─ references/usmbok-areas.md <span class="faint">9 domains, 54 areas</span></li><li>&nbsp;├─ references/presenting-situations.md <span class="faint">cues, probes, starter plans</span></li><li>&nbsp;└─ examples/sample-consultation.md</li></ul><p class="faint" style="font-size:12px;margin:6px 0 0">Source: usmbok-brain repo, skills/service-doctor (zip included). Area names and situations are draft until checked against the 2027 Guide.</p></div><div class="dsec" hidden>`:''}<ul class="tree"><li>${c.id}/</li><li>&nbsp;├─ SKILL.md <span class="faint">instructions LEO follows</span></li><li>&nbsp;├─ README.md <span class="faint">for people</span></li><li>&nbsp;├─ metadata.json <span class="faint">catalog entry</span></li><li>&nbsp;├─ references/ <span class="faint">loaded only when needed</span></li><li>&nbsp;└─ variants/ <span class="faint">${c.clients.length} AI tools</span></li></ul></div>
  <div class="dsec"><h4>metadata.json</h4><pre class="code">${esc(JSON.stringify(meta,null,2))}</pre></div>
  <div class="dsec"><h4>Changelog</h4><ul class="hist">${c.log.map(l=>`<li><strong>v${l[0]}</strong> ${esc(l[1])}</li>`).join('')}</ul></div>
  <div class="actions">${inst?`<button class="btn" data-skrun="${c.id}">Run in LEO</button><button class="btn ghost" data-skun="${c.id}">Uninstall</button>`:locked?`<button class="btn primary" data-skup="${c.tier}">Upgrade to ${TIERS[c.tier]}</button>`:`<button class="btn primary" data-skin="${c.id}">Install</button>`}</div>
@@ -3279,6 +3282,7 @@ const CHANGELOG=[
   ['improvement','Home','LEO now greets you by name on the Home page.','all'],
   ['feature','Home','What’s new: announcements about updates, new features and news.','all'],
   ['improvement','Navigation','Pages now fade in gently. Admins can adjust the effect and its speed.','all']]},
+ {v:'0.95.018',d:'Nov 30, 2026',items:[['feature','Skills','Service Doctor is in the Skills catalog: the doctor consulting method (listen, analyze, probe, solution, treat) packaged to work in LEO, Claude or any AI assistant.','all']]},
  {v:'0.95.017',d:'Nov 30, 2026',items:[['feature','LEO','Pick LEO’s mode with icons: Listen, Analyze, Probe, Solution or Treat. It’s on Home under the prompt, in the LEO window and on the LEO page, and the conversation starts at the phase you pick.','all']]},
  {v:'0.95.016',d:'Nov 30, 2026',items:[['improvement','Second Brain','IA4Service COSMOS is now a larger, outlined IA4 hex on the outer applications ring. The outline turns green when connected.','all']]},
  {v:'0.95.015',d:'Nov 30, 2026',items:[['feature','Sectors','Chevrons in the sector list expand and collapse each sector to show its subsectors at every level, with Expand all and Collapse all. Filtering also finds subsectors.','all']]},
@@ -3296,7 +3300,7 @@ const CHANGELOG=[
  {v:'0.95.002',d:'Nov 29, 2026',items:[['feature','Concept Explorer','Search a concept and explore its satellites in a honeycomb.','all']]},
  {v:'0.95.001',d:'Nov 29, 2026',items:[['feature','Sectors','Industry sectors and subsectors, each with ontology maps at levels 0 to 3.','all'],['feature','Store','Sector packs you can buy (test mode).','all'],['feature','Admin','View as any tier, and set which tier unlocks each capability.','staff'],['improvement','Navigation','A Back button across the app.','all']]}];
 CHANGELOG.sort((a,b)=>b.v.localeCompare(a.v,undefined,{numeric:true}));CHANGELOG.forEach(r=>r.items=r.items.map((x,n)=>({id:r.v+'.'+n,t:x[0],area:x[1],text:x[2],aud:x[3]})));
-const APP_VER='0.95.017';
+const APP_VER='0.95.018';
 const ANN_SEED=[{id:'a4',title:'Meet the Lexicon',type:'feature',ver:'0.95.007',date:'Nov 30, 2026',pin:true,aud:0,live:true,src:['0.95.007.0','0.95.007.1'],body:'The Glossary is now the Lexicon. It opens on a mind map, so you can see broader, narrower and related terms at a glance. Click any term to move to it, or switch to the list to search.'},
  {id:'a3',title:'Resizable LEO window',type:'improvement',ver:'0.95.006',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.006.0'],body:'Drag any edge or corner of the LEO window to make it the size you want. It remembers your choice.'},
  {id:'a2',title:'Start a consultation with LEO',type:'feature',ver:'0.95.003',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.003.0'],body:'Tell LEO what brings you in today. It walks you through listen, analyze, probe, solution and treat, and ends with a consult note you can copy.'},

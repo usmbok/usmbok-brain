@@ -1,5 +1,13 @@
 [
  {
+  "id": "service-doctor",
+  "tier": "Level 1",
+  "category": "Consulting",
+  "description": "Consult on a service problem the way a doctor sees a patient: listen, analyze, probe, solution, treat. Cites USMBOK good practice, keeps a consult note and ends with a 30/60/90-day plan. Portable to any AI assistant.",
+  "version": "1.0.0",
+  "package": "skills/service-doctor"
+ },
+ {
   "id": "draft-statement",
   "g": "DS",
   "model": "Opus 5.5",
