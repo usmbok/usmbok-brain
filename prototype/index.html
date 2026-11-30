@@ -757,6 +757,17 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
 .leopersp{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:4px}.leopersp .persp{justify-content:flex-start}.leopersp .perspb{font-size:12px;padding:3px 9px}.leopersp .perspst{justify-content:flex-start}.leopersp .perspst li{min-width:0;padding:2px 6px}.leopersp .perspst li span{display:none}
 .lclead{font-weight:600}.lcpersp{font-size:12px;display:inline-flex;align-items:center;gap:4px}
 @media (max-width:640px){.perspst li span{display:none}.perspst li{min-width:0}}
+
+.lmpick{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}
+.lmb{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:72px;padding:8px 10px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer}
+.lmb:hover{color:var(--fg);border-color:var(--accent)}.lmb .lmi{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent)}
+.lmb[aria-checked="true"]{border-color:var(--accent);color:var(--fg);font-weight:700;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}.lmb[aria-checked="true"] .lmi{background:var(--accent);color:var(--accent-fg)}
+.lmarrow{color:var(--faint);font-size:13px}
+.lmdesc{margin:8px auto 0;max-width:520px;text-align:center;font-size:13px;color:var(--muted)}
+.lmpick.sm{justify-content:flex-start;gap:2px}.lmpick.sm .lmb{flex-direction:row;min-width:0;padding:3px 8px 3px 4px;border-radius:99px;font-size:12px;gap:5px}.lmpick.sm .lmi{width:22px;height:22px}.lmpick.sm .lmarrow{display:none}.hlog{white-space:nowrap}
+.lcmodes{margin-top:18px}
+.lcsteps button{display:inline-flex;align-items:center;gap:5px}
+@media (max-width:640px){.lmb{min-width:0;padding:6px}.lmb .lmn{font-size:11px}.lmarrow{display:none}.lcsteps button span{display:none}.lcsteps button{padding:4px 8px}.lmpick.sm .lmn{display:none}}
 </style>
 
 <div class="backdrop" aria-hidden="true"><img class="pz pz-light" src="puzzle-light.png" alt=""><img class="pz pz-dark" src="puzzle-dark.png" alt=""><canvas id="amb"></canvas></div>
@@ -793,7 +804,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
       <span class="chip-syn" title="IDs, counts, dates and research are synthesized. Statement wording partly comes from the 2026 Guide.">Synthesized</span>
     </div>
     <span class="demochip" id="demoChip" hidden title="You are viewing the shared demo at Level 1">Demo · Level 1</span>
-    <span class="appver" id="appVer" title="Prototype version">v0.95.016</span>
+    <span class="appver" id="appVer" title="Prototype version">v0.95.017</span>
   </header>
 
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle"><div class="gatecard" id="gateCard"><p class="faint" style="margin:0">Checking access…</p></div></div>
@@ -1001,7 +1012,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
           <p class="muted">Describe the situation in your client's words, or search for a concept, practice or statement ID.</p>
           <div class="hsearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hq" placeholder="e.g. Our service desk is overwhelmed, or service catalog, or USM540-0012" aria-label="What brings you in today?" autocomplete="off"><button class="btn primary" id="hGo">Start consultation</button></div>
           <div class="hres" id="hRes" hidden></div>
-          <div class="hpwrap"><span class="faint" style="font-size:12px">LEO's perspective</span><div id="hPerspBox"></div></div>
+          <div class="hpwrap"><span class="faint" style="font-size:12px">How should LEO help? Pick where to start.</span><div id="hPerspBox"></div></div>
           <div class="hsec" id="hSec"></div>
           <div class="hsym"><span class="faint" style="font-size:12px">Common presenting situations</span><div class="chips" id="hSym"></div></div>
         </div>
@@ -2142,10 +2153,10 @@ function leoAnswer(q){const f=LEO.focus?getFocus():{label:'the whole canon',kind
  if(/draft|write|new statement/.test(ql)){leoOpen('dictate');return{scope,t:`Dictate the idea and I'll polish it into a statement for ${f.label}.`}}
  return{scope,t:`${f.label}: ${fmtN(S.n)} statements. ${fmtN(S.c[0])} current, ${fmtN(S.c[1]+S.c[2])} draft or in review, ${fmtN(S.c[3])} stale, ${fmtN(S.c[4])} superseded. I'll keep my answers to this ${LEO.focus?'focus until you turn it off':'scope'}.`}}
 function renderAsk(b){const chips=['Summarize this','What is stale here?','Find gaps','Draft a statement here'];const PP=PERSP[LPERSP];const lastMe=LEO.chat.filter(m=>m.who==='me').pop();
- b.innerHTML=`<div class="leopersp">${perspPicker('leoPersp',LPERSP)}</div><div class="chat" id="leoChat">${LEO.chat.length?LEO.chat.map(m=>`<div class="msg ${m.who}">${m.scope?`<span class="scope">${esc(m.scope)}</span>`:''}${esc(m.t)}</div>`).join(''):`<div class="msg bot"><span class="scope">${LEO.focus?'Focus is on':'Focus is off'}</span>Ask me about what you're looking at. I'll stick to it until you turn focus off with the target button.</div>`}</div>
- ${lastMe&&LPERSP!=='librarian'?`<button class="btn small" id="leoHand">${perspIco(LPERSP,14)} Continue as ${PP.n.toLowerCase()}, full page →</button>`:''}<div class="chips">${chips.map(c=>`<button class="chip" data-ask="${c}">${c}</button>`).join('')}</div>
- <div class="chat-in"><input class="inp" id="leoQ" placeholder="${esc(PP.ask)}" autocomplete="off"><button class="btn primary" id="leoSend">Send</button></div>`;
- const send=q=>{q=(q||'').trim();if(!q)return;LEO.chat.push({who:'me',t:q});const a=leoAnswer(q);const PP2=PERSP[LPERSP];LEO.chat.push({who:'bot',t:a.t,scope:`${PP2.n} · `+a.scope});if(LEO.mode==='ask')renderAsk(b);const c=$('#leoChat');c&&c.lastElementChild&&c.lastElementChild.scrollIntoView({block:'end'})};
+ b.innerHTML=`<div class="leopersp">${modePicker('leoLM',true)}</div><div class="chat" id="leoChat">${LEO.chat.length?LEO.chat.map(m=>`<div class="msg ${m.who}">${m.scope?`<span class="scope">${esc(m.scope)}</span>`:''}${esc(m.t)}</div>`).join(''):`<div class="msg bot"><span class="scope">${LEO.focus?'Focus is on':'Focus is off'}</span>Ask me about what you're looking at. I'll stick to it until you turn focus off with the target button.</div>`}</div>
+ ${lastMe?`<button class="btn small" id="leoHand">${lmIco(LMODE,14)} Continue in ${LMODES[LMODE].n.toLowerCase()} mode, full page →</button>`:''}<div class="chips">${chips.map(c=>`<button class="chip" data-ask="${c}">${c}</button>`).join('')}</div>
+ <div class="chat-in"><input class="inp" id="leoQ" placeholder="${esc(LMODES[LMODE].ask)}" autocomplete="off"><button class="btn primary" id="leoSend">Send</button></div>`;
+ const send=q=>{q=(q||'').trim();if(!q)return;LEO.chat.push({who:'me',t:q});const a=leoAnswer(q);const PP2=PERSP[LPERSP];LEO.chat.push({who:'bot',t:a.t,scope:`${LMODES[LMODE].n} · `+a.scope});if(LEO.mode==='ask')renderAsk(b);const c=$('#leoChat');c&&c.lastElementChild&&c.lastElementChild.scrollIntoView({block:'end'})};
  const hb=$('#leoHand');if(hb)hb.onclick=()=>{$('#leo').hidden=true;$('#leoFab').setAttribute('aria-expanded','false');lcStart(lastMe.t,null,'consult')};
  $('#leoSend').onclick=()=>send($('#leoQ').value);$('#leoQ').addEventListener('keydown',e=>{if(e.key==='Enter')send(e.target.value)});
  b.querySelectorAll('[data-ask]').forEach(x=>x.onclick=()=>send(x.dataset.ask));setTimeout(()=>{const i=$('#leoQ');i&&i.focus({preventScroll:true})},0)}
@@ -2597,8 +2608,19 @@ const PERSP={
   lead:['Scope confirmed. In review terms, this is what we are examining:','These are the areas to inspect, in priority order:','Request this evidence from the client:','Test the client against these statements. Each one is a finding if they cannot show evidence:','Recommended remediation, with timing:'],ico:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>'},
  librarian:{n:'Librarian',tag:'Find, explain, cite',ask:'What are you looking for?',btn:'Ask LEO',ph:'e.g. What is a service catalog? or USM540-0012',intro:"As your librarian, I'll find the closest USMBOK statements, terms and pages, explain them plainly and cite every source.",st:null,
   lead:[],ico:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/>'}};
-let LPERSP='doctor';try{const z=localStorage.getItem('usmbok-brain-persp-v1');if(PERSP[z])LPERSP=z}catch(_){}
+let LPERSP='doctor';try{const z=localStorage.getItem('usmbok-brain-persp-v1');if(PERSP[z])LPERSP='doctor'}catch(_){}
 function setPersp(k,quiet){if(!PERSP[k])return;LPERSP=k;try{localStorage.setItem('usmbok-brain-persp-v1',k)}catch(_){}if(viewNow==='home')renderHome();if(!$('#leo').hidden&&LEO.mode==='ask')renderAsk($('#leoBody'));if(!quiet)toast(`LEO will work as your ${PERSP[k].n.toLowerCase()}.`)}
+const LMODES=[
+ {n:'Listen',d:'LEO listens and reflects back what it hears, then asks two clarifying questions.',btn:'Start listening',ask:'What brings you in today?',ico:'<path d="M6 8.5a6 6 0 1 1 12 0c0 3-2 4.5-3.5 5.8-1 .9-1.5 2-1.5 3.2a3 3 0 0 1-6 0"/><path d="M9.5 9a2.5 2.5 0 1 1 5 0"/>'},
+ {n:'Analyze',d:'LEO goes straight to the likely causes and the knowledge areas involved.',btn:'Analyze this',ask:'What should LEO analyze?',ico:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M7.5 11h2l1-2 1.5 4 1-2h1.5"/>'},
+ {n:'Probe',d:'LEO gives you the questions to ask the client next, and keeps notes on the answers.',btn:'Help me probe',ask:'What do you need to find out?',ico:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17h.01"/>'},
+ {n:'Solution',d:'LEO finds the good practice that applies, with cited statements and concept pages.',btn:'Find good practice',ask:'What do you need good practice for?',ico:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>'},
+ {n:'Treat',d:'LEO drafts a 30, 60 and 90 day improvement plan you can take to the client.',btn:'Build a plan',ask:'What needs a plan?',ico:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="m9 14 2 2 4-4"/>'}];
+let LMODE=0;try{const z=+localStorage.getItem('usmbok-brain-leomode-v1');if(z>=0&&z<5)LMODE=z}catch(_){}
+const lmIco=(i,z)=>`<svg width="${z||18}" height="${z||18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LMODES[i].ico}</svg>`;
+function modePicker(id,compact){return`<div class="lmpick${compact?' sm':''}" id="${id}" role="radiogroup" aria-label="LEO companion mode">${LMODES.map((m,i)=>`${i?'<span class="lmarrow" aria-hidden="true">→</span>':''}<button class="lmb" role="radio" data-lmode="${i}" aria-checked="${i===LMODE}" title="${m.n}: ${esc(m.d)}"><span class="lmi">${lmIco(i,compact?16:20)}</span><span class="lmn">${m.n}</span></button>`).join('')}</div>${compact?'':`<p class="lmdesc">${esc(LMODES[LMODE].d)}</p>`}`}
+function setLMode(i){LMODE=i;try{localStorage.setItem('usmbok-brain-leomode-v1',String(i))}catch(_){}if(viewNow==='home')renderHome();if(!$('#leo').hidden&&LEO.mode==='ask')renderAsk($('#leoBody'))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lmode]');if(!b||!b.closest('#hLM,#leoLM,#lcLM'))return;setLMode(+b.dataset.lmode);if(b.closest('#lcLM')){const c=lcChat();if(c&&!c.msgs.length)c.stage=LMODE>0?LMODE-1:-1;renderLeoPage(false);const i=$('#lcIn');if(i){i.placeholder=LMODES[LMODE].ask;i.focus()}}});
 const perspIco=(k,z)=>`<svg width="${z||16}" height="${z||16}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PERSP[k].ico}</svg>`;
 const perspStages=k=>PERSP[k].st||[['find','Find','Closest statements and terms'],['explain','Explain','In plain language'],['cite','Cite','Every source linked']];
 function perspPicker(id,cur){return`<div class="persp" id="${id}" role="radiogroup" aria-label="LEO's perspective">${Object.keys(PERSP).map(k=>`<button class="perspb" role="radio" data-persp="${k}" aria-checked="${k===cur}" title="${esc(PERSP[k].tag)}">${perspIco(k)}<span>${PERSP[k].n}</span></button>`).join('')}</div>
@@ -2640,7 +2662,7 @@ const saveSaved=()=>{try{localStorage.setItem('usmbok-brain-saved-v1',JSON.strin
 function secLabelC(){return lens>=0?SECTORS[lens].c:'Service Consumer'}
 function homeSector(){return lens>=0?SECTORS[lens].name:'Information Technology'}
 function matchSymptoms(q){const w=q.toLowerCase().split(/[^a-z]+/).filter(x=>x.length>3);if(!w.length)return[];return SYMPTOMS.map(sy=>({sy,sc:w.filter(x=>(sy.t+' '+sy.cues.join(' ')).toLowerCase().includes(x.slice(0,6))).length})).filter(x=>x.sc).sort((a,b)=>b.sc-a.sc).map(x=>x.sy)}
-function renderHome(){const P=PERSP[LPERSP];$('#hPerspBox').innerHTML=perspPicker('hPersp',LPERSP);$('#hEyebrow').textContent=P.n+' · '+P.tag;$('#hGo').textContent=P.btn;$('#hq').placeholder=P.ph;$('#hq').setAttribute('aria-label',P.ask);
+function renderHome(){const P=PERSP[LPERSP];$('#hPerspBox').innerHTML=modePicker('hLM');$('#hEyebrow').textContent='Consult · '+LMODES[LMODE].n;$('#hGo').textContent=LMODES[LMODE].btn;$('#hq').placeholder=P.ph;$('#hq').setAttribute('aria-label',LMODES[LMODE].ask);
  const pri=SECTORS.filter(x=>x.prio).sort((a,b)=>a.prio-b.prio);
  $('#hSec').innerHTML=`<span class="faint" style="font-size:12px">Client sector</span>${pri.map(S=>`<button class="chip ${lens===S.i?'on':''}" data-hsec="${S.i}">${esc(S.name)}</button>`).join('')}<button class="chip ${lens<0?'on':''}" data-hsec="-1">Universal</button><button class="chip hlens${lens>=0&&!SECTORS[lens].prio?' on':''}" id="hLens" aria-haspopup="true" title="Choose any sector as the lens">${lens>=0&&!SECTORS[lens].prio?esc(SECTORS[lens].name):'All sectors'} ▾</button>`;
  const hv=$('#hVer');if(hv)hv.innerHTML=`<button class="hlog" data-annall="1" title="See the change log">${lxIco('page',13)} Change log <span class="mono">v${APP_VER}</span></button>${ROLE==='admin'?'<button class="hlog" id="hLogAdm" title="Manage the change log and announcements">Manage</button>':''}`;
@@ -3257,7 +3279,8 @@ const CHANGELOG=[
   ['improvement','Home','LEO now greets you by name on the Home page.','all'],
   ['feature','Home','What’s new: announcements about updates, new features and news.','all'],
   ['improvement','Navigation','Pages now fade in gently. Admins can adjust the effect and its speed.','all']]},
- {v:'0.95.016',d:'Nov 30, 2026',items:[['feature','LEO','Choose LEO’s perspective on Home, in the LEO window or on the LEO page: Doctor (listen, analyze, probe, solution, treat), Coach, Auditor or Librarian. Each shows its steps, and conversations follow them.','all'],['improvement','Second Brain','IA4Service COSMOS is now a larger, outlined IA4 hex on the outer applications ring. The outline turns green when connected.','all']]},
+ {v:'0.95.017',d:'Nov 30, 2026',items:[['feature','LEO','Pick LEO’s mode with icons: Listen, Analyze, Probe, Solution or Treat. It’s on Home under the prompt, in the LEO window and on the LEO page, and the conversation starts at the phase you pick.','all']]},
+ {v:'0.95.016',d:'Nov 30, 2026',items:[['improvement','Second Brain','IA4Service COSMOS is now a larger, outlined IA4 hex on the outer applications ring. The outline turns green when connected.','all']]},
  {v:'0.95.015',d:'Nov 30, 2026',items:[['feature','Sectors','Chevrons in the sector list expand and collapse each sector to show its subsectors at every level, with Expand all and Collapse all. Filtering also finds subsectors.','all']]},
  {v:'0.95.014',d:'Nov 30, 2026',items:[['feature','Second Brain','IA4Service COSMOS connector: connect from the Second Brain, choose what comes in and what goes out, set a schedule and see the sync log. Simulated in the prototype.','all']]},
  {v:'0.95.013',d:'Nov 30, 2026',items:[['feature','Sectors','Sectors now have a hierarchy: the sector is L0 and subsectors go down to L3. Add, rename, reorder and delete them in place. Admins can allow up to L5.','all'],['feature','Home','Home has a Change log button beside the greeting, and an All sectors dropdown under the prompt to set any sector as the lens.','all'],['feature','Sectors','Every sector and subsector has a description you can write in a rich text editor, with dictation and LEO drafting and polishing.','all']]},
@@ -3273,7 +3296,7 @@ const CHANGELOG=[
  {v:'0.95.002',d:'Nov 29, 2026',items:[['feature','Concept Explorer','Search a concept and explore its satellites in a honeycomb.','all']]},
  {v:'0.95.001',d:'Nov 29, 2026',items:[['feature','Sectors','Industry sectors and subsectors, each with ontology maps at levels 0 to 3.','all'],['feature','Store','Sector packs you can buy (test mode).','all'],['feature','Admin','View as any tier, and set which tier unlocks each capability.','staff'],['improvement','Navigation','A Back button across the app.','all']]}];
 CHANGELOG.sort((a,b)=>b.v.localeCompare(a.v,undefined,{numeric:true}));CHANGELOG.forEach(r=>r.items=r.items.map((x,n)=>({id:r.v+'.'+n,t:x[0],area:x[1],text:x[2],aud:x[3]})));
-const APP_VER='0.95.016';
+const APP_VER='0.95.017';
 const ANN_SEED=[{id:'a4',title:'Meet the Lexicon',type:'feature',ver:'0.95.007',date:'Nov 30, 2026',pin:true,aud:0,live:true,src:['0.95.007.0','0.95.007.1'],body:'The Glossary is now the Lexicon. It opens on a mind map, so you can see broader, narrower and related terms at a glance. Click any term to move to it, or switch to the list to search.'},
  {id:'a3',title:'Resizable LEO window',type:'improvement',ver:'0.95.006',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.006.0'],body:'Drag any edge or corner of the LEO window to make it the size you want. It remembers your choice.'},
  {id:'a2',title:'Start a consultation with LEO',type:'feature',ver:'0.95.003',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.003.0'],body:'Tell LEO what brings you in today. It walks you through listen, analyze, probe, solution and treat, and ends with a consult note you can copy.'},
@@ -3347,7 +3370,7 @@ const lcSave=()=>{try{localStorage.setItem(LC_KEY,JSON.stringify(LCH.slice(0,60)
 const lcChat=()=>LCH.find(c=>c.id===LCUR);
 function lcModel(c){if(c.sym!=null&&SYMPTOMS[c.sym])return SYMPTOMS[c.sym];const keep=[HC.sym,HC.text];HC.sym=null;HC.text=c.msgs.find(m=>m.who==='me')?.t||c.title;const m=consultModel();HC.sym=keep[0];HC.text=keep[1];return m}
 function lcNewChat(){const c={id:'c'+Date.now().toString(36)+Math.floor(Math.random()*1e4),title:'New conversation',created:Date.now(),updated:Date.now(),pinned:false,msgs:[],stage:-1,mode:LPERSP==='librarian'?'ask':'consult',persp:LPERSP==='librarian'?'doctor':LPERSP,sec:lens,sym:null,area:-1};LCH.unshift(c);LCUR=c.id;lcSave();return c}
-function lcStart(text,sym,mode){const c=lcNewChat();c.mode=mode||'consult';if(LPERSP!=='librarian')c.persp=LPERSP;if(sym)c.sym=SYMPTOMS.indexOf(sym);go('leo');lcSend(text)}
+function lcStart(text,sym,mode,stage){const c=lcNewChat();c.mode=mode||'consult';c.persp='doctor';const sg=stage!=null?stage:LMODE;if(c.mode==='consult'&&sg>0)c.stage=sg-1;if(sym)c.sym=SYMPTOMS.indexOf(sym);go('leo');lcSend(text)}
 const lcSt=c=>PERSP[(c&&c.persp)||'doctor'].st||CONT;
 const lcCap=t=>t.charAt(0).toUpperCase()+t.slice(1);
 function lcTitle(t){let x=t.replace(/\s+/g,' ').trim().replace(/[?.!]+$/,'');if(x.length>48)x=x.slice(0,46).replace(/\s\S*$/,'')+'…';return lcCap(x)}
@@ -3392,14 +3415,14 @@ function renderLeoPage(scroll){const P=$('#lcPage');if(!P||viewNow!=='leo')retur
  P.classList.toggle('noside',!LC.side);P.classList.toggle('nonote',!LC.note||!c.msgs.length);renderLcList();
  const st0=c.stage;
  $('#lcHead').innerHTML=`${LC.side?'':'<button class="iconbtn" id="lcSideO" aria-label="Show conversations" title="Show conversations">☰</button><button class="iconbtn" id="lcNew2" aria-label="New conversation" title="New conversation">+</button>'}<div class="lctitle grow"><input class="lctitlein" id="lcTitle" value="${esc(c.msgs.length?c.title:'New conversation')}" aria-label="Conversation title" ${c.msgs.length?'':'disabled'}></div>
-  ${c.msgs.length&&c.mode==='consult'||st0>=0?`<ol class="lcsteps" aria-label="${PERSP[c.persp||'doctor'].n} stage">${lcSt(c).map((x,i)=>`<li class="${i<st0?'done':i===st0?'on':''}"><button data-lcjump="${i}" title="${x[2]}">${x[1]}</button></li>`).join('')}</ol>`:''}
+  ${c.msgs.length&&c.mode==='consult'||st0>=0?`<ol class="lcsteps" aria-label="${PERSP[c.persp||'doctor'].n} stage">${lcSt(c).map((x,i)=>`<li class="${i<st0?'done':i===st0?'on':''}"><button data-lcjump="${i}" title="${x[1]}: ${x[2]}">${lmIco(i,14)}<span>${x[1]}</span></button></li>`).join('')}</ol>`:''}
   ${c.msgs.length?`<button class="btn small ${LC.note?'primary':''}" id="lcNoteT" aria-pressed="${LC.note}">${{auditor:'Review note',coach:'Coaching note'}[c.persp]||'Consult note'}</button>`:''}`;
  const T=$('#lcThread');
  if(!c.msgs.length){const pri=SYMPTOMS.filter(x=>lens<0||x.sec===SECTORS[lens].name);const sy=(pri.length?pri:SYMPTOMS).slice(0,4);
-  T.innerHTML=`<div class="lcempty"><div class="lcorb">LEO</div><h1>Hi ${esc(HI_NAME||'there')}, I'm LEO, how can I help you today?</h1><p class="muted">${esc(PERSP[c.mode==='ask'?'librarian':(c.persp||'doctor')].intro)} I cite the USMBOK as I go.</p>
+  T.innerHTML=`<div class="lcempty"><div class="lcorb">LEO</div><h1>Hi ${esc(HI_NAME||'there')}, I'm LEO, how can I help you today?</h1><p class="muted">Like a doctor, I'll listen, analyze, probe, find the solution and treat. Pick where to start, then describe the situation. I cite the USMBOK as I go.</p><div class="lcmodes">${modePicker('lcLM')}</div>
    <div class="lcstarts">${sy.map(x=>`<button class="lcstart" data-lcsym="${SYMPTOMS.indexOf(x)}"><b>“${esc(x.t)}”</b><span class="faint">${esc(x.sec)}</span></button>`).join('')}<button class="lcstart" data-lcask="What is a service catalog?"><b>What is a service catalog?</b><span class="faint">Quick answer from the Lexicon</span></button><button class="lcstart" data-lcask="Explain USM540-0012"><b>Explain USM540-0012</b><span class="faint">Look up a statement</span></button></div></div>`}
  else{T.innerHTML=`<div class="lcmsgs">${c.msgs.map((m,n)=>m.who==='me'?`<div class="lcmsg me"><div class="lcbub">${esc(m.t)}${m.files&&m.files.length?`<div class="lcfiles">${m.files.map(f=>`<span class="tagchip">${esc(f)}</span>`).join('')}</div>`:''}</div></div>`
-   :`<div class="lcmsg lcleo${scroll&&n===c.msgs.length-1?' new':''}"><div class="lcav" aria-hidden="true">LEO</div><div class="lcbody">${m.stage!=null?`<span class="lcstage">${PERSP[c.persp||'doctor'].n} · ${lcSt(c)[m.stage][1]}</span>`:''}<div class="lctext">${m.html}</div>${m.links&&m.links.length?`<div class="lclinks">${m.links.map(([l,a])=>`<button class="chip" ${a}>${esc(l)} →</button>`).join('')}</div>`:''}
+   :`<div class="lcmsg lcleo${scroll&&n===c.msgs.length-1?' new':''}"><div class="lcav" aria-hidden="true">LEO</div><div class="lcbody">${m.stage!=null?`<span class="lcstage">${lmIco(m.stage,13)} ${lcSt(c)[m.stage][1]}</span>`:''}<div class="lctext">${m.html}</div>${m.links&&m.links.length?`<div class="lclinks">${m.links.map(([l,a])=>`<button class="chip" ${a}>${esc(l)} →</button>`).join('')}</div>`:''}
     <div class="lcacts"><button class="lcact" data-lccopy="${n}" title="Copy">Copy</button><button class="lcact" data-lcrate="${n}|1" aria-pressed="${m.rate===1}" title="Helpful">👍</button><button class="lcact" data-lcrate="${n}|-1" aria-pressed="${m.rate===-1}" title="Not helpful">👎</button>${n===c.msgs.length-1?`<button class="lcact" data-lcregen="1" title="Try again">Try again</button>`:''}</div>
     ${n===c.msgs.length-1&&m.chips&&m.chips.length&&!LC.busy?`<div class="lcchips">${m.chips.map(x=>`<button class="chip" data-lcchip="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}</div></div>`).join('')}
    ${LC.busy?'<div class="lcmsg lcleo"><div class="lcav" aria-hidden="true">LEO</div><div class="lcbody"><span class="lctyping" aria-label="LEO is thinking"><i></i><i></i><i></i></span></div></div>':''}</div>`}
@@ -3408,10 +3431,10 @@ function renderLeoPage(scroll){const P=$('#lcPage');if(!P||viewNow!=='leo')retur
 function renderLcCompose(){$('#lcCompose').innerHTML=`<div class="lcbox"><div class="lcfilesbar" id="lcFilesBar"></div><textarea id="lcIn" rows="1" placeholder="Message LEO… describe the situation, ask about a term, or paste a statement ID" aria-label="Message LEO"></textarea>
  <div class="lcbar"><label class="iconbtn lcattach" for="lcFile" title="Attach files" aria-label="Attach files">${lxIco('plus',16)}</label><input type="file" id="lcFile" multiple hidden accept=".pdf,.docx,.doc,.md,.txt,.xlsx,.csv,.html">
   <button class="iconbtn" id="lcMic" title="Dictate" aria-label="Dictate">${lxIco('mic',16)}</button><span id="lcScope" class="lcscope"></span><span class="grow"></span>
-  <button class="chip lcpersp" id="lcPersp" aria-haspopup="true" title="LEO's perspective"></button>
+  <span id="lcPersp" hidden></span>
   <button class="lcsend" id="lcSend" aria-label="Send" title="Send (Enter)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div></div>
  <p class="faint lcdisc">LEO is simulated in this prototype. Answers cite USMBOK statements so you can check them.</p>`;lcScope()}
-function lcScope(){const c=lcChat();if(!c)return;const pk=c.mode==='ask'?'librarian':(c.persp||'doctor');$('#lcPersp').innerHTML=`${perspIco(pk,14)} ${PERSP[pk].n} ▾`;
+function lcScope(){const c=lcChat();if(!c)return;
  $('#lcScope').innerHTML=`<button class="chip" id="lcSec" aria-haspopup="true" title="Sector lens">${esc(c.sec>=0?SECTORS[c.sec].name:'Universal')} ▾</button><button class="chip" id="lcArea" aria-haspopup="true" title="Focus on a knowledge area">${c.area>=0?areas[c.area].id+' '+esc(areas[c.area].name):'Any area'} ▾</button>`;
  $('#lcFilesBar').innerHTML=LC.files.map((f,k)=>`<span class="tagchip">${esc(f)}<button class="xbtn" data-lcrmf="${k}" aria-label="Remove ${esc(f)}">✕</button></span>`).join('');$('#lcFilesBar').hidden=!LC.files.length}
 function lcNoteText(c){const m=lcModel(c);const me=c.msgs.filter(x=>x.who==='me');const cites=[...new Set(c.msgs.flatMap(x=>x.cites||[]))];const plan=(c.msgs.filter(x=>x.plan).pop()||{}).plan||[];
@@ -3435,14 +3458,14 @@ function lcSeed(){if(LCH.length)return;const now=Date.now();const mk=(sym,replie
  LCH.sort((a,b)=>b.updated-a.updated);LCUR=null;lcSave()}
 /* events */
 $('#v-leo').addEventListener('click',async e=>{const t=e.target;let b;
- if(t.closest('#lcNew,#lcNew2')){const c=lcChat();if(c&&!c.msgs.length){$('#lcIn').focus();return}lcNewChat();renderLeoPage();$('#lcIn').focus();return}
+ if(t.closest('#lcNew,#lcNew2')){const c=lcChat();if(c&&!c.msgs.length){$('#lcIn').focus();return}const nc=lcNewChat();if(LMODE>0)nc.stage=LMODE-1;renderLeoPage();$('#lcIn').focus();return}
  if(t.closest('#lcSideX')){LC.side=false;renderLeoPage(false);return}if(t.closest('#lcSideO')){LC.side=true;if(innerWidth<760)LC.note=false;renderLeoPage(false);return}
  if(t.closest('#lcNoteT')){LC.note=!LC.note;if(LC.note&&innerWidth<760)LC.side=false;renderLeoPage(false);return}if(t.closest('#lcNoteX')){LC.note=false;renderLeoPage(false);return}
  if(b=t.closest('[data-lcopen]')){LCUR=b.dataset.lcopen;if(innerWidth<760)LC.side=false;renderLeoPage();return}
  if(b=t.closest('[data-lcmenu]')){const id=b.dataset.lcmenu;const c=LCH.find(x=>x.id===id);popMenu(b,()=>`<button data-pm="rename">Rename</button><button data-pm="pin">${c.pinned?'Unpin':'Pin'}</button><button data-pm="del" style="color:var(--s-stale)">Delete</button>`,v=>{(async()=>{
    if(v==='pin'){c.pinned=!c.pinned;lcSave();renderLcList()}else if(v==='rename'){LCUR=id;renderLeoPage(false);setTimeout(()=>{const i=$('#lcTitle');i.focus();i.select()},30)}
    else if(v==='del'){if(await confirmBox('Delete this conversation?',`“${c.title}” and its messages will be removed. This can't be undone.`,'Delete',true)){LCH=LCH.filter(x=>x.id!==id);if(LCUR===id)LCUR=null;lcSave();renderLeoPage();toast('Conversation deleted.')}}})();return false});return}
- if(b=t.closest('[data-lcsym]')){const sy=SYMPTOMS[+b.dataset.lcsym];const c=lcChat();c.sym=+b.dataset.lcsym;c.mode='consult';lcSend(sy.t);return}
+ if(b=t.closest('[data-lcsym]')){const sy=SYMPTOMS[+b.dataset.lcsym];const c=lcChat();c.sym=+b.dataset.lcsym;c.mode='consult';if(!c.msgs.length&&LMODE>0)c.stage=LMODE-1;lcSend(sy.t);return}
  if(b=t.closest('[data-lcask]')){const c=lcChat();c.mode='ask';lcSend(b.dataset.lcask);return}
  if(b=t.closest('[data-lcchip]')){lcSend(b.dataset.lcchip);return}
  if(b=t.closest('[data-lcjump]')){const i=+b.dataset.lcjump;lcSend(['Let’s go back to listening','Show likely causes','What should I ask?','Show the good practice','Turn this into a plan'][i]);return}
