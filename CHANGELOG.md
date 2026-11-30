@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.95.008 (2026-11-30)
+- Term miner: optional knowledge domain and knowledge area pickers focus mining on that part of the USMBOK. Each candidate shows its area; accepted terms carry the area as a tag and as their publishing destination.
+- Mined term names keep acronyms such as IT.
+
 ## v0.95.007 (2026-11-30)
 - Glossary renamed Lexicon. Opens on a TheBrain-style mind map: broader above, narrower below, related left, siblings right; click to navigate; recent path bar.
 - Term details beside the map, keeping related best practice statements, knowledge areas, relationships and sector labels.
