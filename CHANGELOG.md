@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.95.010 (2026-11-30)
+- Term miner sources: a picker to choose exactly which Research inbox sources to mine; Files on my computer with Choose files and Choose a folder (browses the desktop), a selectable file list, index.md navigation detection for Markdown folders, and zip support. Unsupported and hidden files are skipped.
+
 ## v0.95.009 (2026-11-30)
 - Lexicon: Home button returns to the top of the map (0-9 and A to Z) from any term, in map or list view.
 
