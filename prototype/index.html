@@ -714,7 +714,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
 .sxrow{display:flex;align-items:center;gap:6px;padding:3px 6px 3px calc(6px + var(--d)*22px);border-radius:7px;min-height:34px}
 .sxrow:hover{background:var(--surface-2)}.sxrow.on{background:color-mix(in srgb,var(--accent) 14%,var(--surface));box-shadow:inset 3px 0 0 var(--accent)}
 .sxrow .inp{flex:1;min-width:0;padding:4px 8px}
-.sxtog{width:18px;flex:none;border:0;background:none;color:var(--muted);cursor:pointer;padding:0;font-size:12px}
+.sxtog{width:20px;height:22px;flex:none;border:0;background:none;color:var(--muted);cursor:pointer;padding:0;display:grid;place-items:center;border-radius:5px}button.sxtog:hover{color:var(--fg);background:var(--surface-2)}
 .sxlv{flex:none;font-family:var(--font-m);font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 5px;border:1px solid var(--accent);color:var(--accent)}
 .sxlv.l0{background:var(--accent);color:var(--accent-fg)}.sxlv.l2{opacity:.85}.sxlv.l3,.sxlv.l4,.sxlv.l5{opacity:.7;border-style:dashed}
 .sxname{flex:1;min-width:0;text-align:left;border:0;background:none;color:var(--fg);font:inherit;font-size:14px;cursor:pointer;padding:4px 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sx0 .sxname{font-weight:700}
@@ -738,6 +738,13 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
 .cosstat{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:10px 12px;border:1px solid var(--line-2);border-radius:10px;margin-bottom:10px}.cosstat .faint{flex-basis:100%;font-size:12.5px}.cosstat .dot{width:9px;height:9px;border-radius:50%;background:var(--faint)}.cosstat.on{border-color:var(--ok)}.cosstat.on .dot{background:var(--ok)}
 .coschk{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}.coschk input{margin-top:3px;accent-color:var(--accent)}.coschk span{display:flex;flex-direction:column}.coschk .faint{font-size:12px}
 .coslog li{font-size:13px;margin:4px 0}
+
+.slrow{display:flex;align-items:center;gap:2px;padding-left:calc(var(--d,0)*14px)}.slrow .sector{flex:1;min-width:0}
+.slchev{flex:none;width:22px;height:26px;display:grid;place-items:center;border:0;background:none;color:var(--muted);border-radius:6px;cursor:pointer;padding:0}button.slchev:hover{color:var(--fg);background:var(--surface-2)}
+.chev{transition:transform .15s ease}.chev.open{transform:rotate(90deg)}@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+.slsub{flex:1;min-width:0;display:flex;align-items:center;gap:6px;border:1px solid transparent;background:none;color:var(--fg);font:inherit;font-size:12.5px;text-align:left;padding:3px 6px;border-radius:5px;cursor:pointer}.slsub:hover{border-color:var(--line-2)}.slsub.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.slsub .sxlv{font-size:9.5px;padding:0 4px}
+.slbar{display:flex;gap:12px;font-size:12px}
 </style>
 
 <div class="backdrop" aria-hidden="true"><img class="pz pz-light" src="puzzle-light.png" alt=""><img class="pz pz-dark" src="puzzle-dark.png" alt=""><canvas id="amb"></canvas></div>
@@ -774,7 +781,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
       <span class="chip-syn" title="IDs, counts, dates and research are synthesized. Statement wording partly comes from the 2026 Guide.">Synthesized</span>
     </div>
     <span class="demochip" id="demoChip" hidden title="You are viewing the shared demo at Level 1">Demo · Level 1</span>
-    <span class="appver" id="appVer" title="Prototype version">v0.95.014</span>
+    <span class="appver" id="appVer" title="Prototype version">v0.95.015</span>
   </header>
 
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle"><div class="gatecard" id="gateCard"><p class="faint" style="margin:0">Checking access…</p></div></div>
@@ -947,7 +954,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
         <div class="panel subnav">
           <div class="ph"><h3>Industry sectors</h3><span class="meta" id="secMeta"></span></div>
           <div class="field"><input id="secq" placeholder="Filter sectors" aria-label="Filter sectors"></div>
-          <p class="src-note" style="margin:0">Your 17 sectors plus Information Technology (code provisional). Subsector names are placeholders until you send yours. Sectors are level 0 (L0); subsectors are L1, L2 and L3.</p><div class="seclist" id="sectors"></div><button class="btn small" id="packStoreBtn">Sector packs store</button>
+          <p class="src-note" style="margin:0">Your 17 sectors plus Information Technology (code provisional). Subsector names are placeholders until you send yours. Sectors are level 0 (L0); subsectors are L1, L2 and L3. Use the chevrons to open a sector.</p><div class="slbar"><button class="linkbtn" data-slall="1">Expand all</button><button class="linkbtn" data-slall="0">Collapse all</button></div><div class="seclist" id="sectors" role="tree" aria-label="Sectors and subsectors"></div><button class="btn small" id="packStoreBtn">Sector packs store</button>
           <div style="display:flex;gap:6px"><input class="inp" id="secNew" placeholder="New sector name" aria-label="New sector name"><button class="btn small" id="secAdd">Add</button></div>
         </div>
         <div class="panel" id="secDetail"></div>
@@ -1735,7 +1742,7 @@ $('#rFile').addEventListener('change',e=>{const fs=[...e.target.files];fs.forEac
 
 /* ============ glossary view ============ */
 let gCat='All',gSel=null,secSel=0;
-function selSector(i){secSel=i;if(viewNow!=='sectors')go('sectors');else renderSectors()}
+function selSector(i){if(secSel!==i&&typeof SECX!=='undefined'){SECX.sel=null;SECX.rte=null}secSel=i;if(viewNow!=='sectors')go('sectors');else renderSectors()}
 function renderOnto(){if(!$('#onto'))return;const s=lens>=0?SECTORS[lens]:(secSel!=null&&false?SECTORS[secSel]:null);const L=n=>n;
  const C=s?s.c:'Service Consumer',P=s?s.p:'Service Provider';
  const lab={off:s?`${s.p} offering`:'Service Offering',cat:s?`${s.p} service catalog`:'Service Catalog',por:s?`${s.c} portal`:'Service Portal',req:s?`${s.c} request`:'Service Request',agr:s?`${s.c} charter / SLA`:'Service Level Agreement',out:s?`${s.c} outcome`:'Desired Outcome'};
@@ -2226,7 +2233,7 @@ function openActivity(id){const a=ONT.activities.find(x=>x.id===id);if(!a)return
 
 /* ============ sectors maintenance ============ */
 function renderSectors(){if(!$('#sectors'))return;const q=($('#secq').value||'').toLowerCase();$('#secMeta').textContent=`${SECTORS.length} sectors · ${SECTORS.reduce((n,x)=>n+sxCount(x.tree),0)} subsectors`;$('#packStoreBtn').onclick=openPackStore;
- $('#sectors').innerHTML=SECTORS.filter(x=>!q||x.name.toLowerCase().includes(q)||x.c.toLowerCase().includes(q)||(x.code||'').toLowerCase().includes(q)).map(x=>`<button class="sector" data-sector="${x.i}" aria-current="${x.i===secSel}"><span class="ellip"><span class="mono faint" style="font-size:10.5px;display:block">${x.code||'draft'}</span>${esc(x.name)}${x.prio?` <span class="prio" title="Go-to-market priority ${x.prio}">Priority ${x.prio}</span>`:''}${PACK.owned.has(x.i)?' <span class="owned">Owned</span>':''}</span><span class="n" title="Subsectors at every level">${sxCount(x.tree)||'–'}</span></button>`).join('');
+ $('#sectors').innerHTML=secListHTML(q);
  const S=SECTORS[secSel];if(!S){$('#secDetail').innerHTML='';return}const h=hashStr(S.name);const core=['service portal','service catalog','service request','service level agreement','service desk','service offering'];
  $('#secDetail').innerHTML=`<div class="ph"><div class="grow"><div class="eyebrow">Sector ${S.code?'· '+S.code:''} ${S.status==='draft'?'· draft':''}</div><h2 style="margin:2px 0 0;font-size:18px">${esc(S.name)}</h2></div><button class="btn small ${lens===secSel?'':'primary'}" id="applyLens">${lens===secSel?'Lens applied':'Apply as lens'}</button>${lens>=0?'<button class="btn small ghost" id="clearLens">Universal</button>':''}</div>
  <div class="dest"><label class="fgroup"><span class="lbl">Sector name</span><input class="inp" id="secName" value="${esc(S.name)}"></label><span></span><label class="fgroup"><span class="lbl">Service consumer is called</span><input class="inp" id="secC" value="${esc(S.c)}"></label><label class="fgroup"><span class="lbl">Service provider is called</span><input class="inp" id="secP" value="${esc(S.p)}"></label></div>
@@ -3217,6 +3224,7 @@ const CHANGELOG=[
   ['improvement','Home','LEO now greets you by name on the Home page.','all'],
   ['feature','Home','What’s new: announcements about updates, new features and news.','all'],
   ['improvement','Navigation','Pages now fade in gently. Admins can adjust the effect and its speed.','all']]},
+ {v:'0.95.015',d:'Nov 30, 2026',items:[['feature','Sectors','Chevrons in the sector list expand and collapse each sector to show its subsectors at every level, with Expand all and Collapse all. Filtering also finds subsectors.','all']]},
  {v:'0.95.014',d:'Nov 30, 2026',items:[['feature','Second Brain','IA4Service COSMOS connector: connect from the Second Brain, choose what comes in and what goes out, set a schedule and see the sync log. Simulated in the prototype.','all']]},
  {v:'0.95.013',d:'Nov 30, 2026',items:[['feature','Sectors','Sectors now have a hierarchy: the sector is L0 and subsectors go down to L3. Add, rename, reorder and delete them in place. Admins can allow up to L5.','all'],['feature','Home','Home has a Change log button beside the greeting, and an All sectors dropdown under the prompt to set any sector as the lens.','all'],['feature','Sectors','Every sector and subsector has a description you can write in a rich text editor, with dictation and LEO drafting and polishing.','all']]},
  {v:'0.95.012',d:'Nov 30, 2026',items:[['feature','LEO','The floating LEO window has a past conversations button that opens your conversation history in a left panel.','all']]},
@@ -3231,7 +3239,7 @@ const CHANGELOG=[
  {v:'0.95.002',d:'Nov 29, 2026',items:[['feature','Concept Explorer','Search a concept and explore its satellites in a honeycomb.','all']]},
  {v:'0.95.001',d:'Nov 29, 2026',items:[['feature','Sectors','Industry sectors and subsectors, each with ontology maps at levels 0 to 3.','all'],['feature','Store','Sector packs you can buy (test mode).','all'],['feature','Admin','View as any tier, and set which tier unlocks each capability.','staff'],['improvement','Navigation','A Back button across the app.','all']]}];
 CHANGELOG.sort((a,b)=>b.v.localeCompare(a.v,undefined,{numeric:true}));CHANGELOG.forEach(r=>r.items=r.items.map((x,n)=>({id:r.v+'.'+n,t:x[0],area:x[1],text:x[2],aud:x[3]})));
-const APP_VER='0.95.014';
+const APP_VER='0.95.015';
 const ANN_SEED=[{id:'a4',title:'Meet the Lexicon',type:'feature',ver:'0.95.007',date:'Nov 30, 2026',pin:true,aud:0,live:true,src:['0.95.007.0','0.95.007.1'],body:'The Glossary is now the Lexicon. It opens on a mind map, so you can see broader, narrower and related terms at a glance. Click any term to move to it, or switch to the list to search.'},
  {id:'a3',title:'Resizable LEO window',type:'improvement',ver:'0.95.006',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.006.0'],body:'Drag any edge or corner of the LEO window to make it the size you want. It remembers your choice.'},
  {id:'a2',title:'Start a consultation with LEO',type:'feature',ver:'0.95.003',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.003.0'],body:'Tell LEO what brings you in today. It walks you through listen, analyze, probe, solution and treat, and ends with a consult note you can copy.'},
@@ -3452,7 +3460,7 @@ function sxHierHTML(S){const E=sxEdit(),M=SECX.maxL;const ed=SECX.edit;const sel
  const addRow=(pid,lvl)=>ed&&ed.mode==='add'&&ed.id===pid?`<div class="sxrow sxin" style="--d:${lvl}"><span class="sxlv l${lvl}">L${lvl}</span><input class="inp" id="sxNew" placeholder="New L${lvl} subsector name, then Enter" aria-label="New level ${lvl} subsector name" autocomplete="off"><button class="btn small primary" data-sx="addok">Add</button><button class="btn small ghost" data-sx="x">Done</button></div>`:'';
  const row=(x,lvl)=>{const open=!SECX.closed.has(x.id);const ren=ed&&ed.mode==='ren'&&ed.id===x.id;const n=sxCount(x.k);
   return`<div class="sxrow${sel===x.id?' on':''}" style="--d:${lvl}" role="treeitem" aria-level="${lvl+1}" ${x.k.length?`aria-expanded="${open}"`:''}>
-   ${x.k.length?`<button class="sxtog" data-sx="tog" data-id="${x.id}" aria-label="${open?'Collapse':'Expand'} ${esc(x.n)}">${open?'▾':'▸'}</button>`:'<span class="sxtog"></span>'}<span class="sxlv l${lvl}" title="Level ${lvl}">L${lvl}</span>
+   ${x.k.length?`<button class="sxtog" data-sx="tog" data-id="${x.id}" aria-label="${open?'Collapse':'Expand'} ${esc(x.n)}">${CHEV(open)}</button>`:'<span class="sxtog"></span>'}<span class="sxlv l${lvl}" title="Level ${lvl}">L${lvl}</span>
    ${ren?`<input class="inp" id="sxRen" value="${esc(x.n)}" aria-label="Rename ${esc(x.n)}" autocomplete="off"><button class="btn small primary" data-sx="renok" data-id="${x.id}">Save</button><button class="btn small ghost" data-sx="x">Cancel</button>`
    :`<button class="sxname" data-sx="sel" data-id="${x.id}">${esc(x.n)}${x.d?'<span class="sxdot" title="Has a description"></span>':''}</button>${n?`<span class="faint sxn">${n}</span>`:''}<span class="sxacts">${E&&lvl<M?`<button class="iconbtn" data-sx="add" data-id="${x.id}" title="Add an L${lvl+1} subsector under ${esc(x.n)}" aria-label="Add L${lvl+1} under ${esc(x.n)}">+</button>`:''}${E?`<button class="iconbtn" data-sx="ren" data-id="${x.id}" title="Rename" aria-label="Rename ${esc(x.n)}">${lxIco('edit',13)}</button><button class="iconbtn" data-sx="up" data-id="${x.id}" title="Move up" aria-label="Move ${esc(x.n)} up">↑</button><button class="iconbtn" data-sx="down" data-id="${x.id}" title="Move down" aria-label="Move ${esc(x.n)} down">↓</button><button class="iconbtn" data-sx="del" data-id="${x.id}" title="Delete" aria-label="Delete ${esc(x.n)}">✕</button>`:''}</span>`}</div>
    ${open?x.k.map(c=>row(c,lvl+1)).join('')+addRow(x.id,lvl+1):''}`};
@@ -3554,6 +3562,20 @@ document.addEventListener('click',e=>{if(e.target.closest('#cosOpen')){openCosmo
  if(a==='off'){confirmBox('Disconnect IA4Service COSMOS?','Scheduled syncs stop. Data already brought in stays in the Second Brain until you remove it.','Disconnect',true).then(ok=>{if(!ok)return;COS.st='off';cosLog('Disconnected.');cosSave();renderCosCard();openCosmos(true);try{drawBrain()}catch(_){}})}});
 document.addEventListener('change',e=>{const c=e.target.closest('[data-cosck]');if(!c)return;const[g,k]=c.dataset.cosck.split('.');COS[g][k]=c.checked;cosSave()});
 renderCosCard();
+
+
+/* sector list: chevrons expand a sector to show its subsectors at every level */
+const SXL=new Set();const CHEV=o=>`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="chev${o?' open':''}"><path d="m9 6 6 6-6 6"/></svg>`;
+function secListHTML(q){const hit=(l)=>l.some(x=>x.n.toLowerCase().includes(q)||hit(x.k));
+ const rows=SECTORS.filter(x=>!q||x.name.toLowerCase().includes(q)||x.c.toLowerCase().includes(q)||(x.code||'').toLowerCase().includes(q)||hit(x.tree||[]));
+ const node=(S,x,lvl)=>{if(q&&!(x.n.toLowerCase().includes(q)||hit(x.k)||S.name.toLowerCase().includes(q)))return'';const open=SXL.has(x.id)||(q&&hit(x.k));const on=secSel===S.i&&SECX.sel===x.id;
+  return`<div class="slrow" style="--d:${lvl}">${x.k.length?`<button class="slchev" data-slt="${x.id}" aria-expanded="${!!open}" aria-label="${open?'Collapse':'Expand'} ${esc(x.n)}">${CHEV(open)}</button>`:'<span class="slchev"></span>'}<button class="slsub${on?' on':''}" data-slpick="${S.i}|${x.id}"><span class="sxlv l${lvl}">L${lvl}</span><span class="ellip">${esc(x.n)}</span></button></div>${open?x.k.map(c=>node(S,c,lvl+1)).join(''):''}`};
+ return rows.map(x=>{const open=SXL.has('s'+x.i)||(q&&hit(x.tree||[]));const n=sxCount(x.tree);
+  return`<div class="slrow sl0">${n?`<button class="slchev" data-slt="s${x.i}" aria-expanded="${!!open}" aria-label="${open?'Collapse':'Expand'} ${esc(x.name)}">${CHEV(open)}</button>`:'<span class="slchev"></span>'}<button class="sector" data-sector="${x.i}" aria-current="${x.i===secSel&&!SECX.sel}"><span class="ellip"><span class="mono faint" style="font-size:10.5px;display:block">${x.code||'draft'}</span>${esc(x.name)}${x.prio?` <span class="prio" title="Go-to-market priority ${x.prio}">Priority ${x.prio}</span>`:''}${PACK.owned.has(x.i)?' <span class="owned">Owned</span>':''}</span><span class="n" title="Subsectors at every level">${n||'–'}</span></button></div>${open?(x.tree||[]).map(c=>node(x,c,1)).join(''):''}`}).join('')||'<p class="faint" style="margin:6px">No sectors match.</p>'}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-slt],[data-slpick],[data-slall]');if(!t||!t.closest('#v-sectors'))return;
+ if(t.dataset.slt){const k=t.dataset.slt;SXL.has(k)?SXL.delete(k):SXL.add(k);renderSectors();const b=$(`#sectors [data-slt="${k}"]`);if(b)b.focus();return}
+ if(t.dataset.slall){const open=t.dataset.slall==='1';SXL.clear();if(open){const walk=l=>l.forEach(x=>{if(x.k.length){SXL.add(x.id);walk(x.k)}});SECTORS.forEach(S=>{if(S.tree.length){SXL.add('s'+S.i);walk(S.tree)}})}renderSectors();return}
+ const[si,id]=t.dataset.slpick.split('|');secSel=+si;SECX.sel=id;SECX.rte=null;renderSectors();const d=$('#sxDesc');if(d)d.scrollIntoView({block:'nearest',behavior:reduceMotion?'auto':'smooth'})});
 
 /* ============ init ============ */
 readColors();buildGlossary();buildAreaConcepts();seedSources();

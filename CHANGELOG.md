@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.95.015 (Nov 30, 2026)
+- Sectors: chevrons in the sector list expand and collapse each sector and subsector, with Expand all and Collapse all. Picking a subsector opens its description. Filtering also matches subsectors. The hierarchy panel uses the same chevrons.
+
 ## v0.95.014 (Nov 30, 2026)
 - Second Brain: IA4Service COSMOS connector (simulated). Connect with a workspace URL and API key (never saved or sent by the prototype), choose what comes in (services, offerings, request and incident counts, assessments, improvement actions) and what goes out (current statements, Lexicon terms, sector ontology labels), set a schedule, see a sync log. COSMOS also appears as a node on the applications ring. Record mapping is a draft pending the COSMOS API details.
 
