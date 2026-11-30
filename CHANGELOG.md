@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.95.011 (Nov 30, 2026)
+- LEO opens full page when engaged from Home: past conversations (grouped by date, searchable, rename, pin, delete), cited answers that follow listen, analyze, probe, solution and treat, a composer with dictation, attachments, sector and area focus, and a consult note that fills in as you go.
+
 ## v0.95.010 (2026-11-30)
 - Term miner sources: a picker to choose exactly which Research inbox sources to mine; Files on my computer with Choose files and Choose a folder (browses the desktop), a selectable file list, index.md navigation detection for Markdown folders, and zip support. Unsupported and hidden files are skipped.
 

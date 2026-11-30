@@ -661,6 +661,50 @@ body.leo-resizing{user-select:none}
 .clver{margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.clitem{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.45;cursor:pointer}.clitem:first-of-type{border-top:0}.clitem input{margin-top:3px;accent-color:var(--accent)}
 .annform{margin:10px 0;border-color:var(--accent)}.annform .fgroup{display:flex;flex-direction:column;gap:4px}
 .rng{width:100%;accent-color:var(--accent)}
+
+/* LEO full page */
+.lcpage{height:100%;display:grid;grid-template-columns:270px minmax(0,1fr) 320px;min-height:0}
+.lcpage.noside{grid-template-columns:minmax(0,1fr) 320px}.lcpage.nonote{grid-template-columns:270px minmax(0,1fr)}.lcpage.noside.nonote{grid-template-columns:minmax(0,1fr)}
+.lcpage.noside .lcside,.lcpage.nonote .lcnote{display:none}
+.lcside{display:flex;flex-direction:column;gap:8px;padding:12px;border-right:1px solid var(--line);background:color-mix(in srgb,var(--surface) 88%,transparent);min-height:0}
+.lcsidehd{display:flex;gap:6px}.lcnew{flex:1}.lclist{flex:1;overflow:auto;min-height:0;margin:0 -4px;padding:0 4px}.lcsidenote{font-size:11px;margin:0}
+.lcgrp{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:12px 6px 4px}
+.lcitem{display:flex;align-items:center;border-radius:8px}.lcitem:hover,.lcitem.on{background:var(--surface-2)}.lcitem.on{box-shadow:inset 3px 0 0 var(--accent)}
+.lcitemb{flex:1;min-width:0;display:flex;align-items:center;gap:6px;padding:8px 8px;border:0;background:none;color:var(--fg);font:inherit;font-size:13.5px;text-align:left;cursor:pointer}
+.lcst{flex:none;font-size:10.5px;color:var(--muted);border:1px solid var(--line-2);border-radius:99px;padding:0 6px}
+.lcmore{border:0;background:none;color:var(--muted);cursor:pointer;padding:4px 8px;border-radius:6px;opacity:0}.lcitem:hover .lcmore,.lcitem.on .lcmore,.lcmore:focus-visible{opacity:1}@media (hover:none){.lcmore{opacity:1}}
+.lcmain{display:flex;flex-direction:column;min-height:0;min-width:0}
+.lchead{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.lctitlein{width:100%;border:1px solid transparent;background:none;color:var(--fg);font:inherit;font-size:16px;font-weight:700;padding:4px 6px;border-radius:7px}.lctitlein:hover:not(:disabled),.lctitlein:focus{border-color:var(--line-2);outline:none;background:var(--surface)}
+.lcsteps{display:flex;gap:2px;list-style:none;margin:0;padding:0}.lcsteps button{border:1px solid var(--line-2);background:var(--surface);color:var(--muted);font:inherit;font-size:12px;padding:3px 10px;cursor:pointer}
+.lcsteps li:first-child button{border-radius:99px 0 0 99px}.lcsteps li:last-child button{border-radius:0 99px 99px 0}.lcsteps .done button{color:var(--fg);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}.lcsteps .on button{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:700}
+.lcthread{flex:1;overflow:auto;min-height:0;padding:20px 16px}
+.lcmsgs{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.lcmsg.me{display:flex;justify-content:flex-end}.lcbub{max-width:80%;background:color-mix(in srgb,var(--accent) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:14.5px;line-height:1.55;white-space:pre-wrap}
+.lcmsg.lcleo{display:flex;gap:12px;align-items:flex-start}.lcav{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-fg);font-size:10px;font-weight:800;letter-spacing:.02em}
+.lcbody{flex:1;min-width:0}.lctext{font-size:14.5px;line-height:1.6}.lctext p{margin:0 0 10px}.lcmsg.new .lcbody{animation:vfxRise .35s ease-out}
+.lcstage{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.lcquote{margin:0 0 10px;padding:6px 12px;border-left:3px solid var(--accent);color:var(--muted)}.lcsub{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 6px!important}
+.lccite{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;margin:0 0 6px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font:inherit;font-size:13.5px;line-height:1.5;cursor:pointer}.lccite:hover{border-color:var(--accent)}.lccite .idtag{flex:none;margin-top:1px}
+.lcq,.lcplan{margin:0 0 10px;padding-left:22px}.lcq li,.lcplan li{margin:5px 0}.lcplan .when{display:inline-block;min-width:78px;font-size:11.5px;font-weight:700;color:var(--accent)}.lcplan.sm{font-size:13px;padding-left:18px}
+.lcdx{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.lcdxrow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font:inherit;cursor:pointer}.lcdxrow:hover{border-color:var(--accent)}.lcdxrow .faint{display:block;font-size:12px}
+.lclinks,.lcchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.lcchips .chip{border-style:dashed}
+.lcacts{display:flex;gap:2px;margin-top:4px;opacity:.65}.lcmsg:hover .lcacts{opacity:1}.lcact{border:0;background:none;color:var(--muted);font:inherit;font-size:12px;padding:3px 7px;border-radius:6px;cursor:pointer}.lcact:hover,.lcact[aria-pressed="true"]{background:var(--surface-2);color:var(--fg)}
+.lctyping{display:inline-flex;gap:4px;padding:10px 0}.lctyping i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:lcdot 1s infinite}.lctyping i:nth-child(2){animation-delay:.15s}.lctyping i:nth-child(3){animation-delay:.3s}@keyframes lcdot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.lcempty{max-width:720px;margin:6vh auto 0;text-align:center}.lcempty h1{font-size:clamp(22px,3.2vw,32px);margin:14px 0 8px;letter-spacing:-.01em}.lcorb{width:56px;height:56px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-fg);font-weight:800;box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 18%,transparent)}
+.lcstarts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px;text-align:left}@media (max-width:640px){.lcstarts{grid-template-columns:minmax(0,1fr)}}
+.lcstart{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);font:inherit;font-size:14px;cursor:pointer;text-align:left}.lcstart:hover{border-color:var(--accent)}.lcstart .faint{font-size:12px}
+.lccompose{padding:8px 16px 10px}.lcbox{max-width:780px;margin:0 auto;border:1px solid var(--line-2);border-radius:16px;background:var(--surface);padding:8px 10px;box-shadow:var(--shadow)}.lcbox:focus-within{border-color:var(--accent)}
+.lcbox textarea{width:100%;resize:none;border:0;background:none;color:var(--fg);font:inherit;font-size:15px;line-height:1.5;padding:4px 4px;outline:none;max-height:200px}
+.lcbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.lcscope{display:flex;gap:4px;flex-wrap:wrap}.lcscope .chip{font-size:12px}.lcmode button{font-size:12px}
+#lcMic.on{color:var(--s-stale);border-color:var(--s-stale)}.lcattach{cursor:pointer}
+.lcsend{width:36px;height:36px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;cursor:pointer}.lcsend:hover{filter:brightness(1.08)}
+.lcfilesbar{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px}.lcfiles{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.lcdisc{max-width:780px;margin:6px auto 0;text-align:center;font-size:11.5px}
+.lcnote{border-left:1px solid var(--line);padding:14px;overflow:auto;min-height:0;background:color-mix(in srgb,var(--surface) 88%,transparent)}.lcn{margin-bottom:14px}.lcn h4{margin:0 0 6px}.lcn p{margin:0 0 6px;font-size:13.5px}
+body.on-leo #leoFab,body.on-leo #leo{display:none!important}
+@media (max-width:1100px){.lcpage,.lcpage.nonote{grid-template-columns:240px minmax(0,1fr)}.lcpage.noside,.lcpage.noside.nonote{grid-template-columns:minmax(0,1fr)}.lcnote{position:absolute;right:0;top:0;bottom:0;width:min(340px,90vw);z-index:5;box-shadow:var(--shadow);background:var(--surface)}}
+@media (max-width:760px){.lchead .lctitle{flex-basis:calc(100% - 50px)}.lcpage,.lcpage.nonote{grid-template-columns:minmax(0,1fr)}.lcside{position:absolute;left:0;top:0;bottom:0;width:min(300px,86vw);z-index:6;box-shadow:var(--shadow);background:var(--surface)}.lcsteps button{padding:3px 6px;font-size:11px}.lcmode{display:none}}
 </style>
 
 <div class="backdrop" aria-hidden="true"><img class="pz pz-light" src="puzzle-light.png" alt=""><img class="pz pz-dark" src="puzzle-dark.png" alt=""><canvas id="amb"></canvas></div>
@@ -697,7 +741,7 @@ body.leo-resizing{user-select:none}
       <span class="chip-syn" title="IDs, counts, dates and research are synthesized. Statement wording partly comes from the 2026 Guide.">Synthesized</span>
     </div>
     <span class="demochip" id="demoChip" hidden title="You are viewing the shared demo at Level 1">Demo · Level 1</span>
-    <span class="appver" id="appVer" title="Prototype version">v0.95.010</span>
+    <span class="appver" id="appVer" title="Prototype version">v0.95.011</span>
   </header>
 
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle"><div class="gatecard" id="gateCard"><p class="faint" style="margin:0">Checking access…</p></div></div>
@@ -911,6 +955,22 @@ body.leo-resizing{user-select:none}
         <div class="hgrid" id="hGrid"></div>
       </div>
     </section>
+    <section class="view" id="v-leo" hidden>
+      <div class="lcpage" id="lcPage">
+        <aside class="lcside" id="lcSide" aria-label="Conversations">
+          <div class="lcsidehd"><button class="btn primary lcnew" id="lcNew">+ New conversation</button><button class="iconbtn lcsidex" id="lcSideX" aria-label="Hide conversations" title="Hide conversations">⟨</button></div>
+          <div class="field"><input id="lcFind" placeholder="Search conversations" aria-label="Search conversations" autocomplete="off"></div>
+          <div class="lclist" id="lcList"></div>
+          <p class="faint lcsidenote">Conversations are kept on this device in the prototype.</p>
+        </aside>
+        <div class="lcmain">
+          <div class="lchead" id="lcHead"></div>
+          <div class="lcthread" id="lcThread" aria-live="polite"></div>
+          <div class="lccompose" id="lcCompose"></div>
+        </div>
+        <aside class="lcnote" id="lcNote" aria-label="Consult note"></aside>
+      </div>
+    </section>
     <section class="view pad" id="v-concept" hidden><article class="cpage" id="cpage"></article></section>
     <section class="view pad" id="v-explore" hidden>
       <div class="exv">
@@ -960,7 +1020,7 @@ body.leo-resizing{user-select:none}
 <button class="leo-fab" id="leoFab" aria-expanded="false"><span class="orb">LEO</span>LEO companion</button>
 <section class="leo" id="leo" hidden aria-label="LEO companion">
   <div class="leo-head" id="leoHead"><span class="leo-orb">LEO</span><div class="grow"><strong>LEO</strong> <span class="faint" style="font-size:12px">your USMBOK companion</span><div class="faint" style="font-size:12px" id="leoModel"></div></div>
-    <div class="leo-tools"><button class="iconbtn" id="leoFocus" aria-pressed="true" title="Focus LEO on what you're looking at" aria-label="Focus LEO on what you are looking at"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></button><button class="iconbtn" id="leoDock" title="Dock to the side" aria-label="Dock or float LEO">⇥</button><button class="iconbtn" id="leoClose" aria-label="Close LEO">✕</button></div>
+    <div class="leo-tools"><button class="iconbtn" id="leoFocus" aria-pressed="true" title="Focus LEO on what you're looking at" aria-label="Focus LEO on what you are looking at"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></button><button class="iconbtn" id="leoFull" title="Open LEO full page" aria-label="Open LEO full page">⤢</button><button class="iconbtn" id="leoDock" title="Dock to the side" aria-label="Dock or float LEO">⇥</button><button class="iconbtn" id="leoClose" aria-label="Close LEO">✕</button></div>
     <div class="seg" id="leoMode" style="width:100%"><button data-v="ask" aria-pressed="true" style="flex:1">Ask</button><button data-v="dictate" aria-pressed="false" style="flex:1">Dictate</button><button data-v="polish" aria-pressed="false" style="flex:1">Polish</button><button data-v="settings" aria-pressed="false" style="flex:1">Settings</button></div></div>
   <div class="leo-focus" id="leoFocusBar"></div>
   <div class="leo-body" id="leoBody"></div>
@@ -1680,6 +1740,7 @@ $('#leoFab').onclick=()=>{if($('#leo').hidden)leoOpen();else{$('#leo').hidden=tr
  addEventListener('resize',()=>{if(L.hidden||L.classList.contains('docked'))return;const b=L.getBoundingClientRect();if(b.width>innerWidth-16)L.style.width=(innerWidth-16)+'px';if(b.height>innerHeight-16)L.style.height=(innerHeight-16)+'px';const b2=L.getBoundingClientRect();if(b2.right>innerWidth)L.style.left=Math.max(0,innerWidth-b2.width-8)+'px';if(b2.bottom>innerHeight)L.style.top=Math.max(0,innerHeight-b2.height-8)+'px'});
  $('#leoDock').onclick=()=>{const on=L.classList.toggle('docked');document.documentElement.style.setProperty('--top-h',$('.top').offsetHeight+'px');$('#leoDock').textContent=on?'⇤':'⇥';$('#leoDock').title=on?'Float as a window':'Dock to the side'};})();
 $('#leoClose').onclick=()=>{$('#leo').hidden=true;$('#leoFab').setAttribute('aria-expanded','false')};
+$('#leoFull').onclick=()=>{$('#leo').hidden=true;$('#leoFab').setAttribute('aria-expanded','false');const last=LEO.chat&&LEO.chat.filter(m=>m.who==='me').pop();if(last)lcStart(last.t,null,'ask');else{lcNewChat();go('leo')}};
 function leoModelLabel(){$('#leoModel').textContent=(LEO.provider==='lovable'?'Lovable AI cloud':'Your API key')+' · '+LEO.model+' · simulated'}
 function polish(raw){const changes=[];let t=' '+raw.trim()+' ';
  const sub=(re,to,why)=>{if(re.test(t)){t=t.replace(re,to);changes.push(why)}};
@@ -1751,7 +1812,7 @@ function themeChanged(){readColors();renderLegend();refreshCC();drawBrain();if(d
 $('#gsearch').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const q=e.target.value.trim();if(!q)return;const id=idMap.get(q.toUpperCase());if(id!=null){openStatement(id);flyTo(id);return}go('brain');$('#bsearch').value=q;const n=runSearch(q);toast(`${fmtN(n||0)} statements match "${q}"`)});
 const VIEWS=['home','concept','command','brain','explore','research','skills','glossary','ontology','sectors','roadmap','publishing','admin'];
 function go(v){if((v==='publishing'||v==='admin')&&(ROLE!=='admin'||IMP!=null)){toast('This section is only visible to admins.');v='command'}if(viewNow&&v!==viewNow&&!NAV.restoring&&!NAV.held)navPush();viewNow=v;$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);setTimeout(capVeil,0);$$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.view===v));try{if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}catch(e){}
- if(v==='brain')requestAnimationFrame(sizeBrain);if(v==='command')requestAnimationFrame(drawPulse);if(v==='research')renderResearch();if(v==='home')renderHome();if(v==='concept')renderConcept();if(v==='explore')renderExplore();if(v==='glossary')renderGlossary();if(v==='ontology')renderOntology();if(v==='sectors')renderSectors();if(v==='skills')renderSkillCat();if(v==='roadmap')renderRoadmap();if(v==='publishing')renderPub();if(v==='admin')renderAdmin()}
+ if(v==='brain')requestAnimationFrame(sizeBrain);if(v==='command')requestAnimationFrame(drawPulse);if(v==='research')renderResearch();if(v==='home')renderHome();if(v==='leo'){if(innerWidth<760)LC.side=false;if(innerWidth<1100)LC.note=false;renderLeoPage()}document.body.classList.toggle('on-leo',v==='leo');if(v==='concept')renderConcept();if(v==='explore')renderExplore();if(v==='glossary')renderGlossary();if(v==='ontology')renderOntology();if(v==='sectors')renderSectors();if(v==='skills')renderSkillCat();if(v==='roadmap')renderRoadmap();if(v==='publishing')renderPub();if(v==='admin')renderAdmin()}
 $$('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.view));
 addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.includes(v)&&v!==viewNow)go(v)});
 new ResizeObserver(()=>{if(viewNow==='brain')sizeBrain()}).observe($('#stage'));
@@ -1996,7 +2057,7 @@ $('#resetLayout').onclick=()=>{Object.assign(B,{mode:'rings',colorBy:'status',sp
 function loadLayoutPrefs(){try{const p=JSON.parse(localStorage.getItem(LAYOUT_KEY)||'null');if(p)Object.assign(B,{mode:p.mode||'rings',colorBy:p.colorBy||'status',spin:+p.spin||0,dotScale:+p.dotScale||1,optLabels:p.optLabels!==false,optOuter:p.optOuter!==false,rot:+p.rot||0})}catch(e){}syncDisplayUI()}
 
 /* ============ LEO focus: constrain the conversation to what you are looking at ============ */
-const VIEW_NAMES={home:'Home',concept:'Concept page',command:'Command Center',brain:'Second Brain',explore:'Concept Explorer',research:'Research',skills:'Skills catalog',glossary:'Lexicon',ontology:'Ontology',sectors:'Sectors',roadmap:'Roadmap',publishing:'Publishing cycle',admin:'Admin'};
+const VIEW_NAMES={leo:'LEO',home:'Home',concept:'Concept page',command:'Command Center',brain:'Second Brain',explore:'Concept Explorer',research:'Research',skills:'Skills catalog',glossary:'Lexicon',ontology:'Ontology',sectors:'Sectors',roadmap:'Roadmap',publishing:'Publishing cycle',admin:'Admin'};
 function getFocus(){const dr=$('#drawer');
  if(dr.classList.contains('open')){const ey=$('#dTitle .eyebrow'),h=$('#dTitle h2');const kind=ey?ey.textContent:'';const name=h?h.textContent:$('#dTitle').textContent;
   let c={label:name,kind,where:VIEW_NAMES[viewNow]};if(/statement/i.test(kind)&&B.sel!=null)c.stmt=B.sel;else if(B.selArea!=null&&/area/i.test(kind))c.area=B.selArea;else if(B.selDom!=null&&/domain/i.test(kind))c.dom=B.selDom;return c}
@@ -2338,7 +2399,7 @@ let IMP=null;
 const TIER_DEF=[{n:'Registered',p:0,d:'Free with registration. Read-only starter access.'},{n:'Level 1',p:19,d:'Deeper reading, LEO Ask and ontology level 1.'},{n:'Level 2',p:49,d:'Research, LEO dictate and polish, skills and level 2 maps.'},{n:'Level 3',p:99,d:'Everything a subscriber can have, including level 3 detail.'}];
 const TIER_LBL=t=>t===9?'Staff only':TIER_DEF[t].n;
 const CAP_DEF=[
- ['view:home','Home and consultation','Views',0,''],['view:concept','Concept pages','Views',0,''],['view:command','Command Center','Views',0,''],['view:brain','Second Brain','Views',0,''],['view:glossary','Lexicon','Views',0,''],['glossary-edit','Edit Lexicon definitions, links and terms','Content (staff)',9,'[data-gmedit]'],['lexicon-mine','Lexicon term miner','Content (staff)',9,'[data-lxmine]'],['view:sectors','Sectors','Views',0,''],['view:skills','Skills catalog (browse)','Views',0,''],
+ ['view:home','Home and consultation','Views',0,''],['view:leo','LEO full-page conversations','LEO',1,''],['view:concept','Concept pages','Views',0,''],['view:command','Command Center','Views',0,''],['view:brain','Second Brain','Views',0,''],['view:glossary','Lexicon','Views',0,''],['glossary-edit','Edit Lexicon definitions, links and terms','Content (staff)',9,'[data-gmedit]'],['lexicon-mine','Lexicon term miner','Content (staff)',9,'[data-lxmine]'],['view:sectors','Sectors','Views',0,''],['view:skills','Skills catalog (browse)','Views',0,''],
  ['view:ontology','Ontology','Views',1,''],['view:research','Research','Views',2,''],['view:explore','Concept Explorer','Views',2,''],['view:roadmap','Roadmap','Views',9,''],
  ['leo-ask','LEO companion: Ask','LEO',1,'#leoFab,#leoMode [data-v="ask"]'],['leo-focus','LEO focus on what is on screen','LEO',2,'#leoFocus'],['leo-write','LEO dictate and polish','LEO',2,'#leoMode [data-v="dictate"],#leoMode [data-v="polish"],#leoToPolish,#leoMic'],
  ['brain-layout','Save my Second Brain layout','Second Brain',1,'#saveLayout'],['stmt-copy','Copy statements and IDs','Statements',1,'[data-copy]'],
@@ -2546,12 +2607,12 @@ function renderConsult(){const C=$('#hConsult');if(!C)return;if(!HC.text){C.inne
  const hn=$('#hNote');if(hn)hn.onclick=()=>{const txt=`Consult note: ${m.t}\nSector: ${lens>=0?SECTORS[lens].name:m.sec}\n\nListen: ${m.cues.join(', ')}\nAnalyze: ${m.concepts.filter(keyExists).map(k=>exInfo(k).name).join(', ')}; areas ${ars.map(a=>a.id).join(', ')}\nProbe:\n${m.probe.map((q,i)=>'- '+q+(HC.notes[i]?' → '+HC.notes[i]:'')).join('\n')}\nTreat:\n${m.treat.map(t=>'- '+t).join('\n')}\n\nSource: USMBOK Brain`;try{navigator.clipboard.writeText(txt).then(()=>toast('Consult note copied.'),()=>toast('Copy is blocked here; the note is ready in the real build.'))}catch(_){toast('Copy is blocked here.')}}}
 $('#hq').addEventListener('input',hSearch);
 $('#hq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#hGo').click()}if(e.key==='Escape')$('#hRes').hidden=true});
-$('#hGo').onclick=()=>{const q=$('#hq').value.trim();if(!q){$('#hq').focus();return}const sy=matchSymptoms(q)[0];startConsult(sy||null,sy?null:q)};
-$('#v-home').addEventListener('click',e=>{const sy=e.target.closest('[data-hsym]');if(sy){startConsult(SYMPTOMS[+sy.dataset.hsym]);return}
- if(e.target.closest('[data-hfree]')){startConsult(null,$('#hq').value.trim());return}
+$('#hGo').onclick=()=>{const q=$('#hq').value.trim();if(!q){$('#hq').focus();return}$('#hRes').hidden=true;lcStart(q,matchSymptoms(q)[0]||null,'consult');$('#hq').value=''};
+$('#v-home').addEventListener('click',e=>{const sy=e.target.closest('[data-hsym]');if(sy){const x=SYMPTOMS[+sy.dataset.hsym];lcStart(x.t,x,'consult');return}
+ if(e.target.closest('[data-hfree]')){lcStart($('#hq').value.trim(),null,'consult');return}
  const sc=e.target.closest('[data-hsec]');if(sc){setLens(+sc.dataset.hsec);return}
  const stp=e.target.closest('[data-hstep]');if(stp){HC.step=+stp.dataset.hstep;renderConsult();return}
- if(e.target.closest('[data-hask]')){leoOpen('ask');toast('LEO has the consultation as context (simulated).');return}
+ if(e.target.closest('[data-hask]')){const q=$('#hq').value.trim();$('#hRes').hidden=true;if(q){lcStart(q,null,'ask');$('#hq').value=''}else{lcNewChat();go('leo')}return}
  const t=e.target.closest('[data-htile]');if(t){const v=t.dataset.htile;if(v==='focus'){$('#hq').focus();$('#hq').placeholder='Type a concept, e.g. service catalog';}else go(v)}});
 document.addEventListener('click',e=>{if(!e.target.closest('#hRes,#hq')){const r=$('#hRes');if(r)r.hidden=true}});
 
@@ -2586,7 +2647,7 @@ function renderConcept(){const k=CP.key;const I=exInfo(k);const t=I.term||(termI
  $('#cpAsk').onclick=()=>{leoOpen('ask');toast(`LEO is focused on ${n}.`)};
  $('#cpCopy').onclick=()=>{try{navigator.clipboard.writeText(policy).then(()=>toast('Policy starter copied.'),()=>toast('Copy is blocked here.'))}catch(_){toast('Copy is blocked here.')}};
  $('#v-concept').scrollTop=0}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-cons]');if(!b)return;e.preventDefault();go('home');startConsult(SYMPTOMS[+b.dataset.cons])});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cons]');if(!b)return;e.preventDefault();const x=SYMPTOMS[+b.dataset.cons];lcStart(x.t,x,'consult')});
 
 
 /* ============ shared-link access: owner sees all; everyone else registers and sees Level 1 ============ */
@@ -2609,7 +2670,8 @@ function showRegForm(){$('#gateCard').innerHTML=`<div class="gatebrand"><img src
   const err=!name?'Please enter your name.':!org?'Please enter your organization.':!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?'Please enter a valid work email.':!$('#regOk').checked?'Please confirm the prototype terms.':'';
   if(err){$('#regErr').textContent=err;return}try{localStorage.setItem(REG_KEY,JSON.stringify({name,org,email,role:$('#regRole').value,at:new Date().toISOString()}))}catch(_){}
   $('#gate').remove();setHi(name);toast(`Welcome, ${name.split(' ')[0]}. You're viewing the demo at Level 1.`);go('home')};setTimeout(()=>{const n=$('#regName');if(n)n.focus()},50)}
-function setHi(n){const f=(n||'').trim().split(/\s+/)[0];const h=$('#homeHi');if(h)h.textContent=`Hi ${f||'there'}, I'm LEO, how can I help you today?`}
+let HI_NAME='';
+function setHi(n){const f=(n||'').trim().split(/\s+/)[0];HI_NAME=f;const h=$('#homeHi');if(h)h.textContent=`Hi ${f||'there'}, I'm LEO, how can I help you today?`}
 function enterOwner(){const g=$('#gate');if(g)g.remove()}
 (async()=>{let owner=false,u=null;try{if(window.claude&&claude.use){u=await claude.use('user');owner=u?!!(await u.isOwner()):false}}catch(e){owner=false}if(owner)enterOwner();else enterVisitor();
  let nm='';try{if(u&&u.me){const m=await u.me();nm=m&&m.name||''}}catch(_){}if(!nm){const r=loadReg();if(r&&r.name)nm=r.name}setHi(nm)})();
@@ -3116,6 +3178,7 @@ const CHANGELOG=[
   ['improvement','Home','LEO now greets you by name on the Home page.','all'],
   ['feature','Home','What’s new: announcements about updates, new features and news.','all'],
   ['improvement','Navigation','Pages now fade in gently. Admins can adjust the effect and its speed.','all']]},
+ {v:'0.95.011',d:'Nov 30, 2026',items:[['feature','LEO','LEO now opens full page when you engage it from Home: past conversations on the left, cited answers that follow the consultation stages, and a consult note that fills in as you go.','all']]},
  {v:'0.95.010',d:'Nov 30, 2026',items:[['improvement','Lexicon','Term miner sources: pick exactly which Research inbox sources to mine, and browse your computer for files or whole folders (Markdown folders with index.md navigation, and zips).','staff']]},
  {v:'0.95.009',d:'Nov 30, 2026',items:[['improvement','Lexicon','A Home button on the Lexicon returns to the top of the map (0-9 and A to Z) from any term.','all']]},
  {v:'0.95.008',d:'Nov 30, 2026',items:[['improvement','Lexicon','Term miner: optional knowledge domain and knowledge area pickers focus mining on that part of the USMBOK. Accepted terms carry the area as a tag and as their publishing destination.','staff']]},
@@ -3126,7 +3189,7 @@ const CHANGELOG=[
  {v:'0.95.002',d:'Nov 29, 2026',items:[['feature','Concept Explorer','Search a concept and explore its satellites in a honeycomb.','all']]},
  {v:'0.95.001',d:'Nov 29, 2026',items:[['feature','Sectors','Industry sectors and subsectors, each with ontology maps at levels 0 to 3.','all'],['feature','Store','Sector packs you can buy (test mode).','all'],['feature','Admin','View as any tier, and set which tier unlocks each capability.','staff'],['improvement','Navigation','A Back button across the app.','all']]}];
 CHANGELOG.sort((a,b)=>b.v.localeCompare(a.v,undefined,{numeric:true}));CHANGELOG.forEach(r=>r.items=r.items.map((x,n)=>({id:r.v+'.'+n,t:x[0],area:x[1],text:x[2],aud:x[3]})));
-const APP_VER='0.95.010';
+const APP_VER='0.95.011';
 const ANN_SEED=[{id:'a4',title:'Meet the Lexicon',type:'feature',ver:'0.95.007',date:'Nov 30, 2026',pin:true,aud:0,live:true,src:['0.95.007.0','0.95.007.1'],body:'The Glossary is now the Lexicon. It opens on a mind map, so you can see broader, narrower and related terms at a glance. Click any term to move to it, or switch to the list to search.'},
  {id:'a3',title:'Resizable LEO window',type:'improvement',ver:'0.95.006',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.006.0'],body:'Drag any edge or corner of the LEO window to make it the size you want. It remembers your choice.'},
  {id:'a2',title:'Start a consultation with LEO',type:'feature',ver:'0.95.003',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.003.0'],body:'Tell LEO what brings you in today. It walks you through listen, analyze, probe, solution and treat, and ends with a consult note you can copy.'},
@@ -3191,6 +3254,129 @@ function renderMotionAdmin(M){M.innerHTML=admHead('Page transitions','<span clas
  M.oninput=e=>{if(e.target.id==='fxDur'){UIFX.dur=+e.target.value;$('#fxDurV').textContent=UIFX.dur.toFixed(2)+' s';save()}};
  M.onchange=e=>{if(e.target.id==='fxEase'){UIFX.ease=e.target.value;save();prev()}else if(e.target.id==='fxRm'){UIFX.rm=e.target.checked;save()}};
  M.onclick=e=>{const b=e.target.closest('#fxSeg [data-v]');if(b){UIFX.fx=b.dataset.v;save();renderMotionAdmin(M);prev();return}if(e.target.closest('#fxPrev'))prev();else if(e.target.closest('#fxReset')){UIFX={fx:'fade',dur:.5,ease:'ease-out',rm:true};save();renderMotionAdmin(M);prev()}}}
+
+
+/* ============ LEO full page: conversations with history, consultation stages, cited answers and a live consult note ============ */
+const LC_KEY='usmbok-brain-leo-chats-v1';let LCH=[];let LCUR=null;const LC={side:true,note:true,busy:false,find:'',rec:null,files:[]};
+try{const z=JSON.parse(localStorage.getItem(LC_KEY)||'null');if(Array.isArray(z))LCH=z}catch(_){}
+const lcSave=()=>{try{localStorage.setItem(LC_KEY,JSON.stringify(LCH.slice(0,60)))}catch(_){}};
+const lcChat=()=>LCH.find(c=>c.id===LCUR);
+function lcModel(c){if(c.sym!=null&&SYMPTOMS[c.sym])return SYMPTOMS[c.sym];const keep=[HC.sym,HC.text];HC.sym=null;HC.text=c.msgs.find(m=>m.who==='me')?.t||c.title;const m=consultModel();HC.sym=keep[0];HC.text=keep[1];return m}
+function lcNewChat(){const c={id:'c'+Date.now().toString(36)+Math.floor(Math.random()*1e4),title:'New conversation',created:Date.now(),updated:Date.now(),pinned:false,msgs:[],stage:-1,mode:'consult',sec:lens,sym:null,area:-1};LCH.unshift(c);LCUR=c.id;lcSave();return c}
+function lcStart(text,sym,mode){const c=lcNewChat();c.mode=mode||'consult';if(sym)c.sym=SYMPTOMS.indexOf(sym);go('leo');lcSend(text)}
+const lcCap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+function lcTitle(t){let x=t.replace(/\s+/g,' ').trim().replace(/[?.!]+$/,'');if(x.length>48)x=x.slice(0,46).replace(/\s\S*$/,'')+'…';return lcCap(x)}
+function lcStmts(ars,h,n){const out=[];ars.forEach(a=>{for(let k=0;k<3&&a.stmts.length;k++){const i=a.stmts[Math.abs(h>>(k*3))%a.stmts.length];if(!out.includes(i))out.push(i)}});return out.slice(0,n)}
+function lcFindStmts(q,n){const ws=q.toLowerCase().split(/[^a-z]+/).filter(w=>w.length>4);const out=[];if(!ws.length)return out;for(let i=0;i<st.area.length&&out.length<n;i+=3){const t=stmtText(i).toLowerCase();if(ws.filter(w=>t.includes(w.slice(0,6))).length>=Math.min(2,ws.length))out.push(i)}return out}
+const lcRow=i=>`<button class="lccite" data-open="${i}"><span class="idtag">${sid(i)}</span><span>${applyLens(stmtText(i))}</span></button>`;
+/* the simulated companion: follows listen, analyze, probe, solution, treat; answers direct questions with cited USMBOK content */
+function lcReply(c,text){const q=text.toLowerCase().trim();const m=lcModel(c);const h=hashStr(c.id+c.msgs.length);const ars=(c.area>=0?[areas[c.area]]:m.areas.map(areaByCode).filter(Boolean));const cl=plural(secLabelC()).toLowerCase();
+ const sec=c.sec>=0?SECTORS[c.sec].name:m.sec;const out={who:'leo',at:Date.now(),chips:[],cites:[]};
+ const idm=text.toUpperCase().match(/USM\d{3}-\d{4}/);
+ if(idm){let i=-1;for(let k=0;k<st.area.length;k++)if(sid(k)===idm[0]){i=k;break}
+  if(i>=0){const a=areas[st.area[i]];out.html=`<p><b>${sid(i)}</b> sits in <b>${a.id} ${esc(a.name)}</b>.</p>${lcRow(i)}<p>In plain terms: ${esc(stmtText(i).replace(/\.$/,''))}. Use it as a test question: <i>can the client show evidence this is true today?</i></p>`;out.chips=['How would I inspect this?','Show related statements','Draft a policy line from it'];return out}}
+ const defm=q.match(/^(what is|what's|what are|define|meaning of|explain)\s+(an?\s+|the\s+)?(.+?)\??$/);
+ if(defm){const name=defm[3];let ti=termIdx.get(name);if(ti==null){const f=TERMS.findIndex(t=>!t.gone&&t.name.toLowerCase().includes(name));ti=f>=0?f:null}
+  if(ti!=null){const t=TERMS[ti];const sts=lcStmts(termAreas(t).slice(0,2),hashStr(t.name),3);out.html=`<p><b>${esc(t.name)}</b>: ${esc(termDefinition(t).replace(/ Synthesized placeholder definition\.$/,''))}</p>${LEX.notes['t:'+t.name]?`<div class="rtx lcquote">${cleanHTML(LEX.notes['t:'+t.name].html)}</div>`:''}<p class="lcsub">Good practice that uses it</p>${sts.map(lcRow).join('')}`;
+   out.links=[['Open concept page',`data-cpage="t:${esc(t.name)}"`],['Show in the Lexicon',`data-lcterm="${ti}"`],['Explore',`data-explore="t:${esc(t.name)}"`]];out.chips=[`How do I inspect ${t.name.toLowerCase()}?`,`What good practice applies to ${t.name.toLowerCase()}?`];return out}}
+ if(c.mode==='ask'&&c.stage<0){const sts=lcFindStmts(text,4);const use=sts.length?sts:lcStmts(ars,h,4);
+  out.html=`<p>Here's what the USMBOK says that's closest to your question${sec?` for ${esc(sec)}`:''}.</p>${use.map(lcRow).join('')}<p>Want me to treat this as a consultation? I'll start by listening to the situation, then work through causes, questions to ask, good practice and a plan.</p>`;out.chips=['Yes, start a consultation','Show me the concept pages','Narrow it to one knowledge area'];return out}
+ let stg=c.stage+1;if(/plan|next steps|roadmap|treat/.test(q))stg=4;else if(/good practice|best practice|recommend|solution/.test(q))stg=Math.max(stg,3);else if(/cause|why|analy/.test(q))stg=Math.max(1,Math.min(stg,1));else if(/start a consultation/.test(q))stg=0;
+ if(c.stage>=4&&stg>4){const sts=lcFindStmts(text,3);const use=sts.length?sts:lcStmts(ars,h+7,3);out.html=`<p>Building on the plan, these statements speak to that most directly:</p>${use.map(lcRow).join('')}<p>I've added them to the consult note. Ask me to adjust the plan, draft a policy line, or turn this into a client summary.</p>`;out.cites=use;out.chips=['Write a client summary','Draft a policy line','What are the risks?'];out.stage=4;return out}
+ stg=Math.min(stg,4);c.stage=stg;out.stage=stg;
+ if(stg===0){out.html=`<p>Thanks${HI_NAME?', '+esc(HI_NAME):''}. Here's what I'm hearing:</p><blockquote class="lcquote">“${esc(c.msgs.find(x=>x.who==='me').t)}”</blockquote><p>This sounds like a <b>${esc(sec)}</b> situation that affects <b>${esc(cl)}</b>. I'll listen for ${m.cues.slice(0,3).map(x=>`<i>${esc(x)}</i>`).join(', ')}.</p><p>Before I suggest causes, two quick questions:</p><ol class="lcq"><li>${esc(m.probe[0])}</li><li>${esc(m.probe[1]||m.probe[0])}</li></ol>`;out.chips=['I don’t know yet. Show likely causes','About 40% are requests',`It started after a reorganization`]}
+ if(stg===1){const ks=m.concepts.filter(keyExists).slice(0,4);out.html=`<p>Like a differential diagnosis, these are the areas most often behind a situation like this:</p><div class="lcdx">${ks.map((k,i)=>`<button class="lcdxrow" data-cpage="${esc(k)}"><span class="grow"><b>${esc(exInfo(k).name)}</b><span class="faint">${esc((exInfo(k).def||'').slice(0,96))}</span></span><span class="dxbar"><span style="width:${90-i*15}%"></span></span></button>`).join('')}</div><p>Knowledge areas involved: ${ars.map(a=>`<button class="chip" data-area="${a.idx}">${a.id} ${esc(a.name)}</button>`).join(' ')}</p><p>Shall we probe further to confirm which of these it really is?</p>`;out.chips=['Yes, what should I ask?','Jump to good practice','Why is that first?']}
+ if(stg===2){out.html=`<p>Ask the client these. Tell me what you hear, in any order, and I'll keep notes:</p><ol class="lcq">${m.probe.map(x=>`<li>${esc(x.replace(/users|customers|employees/gi,()=>cl))}</li>`).join('')}</ol>`;out.chips=['They have no published catalog','Most tickets are password resets','Skip to good practice']}
+ if(stg===3){const sts=lcStmts(ars,h,5);out.cites=sts;out.html=`<p>Based on what you've told me, this good practice applies most directly:</p>${sts.map(lcRow).join('')}<p>Each one is a test the client can check themselves against. The concept pages have policy starters you can adapt.</p>`;out.links=m.concepts.filter(keyExists).slice(0,3).map(k=>[exInfo(k).name,`data-cpage="${esc(k)}"`]);out.chips=['Turn this into a plan','Which one first?','Draft a policy line']}
+ if(stg===4){out.html=`<p>Here's a treatment plan you can take to the client:</p><ol class="lcplan">${m.treat.map((t,i)=>`<li><span class="when">${['This week','30 days','60 days','90 days'][i]||'Later'}</span>${esc(t)}</li>`).join('')}</ol><p>I've written it into the consult note on the right, with the situation, findings and the statements behind it.</p>`;out.plan=m.treat.slice();out.chips=['Write a client summary','What are the risks?','Copy the consult note']}
+ return out}
+function lcSend(text){const c=lcChat()||lcNewChat();text=(text||'').trim();if(!text||LC.busy)return;
+ if(/^copy the consult note$/i.test(text)){lcCopyNote();return}
+ if(!c.msgs.length)c.title=lcTitle(text);const files=LC.files.splice(0);c.msgs.push({who:'me',t:text,at:Date.now(),files});c.updated=Date.now();
+ if(c.sym==null&&c.mode==='consult'&&c.msgs.filter(m=>m.who==='me').length===1){const sy=matchSymptoms(text)[0];if(sy)c.sym=SYMPTOMS.indexOf(sy)}
+ if(c.stage===2&&!/plan|next steps|good practice|skip/i.test(text))(c.findings=c.findings||[]).push(text);
+ LC.busy=true;lcSave();renderLeoPage();
+ setTimeout(()=>{const r=lcReply(c,text);if(files.length)r.html=`<p class="faint">I read ${files.map(f=>esc(f)).join(', ')} (simulated) and used it as context.</p>`+r.html;c.msgs.push(r);c.updated=Date.now();LC.busy=false;lcSave();renderLeoPage(true)},reduceMotion?150:750)}
+function lcGroup(ts){const d=new Date(ts),n=new Date();const day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();const diff=Math.round((day(n)-day(d))/864e5);return diff<=0?'Today':diff===1?'Yesterday':diff<=7?'Previous 7 days':diff<=30?'Previous 30 days':'Older'}
+function renderLcList(){const f=LC.find.toLowerCase();const list=LCH.filter(c=>c.msgs.length||c.id===LCUR).filter(c=>!f||c.title.toLowerCase().includes(f)||c.msgs.some(m=>(m.t||'').toLowerCase().includes(f)));
+ const pins=list.filter(c=>c.pinned),rest=list.filter(c=>!c.pinned);const groups={};rest.forEach(c=>{const g=lcGroup(c.updated);(groups[g]=groups[g]||[]).push(c)});
+ const row=c=>`<div class="lcitem${c.id===LCUR?' on':''}" data-lcid="${c.id}"><button class="lcitemb" data-lcopen="${c.id}" title="${esc(c.title)}"><span class="ellip">${esc(c.title)}</span>${c.stage>=0?`<span class="lcst" title="${CONT[Math.min(c.stage,4)][1]}">${CONT[Math.min(c.stage,4)][1]}</span>`:''}</button><button class="lcmore" data-lcmenu="${c.id}" aria-haspopup="true" aria-label="Options for ${esc(c.title)}" id="lcm-${c.id}">⋯</button></div>`;
+ $('#lcList').innerHTML=(pins.length?`<div class="lcgrp">Pinned</div>${pins.map(row).join('')}`:'')+['Today','Yesterday','Previous 7 days','Previous 30 days','Older'].filter(g=>groups[g]).map(g=>`<div class="lcgrp">${g}</div>${groups[g].map(row).join('')}`).join('')||`<p class="faint" style="padding:8px">${f?'No conversations match.':'No conversations yet.'}</p>`}
+function renderLeoPage(scroll){const P=$('#lcPage');if(!P||viewNow!=='leo')return;let c=lcChat();if(!c){c=LCH.find(x=>!x.msgs.length)||lcNewChat();LCUR=c.id}
+ P.classList.toggle('noside',!LC.side);P.classList.toggle('nonote',!LC.note||!c.msgs.length);renderLcList();
+ const st0=c.stage;
+ $('#lcHead').innerHTML=`${LC.side?'':'<button class="iconbtn" id="lcSideO" aria-label="Show conversations" title="Show conversations">☰</button><button class="iconbtn" id="lcNew2" aria-label="New conversation" title="New conversation">+</button>'}<div class="lctitle grow"><input class="lctitlein" id="lcTitle" value="${esc(c.msgs.length?c.title:'New conversation')}" aria-label="Conversation title" ${c.msgs.length?'':'disabled'}></div>
+  ${c.msgs.length&&c.mode==='consult'||st0>=0?`<ol class="lcsteps" aria-label="Consultation stage">${CONT.map((x,i)=>`<li class="${i<st0?'done':i===st0?'on':''}"><button data-lcjump="${i}" title="${x[2]}">${x[1]}</button></li>`).join('')}</ol>`:''}
+  ${c.msgs.length?`<button class="btn small ${LC.note?'primary':''}" id="lcNoteT" aria-pressed="${LC.note}">Consult note</button>`:''}`;
+ const T=$('#lcThread');
+ if(!c.msgs.length){const pri=SYMPTOMS.filter(x=>lens<0||x.sec===SECTORS[lens].name);const sy=(pri.length?pri:SYMPTOMS).slice(0,4);
+  T.innerHTML=`<div class="lcempty"><div class="lcorb">LEO</div><h1>Hi ${esc(HI_NAME||'there')}, I'm LEO, how can I help you today?</h1><p class="muted">Describe the situation in your client's words. I'll listen first, then work through likely causes, questions to ask, good practice and a plan, citing the USMBOK as I go.</p>
+   <div class="lcstarts">${sy.map(x=>`<button class="lcstart" data-lcsym="${SYMPTOMS.indexOf(x)}"><b>“${esc(x.t)}”</b><span class="faint">${esc(x.sec)}</span></button>`).join('')}<button class="lcstart" data-lcask="What is a service catalog?"><b>What is a service catalog?</b><span class="faint">Quick answer from the Lexicon</span></button><button class="lcstart" data-lcask="Explain USM540-0012"><b>Explain USM540-0012</b><span class="faint">Look up a statement</span></button></div></div>`}
+ else{T.innerHTML=`<div class="lcmsgs">${c.msgs.map((m,n)=>m.who==='me'?`<div class="lcmsg me"><div class="lcbub">${esc(m.t)}${m.files&&m.files.length?`<div class="lcfiles">${m.files.map(f=>`<span class="tagchip">${esc(f)}</span>`).join('')}</div>`:''}</div></div>`
+   :`<div class="lcmsg lcleo${scroll&&n===c.msgs.length-1?' new':''}"><div class="lcav" aria-hidden="true">LEO</div><div class="lcbody">${m.stage!=null?`<span class="lcstage">${CONT[m.stage][1]}</span>`:''}<div class="lctext">${m.html}</div>${m.links&&m.links.length?`<div class="lclinks">${m.links.map(([l,a])=>`<button class="chip" ${a}>${esc(l)} →</button>`).join('')}</div>`:''}
+    <div class="lcacts"><button class="lcact" data-lccopy="${n}" title="Copy">Copy</button><button class="lcact" data-lcrate="${n}|1" aria-pressed="${m.rate===1}" title="Helpful">👍</button><button class="lcact" data-lcrate="${n}|-1" aria-pressed="${m.rate===-1}" title="Not helpful">👎</button>${n===c.msgs.length-1?`<button class="lcact" data-lcregen="1" title="Try again">Try again</button>`:''}</div>
+    ${n===c.msgs.length-1&&m.chips&&m.chips.length&&!LC.busy?`<div class="lcchips">${m.chips.map(x=>`<button class="chip" data-lcchip="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}</div></div>`).join('')}
+   ${LC.busy?'<div class="lcmsg lcleo"><div class="lcav" aria-hidden="true">LEO</div><div class="lcbody"><span class="lctyping" aria-label="LEO is thinking"><i></i><i></i><i></i></span></div></div>':''}</div>`}
+ if(!$('#lcIn'))renderLcCompose();else lcScope();
+ renderLcNote(c);if(scroll!==false)requestAnimationFrame(()=>{T.scrollTop=T.scrollHeight})}
+function renderLcCompose(){$('#lcCompose').innerHTML=`<div class="lcbox"><div class="lcfilesbar" id="lcFilesBar"></div><textarea id="lcIn" rows="1" placeholder="Message LEO… describe the situation, ask about a term, or paste a statement ID" aria-label="Message LEO"></textarea>
+ <div class="lcbar"><label class="iconbtn lcattach" for="lcFile" title="Attach files" aria-label="Attach files">${lxIco('plus',16)}</label><input type="file" id="lcFile" multiple hidden accept=".pdf,.docx,.doc,.md,.txt,.xlsx,.csv,.html">
+  <button class="iconbtn" id="lcMic" title="Dictate" aria-label="Dictate">${lxIco('mic',16)}</button><span id="lcScope" class="lcscope"></span><span class="grow"></span>
+  <div class="seg lcmode" id="lcMode"><button data-v="consult">Consult</button><button data-v="ask">Quick answer</button></div>
+  <button class="lcsend" id="lcSend" aria-label="Send" title="Send (Enter)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div></div>
+ <p class="faint lcdisc">LEO is simulated in this prototype. Answers cite USMBOK statements so you can check them.</p>`;lcScope()}
+function lcScope(){const c=lcChat();if(!c)return;$$('#lcMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===c.mode));
+ $('#lcScope').innerHTML=`<button class="chip" id="lcSec" aria-haspopup="true" title="Sector lens">${esc(c.sec>=0?SECTORS[c.sec].name:'Universal')} ▾</button><button class="chip" id="lcArea" aria-haspopup="true" title="Focus on a knowledge area">${c.area>=0?areas[c.area].id+' '+esc(areas[c.area].name):'Any area'} ▾</button>`;
+ $('#lcFilesBar').innerHTML=LC.files.map((f,k)=>`<span class="tagchip">${esc(f)}<button class="xbtn" data-lcrmf="${k}" aria-label="Remove ${esc(f)}">✕</button></span>`).join('');$('#lcFilesBar').hidden=!LC.files.length}
+function lcNoteText(c){const m=lcModel(c);const me=c.msgs.filter(x=>x.who==='me');const cites=[...new Set(c.msgs.flatMap(x=>x.cites||[]))];const plan=(c.msgs.filter(x=>x.plan).pop()||{}).plan||[];
+ return{situation:me[0]?me[0].t:'',sector:c.sec>=0?SECTORS[c.sec].name:m.sec,stage:c.stage,findings:c.findings||[],areas:(c.area>=0?[areas[c.area]]:m.areas.map(areaByCode).filter(Boolean)),cites,plan}}
+function renderLcNote(c){const N=$('#lcNote');if(!c.msgs.length){N.innerHTML='';return}const d=lcNoteText(c);
+ N.innerHTML=`<div class="ph" style="margin:0 0 8px"><h3 class="grow" style="margin:0">Consult note</h3><button class="iconbtn" id="lcNoteX" aria-label="Hide consult note">✕</button></div>
+ <div class="lcn"><h4>Situation</h4><p>“${esc(d.situation)}”</p><div class="kvrow"><span class="faint">Sector</span><b>${esc(d.sector)}</b><span class="faint">Stage</span><b>${d.stage>=0?CONT[Math.min(d.stage,4)][1]:'Not started'}</b></div></div>
+ ${d.findings.length?`<div class="lcn"><h4>What the client told us</h4><ul class="clean">${d.findings.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:''}
+ ${d.stage>=1?`<div class="lcn"><h4>Areas involved</h4><div class="chips">${d.areas.map(a=>`<button class="chip" data-area="${a.idx}">${a.id}</button>`).join('')}</div></div>`:''}
+ ${d.cites.length?`<div class="lcn"><h4>Good practice cited</h4><div class="list">${d.cites.map(i=>`<button class="row" data-open="${i}"><span class="idtag">${sid(i)}</span><span class="grow ellip muted">${esc(stmtText(i))}</span></button>`).join('')}</div></div>`:''}
+ ${d.plan.length?`<div class="lcn"><h4>Treatment plan</h4><ol class="lcplan sm">${d.plan.map((t,i)=>`<li><span class="when">${['This week','30 days','60 days','90 days'][i]||'Later'}</span>${esc(t)}</li>`).join('')}</ol></div>`:''}
+ ${d.stage<4?'<p class="faint" style="font-size:12.5px">The note fills in as the consultation moves through each stage.</p>':''}
+ <div class="actions"><button class="btn small primary" id="lcCopyNote">Copy note</button></div>`}
+function lcCopyNote(){const c=lcChat();if(!c)return;const d=lcNoteText(c);const txt=`Consult note: ${c.title}\n\nSituation: "${d.situation}"\nSector: ${d.sector}\n`+(d.findings.length?`\nWhat the client told us:\n${d.findings.map(f=>'- '+f).join('\n')}\n`:'')+(d.cites.length?`\nGood practice cited:\n${d.cites.map(i=>`- ${sid(i)}: ${stmtText(i)}`).join('\n')}\n`:'')+(d.plan.length?`\nTreatment plan:\n${d.plan.map((t,i)=>`- ${['This week','30 days','60 days','90 days'][i]||'Later'}: ${t}`).join('\n')}\n`:'');
+ try{navigator.clipboard.writeText(txt).then(()=>toast('Consult note copied.'),()=>toast('Copy is blocked here. Select the note text instead.'))}catch(_){toast('Copy is blocked here. Select the note text instead.')}}
+function lcSeed(){if(LCH.length)return;const now=Date.now();const mk=(sym,replies,ago,pinned)=>{const c=lcNewChat();c.sym=SYMPTOMS.indexOf(sym);c.sec=secIdx(sym.sec)??-1;c.title=lcTitle(sym.t);c.pinned=!!pinned;
+  [sym.t,...replies].forEach(t=>{c.msgs.push({who:'me',t,at:now-ago});if(c.stage===2&&!/plan|good practice/i.test(t))(c.findings=c.findings||[]).push(t);c.msgs.push({...lcReply(c,t),at:now-ago})});c.created=c.updated=now-ago};
+ const it=SYMPTOMS.filter(x=>x.sec==='Information Technology');mk(it[0]||SYMPTOMS[0],['About 40% are requests','Yes, what should I ask?','Most tickets are password resets','Show the good practice','Turn this into a plan'],2*36e5,true);
+ mk(it[1]||SYMPTOMS[1],['I don’t know yet. Show likely causes'],26*36e5);mk(SYMPTOMS.find(x=>x.sec==='Customer Service')||SYMPTOMS[2],['Yes, what should I ask?'],3*864e5);
+ const q=lcNewChat();q.mode='ask';q.title='What is a service catalog';q.msgs.push({who:'me',t:'What is a service catalog?',at:now-9*864e5});q.msgs.push({...lcReply(q,'What is a service catalog?'),at:now-9*864e5});q.created=q.updated=now-9*864e5;
+ LCH.sort((a,b)=>b.updated-a.updated);LCUR=null;lcSave()}
+/* events */
+$('#v-leo').addEventListener('click',async e=>{const t=e.target;let b;
+ if(t.closest('#lcNew,#lcNew2')){const c=lcChat();if(c&&!c.msgs.length){$('#lcIn').focus();return}lcNewChat();renderLeoPage();$('#lcIn').focus();return}
+ if(t.closest('#lcSideX')){LC.side=false;renderLeoPage(false);return}if(t.closest('#lcSideO')){LC.side=true;if(innerWidth<760)LC.note=false;renderLeoPage(false);return}
+ if(t.closest('#lcNoteT')){LC.note=!LC.note;if(LC.note&&innerWidth<760)LC.side=false;renderLeoPage(false);return}if(t.closest('#lcNoteX')){LC.note=false;renderLeoPage(false);return}
+ if(b=t.closest('[data-lcopen]')){LCUR=b.dataset.lcopen;if(innerWidth<760)LC.side=false;renderLeoPage();return}
+ if(b=t.closest('[data-lcmenu]')){const id=b.dataset.lcmenu;const c=LCH.find(x=>x.id===id);popMenu(b,()=>`<button data-pm="rename">Rename</button><button data-pm="pin">${c.pinned?'Unpin':'Pin'}</button><button data-pm="del" style="color:var(--s-stale)">Delete</button>`,v=>{(async()=>{
+   if(v==='pin'){c.pinned=!c.pinned;lcSave();renderLcList()}else if(v==='rename'){LCUR=id;renderLeoPage(false);setTimeout(()=>{const i=$('#lcTitle');i.focus();i.select()},30)}
+   else if(v==='del'){if(await confirmBox('Delete this conversation?',`“${c.title}” and its messages will be removed. This can't be undone.`,'Delete',true)){LCH=LCH.filter(x=>x.id!==id);if(LCUR===id)LCUR=null;lcSave();renderLeoPage();toast('Conversation deleted.')}}})();return false});return}
+ if(b=t.closest('[data-lcsym]')){const sy=SYMPTOMS[+b.dataset.lcsym];const c=lcChat();c.sym=+b.dataset.lcsym;c.mode='consult';lcSend(sy.t);return}
+ if(b=t.closest('[data-lcask]')){const c=lcChat();c.mode='ask';lcSend(b.dataset.lcask);return}
+ if(b=t.closest('[data-lcchip]')){lcSend(b.dataset.lcchip);return}
+ if(b=t.closest('[data-lcjump]')){const i=+b.dataset.lcjump;lcSend(['Let’s go back to listening','Show likely causes','What should I ask?','Show the good practice','Turn this into a plan'][i]);return}
+ if(b=t.closest('[data-lccopy]')){const m=lcChat().msgs[+b.dataset.lccopy];const d=document.createElement('div');d.innerHTML=m.html;try{navigator.clipboard.writeText(d.innerText).then(()=>toast('Copied.'))}catch(_){}return}
+ if(b=t.closest('[data-lcrate]')){const[n,v]=b.dataset.lcrate.split('|').map(Number);const m=lcChat().msgs[n];m.rate=m.rate===v?0:v;lcSave();renderLeoPage(false);if(m.rate)toast(v>0?'Thanks. That helps LEO learn what works.':'Thanks. Tell LEO what was missing in your next message.');return}
+ if(t.closest('[data-lcregen]')){const c=lcChat();const last=c.msgs.pop();const me=c.msgs[c.msgs.length-1];if(last.stage!=null)c.stage=last.stage-1;c.msgs.pop();if(c.stage===2&&c.findings)c.findings.pop();lcSend(me.t);return}
+ if(b=t.closest('[data-lcterm]')){GM.mode='map';go('glossary');selTerm(+b.dataset.lcterm);return}
+ if(b=t.closest('[data-lcrmf]')){LC.files.splice(+b.dataset.lcrmf,1);lcScope();return}
+ if(t.closest('#lcCopyNote')){lcCopyNote();return}
+ if(t.closest('#lcSend')){const i=$('#lcIn');const v=i.value;i.value='';lcGrow();lcSend(v);return}
+ if(b=t.closest('#lcMode [data-v]')){const c=lcChat();c.mode=b.dataset.v;lcSave();lcScope();return}
+ if(b=t.closest('#lcSec')){const c=lcChat();const pri=SECTORS.filter(x=>x.prio).sort((a,b)=>a.prio-b.prio);popMenu(b,()=>`<button data-pm="-1">Universal</button>${pri.map(x=>`<button data-pm="${x.i}">${esc(x.name)}</button>`).join('')}<div class="popsep"></div>${SECTORS.filter(x=>!x.prio).map(x=>`<button data-pm="${x.i}">${esc(x.name)}</button>`).join('')}`,v=>{c.sec=+v;lcSave();lcScope();return false});return}
+ if(b=t.closest('#lcArea')){const c=lcChat();popMenu(b,()=>`<button data-pm="-1">Any area</button><div class="popsep"></div>${areas.map(a=>`<button data-pm="${a.idx}"><span class="mono" style="width:54px">${a.id}</span>${esc(a.name)}</button>`).join('')}`,v=>{c.area=+v;lcSave();lcScope();return false});return}
+ if(t.closest('#lcMic')){if(LC.rec){LC.rec();return}const i=$('#lcIn');const base=i.value?i.value.replace(/\s*$/,' '):'';$('#lcMic').classList.add('on');LC.rec=startDictation(txt=>{i.value=base+txt;lcGrow()},()=>{LC.rec=null;const m=$('#lcMic');if(m)m.classList.remove('on')});return}});
+$('#v-leo').addEventListener('keydown',e=>{if(e.target.id==='lcIn'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#lcSend').click()}
+ if(e.target.id==='lcTitle'&&(e.key==='Enter'||e.key==='Escape')){e.preventDefault();e.target.blur()}});
+$('#v-leo').addEventListener('input',e=>{if(e.target.id==='lcIn')lcGrow();if(e.target.id==='lcFind'){LC.find=e.target.value;renderLcList()}});
+$('#v-leo').addEventListener('change',e=>{if(e.target.id==='lcFile'){[...e.target.files].forEach(f=>{if(!LC.files.includes(f.name))LC.files.push(f.name)});e.target.value='';lcScope()}if(e.target.id==='lcTitle'){const c=lcChat();const v=e.target.value.trim();if(c&&v){c.title=v;lcSave();renderLcList()}}});
+function lcGrow(){const i=$('#lcIn');if(!i)return;i.style.height='auto';i.style.height=Math.min(200,i.scrollHeight)+'px'}
+lcSeed();
 
 /* ============ init ============ */
 readColors();buildGlossary();buildAreaConcepts();seedSources();
