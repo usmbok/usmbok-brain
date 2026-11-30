@@ -705,6 +705,32 @@ body.leo-resizing{user-select:none}
 body.on-leo #leoFab,body.on-leo #leo{display:none!important}
 @media (max-width:1100px){.lcpage,.lcpage.nonote{grid-template-columns:240px minmax(0,1fr)}.lcpage.noside,.lcpage.noside.nonote{grid-template-columns:minmax(0,1fr)}.lcnote{position:absolute;right:0;top:0;bottom:0;width:min(340px,90vw);z-index:5;box-shadow:var(--shadow);background:var(--surface)}}
 @media (max-width:760px){.lchead .lctitle{flex-basis:calc(100% - 50px)}.lcpage,.lcpage.nonote{grid-template-columns:minmax(0,1fr)}.lcside{position:absolute;left:0;top:0;bottom:0;width:min(300px,86vw);z-index:6;box-shadow:var(--shadow);background:var(--surface)}.lcsteps button{padding:3px 6px;font-size:11px}.lcmode{display:none}}
+
+.leohist{position:absolute;left:0;top:0;bottom:0;width:min(270px,78%);z-index:4;display:flex;flex-direction:column;gap:8px;padding:12px;background:var(--bg);border-right:1px solid var(--line-2);box-shadow:var(--shadow)}
+.leohist[hidden]{display:none}.leohist .lcnew{flex:1}
+#leoHist[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+
+.sxtree{border:1px solid var(--line);border-radius:10px;padding:4px;background:var(--surface)}
+.sxrow{display:flex;align-items:center;gap:6px;padding:3px 6px 3px calc(6px + var(--d)*22px);border-radius:7px;min-height:34px}
+.sxrow:hover{background:var(--surface-2)}.sxrow.on{background:color-mix(in srgb,var(--accent) 14%,var(--surface));box-shadow:inset 3px 0 0 var(--accent)}
+.sxrow .inp{flex:1;min-width:0;padding:4px 8px}
+.sxtog{width:18px;flex:none;border:0;background:none;color:var(--muted);cursor:pointer;padding:0;font-size:12px}
+.sxlv{flex:none;font-family:var(--font-m);font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 5px;border:1px solid var(--accent);color:var(--accent)}
+.sxlv.l0{background:var(--accent);color:var(--accent-fg)}.sxlv.l2{opacity:.85}.sxlv.l3,.sxlv.l4,.sxlv.l5{opacity:.7;border-style:dashed}
+.sxname{flex:1;min-width:0;text-align:left;border:0;background:none;color:var(--fg);font:inherit;font-size:14px;cursor:pointer;padding:4px 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sx0 .sxname{font-weight:700}
+.sxdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:middle}
+.sxn{font-family:var(--font-m);font-size:11px}
+.sxacts{display:flex;gap:2px;opacity:0}.sxrow:hover .sxacts,.sxrow.on .sxacts,.sxacts:focus-within{opacity:1}@media (hover:none){.sxacts{opacity:1}}
+.sxacts .iconbtn{width:26px;height:26px;padding:0;font-size:13px}
+.sxmax{display:flex;align-items:center;gap:6px;font-size:12px}.sxmax .inp{padding:3px 6px;font-size:12px;width:auto}
+.sxlegend{font-size:12px;margin:6px 0 0}.sxcrumb{font-size:12px}
+.sxdesc .rted{min-height:140px}
+@media (max-width:640px){.sxrow:not(.on):not(.sxin) .sxacts{display:none}.sxrow{padding-left:calc(4px + var(--d)*12px)}.sxrow.sxin{flex-wrap:wrap}}
+
+.hhd{display:flex;align-items:center;gap:8px}.hver{display:flex;gap:6px}
+.hlog{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-2);background:var(--surface);color:var(--muted);border-radius:99px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}.hlog:hover{color:var(--fg);border-color:var(--accent)}.hlog .mono{font-size:11px;color:var(--accent)}
+.hlens{border-style:dashed}
+.popm{max-height:min(420px,70vh);overflow:auto}
 </style>
 
 <div class="backdrop" aria-hidden="true"><img class="pz pz-light" src="puzzle-light.png" alt=""><img class="pz pz-dark" src="puzzle-dark.png" alt=""><canvas id="amb"></canvas></div>
@@ -741,7 +767,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
       <span class="chip-syn" title="IDs, counts, dates and research are synthesized. Statement wording partly comes from the 2026 Guide.">Synthesized</span>
     </div>
     <span class="demochip" id="demoChip" hidden title="You are viewing the shared demo at Level 1">Demo · Level 1</span>
-    <span class="appver" id="appVer" title="Prototype version">v0.95.011</span>
+    <span class="appver" id="appVer" title="Prototype version">v0.95.013</span>
   </header>
 
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle"><div class="gatecard" id="gateCard"><p class="faint" style="margin:0">Checking access…</p></div></div>
@@ -913,7 +939,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
         <div class="panel subnav">
           <div class="ph"><h3>Industry sectors</h3><span class="meta" id="secMeta"></span></div>
           <div class="field"><input id="secq" placeholder="Filter sectors" aria-label="Filter sectors"></div>
-          <p class="src-note" style="margin:0">Your 17 sectors plus Information Technology (code provisional). Subsector names are placeholders until you send yours.</p><div class="seclist" id="sectors"></div><button class="btn small" id="packStoreBtn">Sector packs store</button>
+          <p class="src-note" style="margin:0">Your 17 sectors plus Information Technology (code provisional). Subsector names are placeholders until you send yours. Sectors are level 0 (L0); subsectors are L1, L2 and L3.</p><div class="seclist" id="sectors"></div><button class="btn small" id="packStoreBtn">Sector packs store</button>
           <div style="display:flex;gap:6px"><input class="inp" id="secNew" placeholder="New sector name" aria-label="New sector name"><button class="btn small" id="secAdd">Add</button></div>
         </div>
         <div class="panel" id="secDetail"></div>
@@ -943,7 +969,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
     <section class="view pad" id="v-home" hidden>
       <div class="home">
         <div class="hhero">
-          <div class="eyebrow">Consult</div>
+          <div class="hhd"><div class="eyebrow">Consult</div><span class="grow"></span><span id="hVer" class="hver"></span></div>
           <h1 id="homeHi">Hi there, I'm LEO, how can I help you today?</h1>
           <p class="muted">Describe the situation in your client's words, or search for a concept, practice or statement ID.</p>
           <div class="hsearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hq" placeholder="e.g. Our service desk is overwhelmed, or service catalog, or USM540-0012" aria-label="What brings you in today?" autocomplete="off"><button class="btn primary" id="hGo">Start consultation</button></div>
@@ -1020,10 +1046,11 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
 <button class="leo-fab" id="leoFab" aria-expanded="false"><span class="orb">LEO</span>LEO companion</button>
 <section class="leo" id="leo" hidden aria-label="LEO companion">
   <div class="leo-head" id="leoHead"><span class="leo-orb">LEO</span><div class="grow"><strong>LEO</strong> <span class="faint" style="font-size:12px">your USMBOK companion</span><div class="faint" style="font-size:12px" id="leoModel"></div></div>
-    <div class="leo-tools"><button class="iconbtn" id="leoFocus" aria-pressed="true" title="Focus LEO on what you're looking at" aria-label="Focus LEO on what you are looking at"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></button><button class="iconbtn" id="leoFull" title="Open LEO full page" aria-label="Open LEO full page">⤢</button><button class="iconbtn" id="leoDock" title="Dock to the side" aria-label="Dock or float LEO">⇥</button><button class="iconbtn" id="leoClose" aria-label="Close LEO">✕</button></div>
+    <div class="leo-tools"><button class="iconbtn" id="leoFocus" aria-pressed="true" title="Focus LEO on what you're looking at" aria-label="Focus LEO on what you are looking at"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></button><button class="iconbtn" id="leoHist" aria-pressed="false" aria-controls="leoHistP" title="Past conversations" aria-label="Show past conversations"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></button><button class="iconbtn" id="leoFull" title="Open LEO full page" aria-label="Open LEO full page">⤢</button><button class="iconbtn" id="leoDock" title="Dock to the side" aria-label="Dock or float LEO">⇥</button><button class="iconbtn" id="leoClose" aria-label="Close LEO">✕</button></div>
     <div class="seg" id="leoMode" style="width:100%"><button data-v="ask" aria-pressed="true" style="flex:1">Ask</button><button data-v="dictate" aria-pressed="false" style="flex:1">Dictate</button><button data-v="polish" aria-pressed="false" style="flex:1">Polish</button><button data-v="settings" aria-pressed="false" style="flex:1">Settings</button></div></div>
   <div class="leo-focus" id="leoFocusBar"></div>
   <div class="leo-body" id="leoBody"></div>
+  <aside class="leohist" id="leoHistP" hidden aria-label="Past conversations"><div class="lcsidehd"><button class="btn primary small lcnew" id="lhNew">+ New conversation</button><button class="iconbtn" id="lhX" aria-label="Hide past conversations" title="Hide">⟨</button></div><div class="field"><input id="lhFind" placeholder="Search conversations" aria-label="Search conversations" autocomplete="off"></div><div class="lclist" id="lhList"></div><button class="btn small" id="lhAll">Open LEO full page</button></aside>
   <div class="lrz lrz-n" data-rz="n" aria-hidden="true"></div><div class="lrz lrz-s" data-rz="s" aria-hidden="true"></div><div class="lrz lrz-e" data-rz="e" aria-hidden="true"></div><div class="lrz lrz-w" data-rz="w" aria-hidden="true"></div><div class="lrz lrz-ne" data-rz="ne" aria-hidden="true"></div><div class="lrz lrz-nw" data-rz="nw" aria-hidden="true"></div><div class="lrz lrz-se" data-rz="se" aria-hidden="true"></div><div class="lrz lrz-sw" data-rz="sw" aria-hidden="true"></div>
 </section>
 <aside class="drawer" id="drawer" aria-label="Details"><div class="dhead"><button class="iconbtn" id="dBack" hidden aria-label="Back to the previous details" title="Back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="grow" id="dTitle"></div><button class="iconbtn" id="dClose" aria-label="Close details">✕</button></div><div class="dbody" id="dBody"></div></aside>
@@ -2188,27 +2215,25 @@ function openActivity(id){const a=ONT.activities.find(x=>x.id===id);if(!a)return
  $('#actDel').onclick=()=>{ONT.activities=ONT.activities.filter(x=>x!==a);ONT.episodes.forEach(e=>e.acts=e.acts.filter(x=>x!==id));ontLog(`Removed activity "${a.name}"`);closeDrawerSoft();renderOntology()}}
 
 /* ============ sectors maintenance ============ */
-function renderSectors(){if(!$('#sectors'))return;const q=($('#secq').value||'').toLowerCase();$('#secMeta').textContent=`${SECTORS.length} sectors · ${SECTORS.reduce((n,x)=>n+x.subs.length,0)} subsectors`;$('#packStoreBtn').onclick=openPackStore;
- $('#sectors').innerHTML=SECTORS.filter(x=>!q||x.name.toLowerCase().includes(q)||x.c.toLowerCase().includes(q)||(x.code||'').toLowerCase().includes(q)).map(x=>`<button class="sector" data-sector="${x.i}" aria-current="${x.i===secSel}"><span class="ellip"><span class="mono faint" style="font-size:10.5px;display:block">${x.code||'draft'}</span>${esc(x.name)}${x.prio?` <span class="prio" title="Go-to-market priority ${x.prio}">Priority ${x.prio}</span>`:''}${PACK.owned.has(x.i)?' <span class="owned">Owned</span>':''}</span><span class="n">${x.subs.length||'–'}</span></button>`).join('');
+function renderSectors(){if(!$('#sectors'))return;const q=($('#secq').value||'').toLowerCase();$('#secMeta').textContent=`${SECTORS.length} sectors · ${SECTORS.reduce((n,x)=>n+sxCount(x.tree),0)} subsectors`;$('#packStoreBtn').onclick=openPackStore;
+ $('#sectors').innerHTML=SECTORS.filter(x=>!q||x.name.toLowerCase().includes(q)||x.c.toLowerCase().includes(q)||(x.code||'').toLowerCase().includes(q)).map(x=>`<button class="sector" data-sector="${x.i}" aria-current="${x.i===secSel}"><span class="ellip"><span class="mono faint" style="font-size:10.5px;display:block">${x.code||'draft'}</span>${esc(x.name)}${x.prio?` <span class="prio" title="Go-to-market priority ${x.prio}">Priority ${x.prio}</span>`:''}${PACK.owned.has(x.i)?' <span class="owned">Owned</span>':''}</span><span class="n" title="Subsectors at every level">${sxCount(x.tree)||'–'}</span></button>`).join('');
  const S=SECTORS[secSel];if(!S){$('#secDetail').innerHTML='';return}const h=hashStr(S.name);const core=['service portal','service catalog','service request','service level agreement','service desk','service offering'];
  $('#secDetail').innerHTML=`<div class="ph"><div class="grow"><div class="eyebrow">Sector ${S.code?'· '+S.code:''} ${S.status==='draft'?'· draft':''}</div><h2 style="margin:2px 0 0;font-size:18px">${esc(S.name)}</h2></div><button class="btn small ${lens===secSel?'':'primary'}" id="applyLens">${lens===secSel?'Lens applied':'Apply as lens'}</button>${lens>=0?'<button class="btn small ghost" id="clearLens">Universal</button>':''}</div>
  <div class="dest"><label class="fgroup"><span class="lbl">Sector name</span><input class="inp" id="secName" value="${esc(S.name)}"></label><span></span><label class="fgroup"><span class="lbl">Service consumer is called</span><input class="inp" id="secC" value="${esc(S.c)}"></label><label class="fgroup"><span class="lbl">Service provider is called</span><input class="inp" id="secP" value="${esc(S.p)}"></label></div>
- ${S.desc?`<p class="muted" style="margin:6px 0 0">${esc(S.desc)}</p>`:''}${packCardHTML(S)}
- <div class="dsec"><h4>Subsectors (optional) · ${S.subs.length}</h4><div class="chips">${S.subs.map((x,k)=>`<span class="chip"><button class="linkbtn" data-omap="s:${S.i}:${k}" title="Open ontology maps for ${esc(x)}">${esc(x)}</button>${S.kids&&S.kids[x]?`<span class="faint" style="font-size:11.5px">› ${S.kids[x].map(esc).join(', ')}</span>`:''}<button class="xbtn" data-subdel="${k}" aria-label="Remove ${esc(x)}">✕</button></span>`).join('')||'<span class="faint">No subsectors. That is fine; they are optional.</span>'}</div>
-  <div class="formrow"><input class="inp" id="subNew" placeholder="Add a subsector"><button class="btn small" id="subAdd">Add</button></div></div>
+ ${sxHierHTML(S)}${sxDescHTML(S)}${packCardHTML(S)}
  <div class="dsec"><h4>Sector activities</h4><span class="src-note">Rename any universal activity for this sector. Blank keeps the universal name.</span>
   <div class="tscroll"><table class="t"><tr><th>Phase</th><th>Universal activity</th><th>Name in ${esc(S.name)}</th></tr>${ONT.activities.map(a=>{const cur=actLabel(a,secSel);return`<tr><td class="muted" style="white-space:nowrap">${PHASES.find(p=>p.id===a.phase).name}</td><td>${esc(a.name)}</td><td><input class="inp" style="padding:4px 7px;font-size:13px" data-sact="${a.id}" value="${cur!==a.name?esc(cur):''}" placeholder="${esc(a.name)}"></td></tr>`}).join('')}</table></div></div>
  <div class="dsec"><h4>Ontology term mappings</h4><div class="chips">${core.map(t=>{const ti=termIdx.get(t);const syn=ti!=null?sectorSynonym(TERMS[ti],secSel):null;return`<span class="chip">${esc(t)} → ${esc(syn||t)}</span>`}).join('')}</div></div>
  <dl class="kv"><dt>Tagged statements</dt><dd class="mono">${fmtN(400+h%2600)}</dd><dt>Ontology terms</dt><dd class="mono">${fmtN(60+h%240)}</dd></dl>
  <div class="actions"><button class="btn primary" id="secSave">Save changes</button>${ROLE==='admin'?'<button class="btn" id="secPub">Send to publishing</button>':''}<button class="btn ghost" data-omap="s:${S.i}">Ontology maps (levels 0 to 3)</button><button class="btn ghost" data-ontgo="journey">View journey for this sector</button></div>`;
  $('#applyLens').onclick=()=>setLens(secSel);const cl=$('#clearLens');if(cl)cl.onclick=()=>setLens(-1);
- $('#secDetail').onclick=e=>{const d=e.target.closest('[data-subdel]');if(d){S.subs.splice(+d.dataset.subdel,1);renderSectors()}const j=e.target.closest('[data-ontgo]');if(j)ontSector=secSel};
- $('#subAdd').onclick=()=>{const v=$('#subNew').value.trim();if(!v)return;S.subs.push(v);renderSectors()};
+ $('#secDetail').onclick=e=>{if(sxClick(e,S))return;const j=e.target.closest('[data-ontgo]');if(j)ontSector=secSel};$('#secDetail').onkeydown=e=>sxKey(e,S);$('#secDetail').onchange=e=>sxChange(e,S);
+ if(SECX.rte&&SECX.rte.sec===S.i)sxOpenEditor(S,SECX.rte.id,true);
  $('#secSave').onclick=()=>{S.name=$('#secName').value.trim()||S.name;S.c=$('#secC').value.trim()||S.c;S.p=$('#secP').value.trim()||S.p;S.acts=S.acts||{};$$('#secDetail [data-sact]').forEach(inp=>{const v=inp.value.trim();if(v)S.acts[inp.dataset.sact]=v;else delete S.acts[inp.dataset.sact]});
   const lv=$('#lens').value;$('#lens').innerHTML='<option value="-1">Universal</option>'+SECTORS.map(x=>`<option value="${x.i}">${esc(x.name)}</option>`).join('');$('#lens').value=lv;ontLog(`Updated sector "${S.name}"`);toast(`${S.name} saved.`);if(lens===secSel)setLens(secSel);else renderSectors()};
  const pb=$('#secPub');if(pb)pb.onclick=()=>{seedPub();PUB.push({id:'P'+Date.now(),kind:'onto',ref:secSel,title:`${S.name} ontology`,text:`Sector labels, ${S.subs.length} subsectors and ${Object.keys(S.acts||{}).length} renamed activities.`,stage:'review',dest:[{dom:-1,area:-1,sec:secSel,sub:-1}],ch:['Sector pack'],when:'',log:[['Sent for review by you','Nov 29']]});toast('Sent to the publishing cycle for review.')}}
 $('#secq').addEventListener('input',renderSectors);
-$('#secAdd').onclick=()=>{const n=$('#secNew').value.trim();if(!n)return;SECTORS.push({i:SECTORS.length,code:'',name:n,desc:'',c:'Service Consumer',p:'Service Provider',subs:[],kids:{},status:'draft'});secSel=SECTORS.length-1;$('#secNew').value='';$('#secq').value='';toast(`Added ${n} as a draft sector.`);renderSectors()};
+$('#secAdd').onclick=()=>{const n=$('#secNew').value.trim();if(!n)return;SECTORS.push({i:SECTORS.length,code:'',name:n,desc:'',descHTML:'',c:'Service Consumer',p:'Service Provider',subs:[],kids:{},tree:[],status:'draft'});secSel=SECTORS.length-1;$('#secNew').value='';$('#secq').value='';toast(`Added ${n} as a draft sector.`);renderSectors()};
 
 
 /* ============ admin: key objects ============ */
@@ -2320,9 +2345,9 @@ const IT_L1=[['R-201','200','consumes','300'],['R-202','100','operates','400'],[
 /* layout slots: left column four rows, center top and bottom, right column four rows */
 const UNI_POS=['100','400','500','600','300','A00','200','700','800','900'],SEC_POS=['100','400','600','800','200','900','300','500','700','A00'];
 const OM={scope:'uni',level:0,ent:null,child:null};
-function omScopes(){const out=[['uni','Universal service ontology'],['it','IT organization (template)']];SECTORS.forEach(S=>{out.push(['s:'+S.i,S.name]);S.subs.forEach((x,k)=>{out.push([`s:${S.i}:${k}`,'— '+x]);(S.kids[x]||[]).forEach((c,ci)=>out.push([`s:${S.i}:${k}:${ci}`,'—— '+c]))})});return out}
+function omScopes(){const out=[['uni','Universal service ontology'],['it','IT organization (template)']];const walk=(S,list,pre,d)=>list.forEach((x,k)=>{out.push([pre+':'+k,'—'.repeat(d)+' '+x.n]);if(d<3)walk(S,x.k,pre+':'+k,d+1)});SECTORS.forEach(S=>{out.push(['s:'+S.i,S.name]);walk(S,S.tree||[],'s:'+S.i,1)});return out}
 function omScopeInfo(sc){if(sc==='uni')return{name:'Universal Service',sub:'A common ontological view for any service business or provider, with consumer and provider perspectives',kind:'authored'};if(sc==='it')return{name:'IT Organization',sub:'Top-level concept domains for a small to medium-size IT organization or department',kind:'authored'};
- const [,si,k,ci]=sc.split(':');const S=SECTORS[+si];if(!S)return omScopeInfo('uni');let name=S.name,parent=null;if(k!=null){parent=S.name;name=S.subs[+k];if(ci!=null){parent=S.subs[+k];name=S.kids[S.subs[+k]][+ci]}}
+ const [,si,...ix]=sc.split(':');const S=SECTORS[+si];if(!S)return omScopeInfo('uni');let name=S.name,parent=null;const k=ix[0],ci=ix[1];let list=S.tree||[];for(const j of ix){const nd=list[+j];if(!nd)break;parent=name;name=nd.n;list=nd.k}
  const authored=name==='Radiology'||(name==='Information Technology'&&k==null);return{name:name+(k!=null&&!authored&&ci==null?'':''),S,parent,sub:authored?'Top-level concept domains (core entities)':`Generated from the universal ontology using ${S.name} labels. Not authored yet.`,kind:authored?'authored':'generated'}}
 function omModel(sc){const I=omScopeInfo(sc);
  if(sc==='uni')return{I,pos:UNI_POS,ents:UNI_L0.map(r=>({code:r[0],name:r[1],icon:r[2],desc:r[3],ex:r[4].split(';'),cons:r[5],prov:r[6],uni:r[0]})),rels:UNI_L1,l1:'authored',l3:{}};
@@ -2567,7 +2592,8 @@ function homeSector(){return lens>=0?SECTORS[lens].name:'Information Technology'
 function matchSymptoms(q){const w=q.toLowerCase().split(/[^a-z]+/).filter(x=>x.length>3);if(!w.length)return[];return SYMPTOMS.map(sy=>({sy,sc:w.filter(x=>(sy.t+' '+sy.cues.join(' ')).toLowerCase().includes(x.slice(0,6))).length})).filter(x=>x.sc).sort((a,b)=>b.sc-a.sc).map(x=>x.sy)}
 function renderHome(){
  const pri=SECTORS.filter(x=>x.prio).sort((a,b)=>a.prio-b.prio);
- $('#hSec').innerHTML=`<span class="faint" style="font-size:12px">Client sector</span>${pri.map(S=>`<button class="chip ${lens===S.i?'on':''}" data-hsec="${S.i}">${esc(S.name)}</button>`).join('')}<button class="chip ${lens<0?'on':''}" data-hsec="-1">Universal</button><span class="faint" style="font-size:12px">or pick any sector from the Lens menu</span>`;
+ $('#hSec').innerHTML=`<span class="faint" style="font-size:12px">Client sector</span>${pri.map(S=>`<button class="chip ${lens===S.i?'on':''}" data-hsec="${S.i}">${esc(S.name)}</button>`).join('')}<button class="chip ${lens<0?'on':''}" data-hsec="-1">Universal</button><button class="chip hlens${lens>=0&&!SECTORS[lens].prio?' on':''}" id="hLens" aria-haspopup="true" title="Choose any sector as the lens">${lens>=0&&!SECTORS[lens].prio?esc(SECTORS[lens].name):'All sectors'} ▾</button>`;
+ const hv=$('#hVer');if(hv)hv.innerHTML=`<button class="hlog" data-annall="1" title="See the change log">${lxIco('page',13)} Change log <span class="mono">v${APP_VER}</span></button>${ROLE==='admin'?'<button class="hlog" id="hLogAdm" title="Manage the change log and announcements">Manage</button>':''}`;
  const sec=lens>=0?SECTORS[lens].name:null;const list=SYMPTOMS.filter(x=>!sec||x.sec===sec);
  $('#hSym').innerHTML=(list.length?list:SYMPTOMS).slice(0,6).map(x=>`<button class="chip sym" data-hsym="${SYMPTOMS.indexOf(x)}">“${esc(x.t)}”</button>`).join('');
  renderConsult();
@@ -2611,6 +2637,9 @@ $('#hGo').onclick=()=>{const q=$('#hq').value.trim();if(!q){$('#hq').focus();ret
 $('#v-home').addEventListener('click',e=>{const sy=e.target.closest('[data-hsym]');if(sy){const x=SYMPTOMS[+sy.dataset.hsym];lcStart(x.t,x,'consult');return}
  if(e.target.closest('[data-hfree]')){lcStart($('#hq').value.trim(),null,'consult');return}
  const sc=e.target.closest('[data-hsec]');if(sc){setLens(+sc.dataset.hsec);return}
+ const hl=e.target.closest('#hLens');if(hl){const pri=SECTORS.filter(x=>x.prio).sort((a,b)=>a.prio-b.prio);const it=x=>`<button data-pm="${x.i}" role="menuitemradio" aria-checked="${lens===x.i}">${esc(x.name)}${lens===x.i?'<span class="pmck">✓</span>':''}</button>`;
+  popMenu(hl,()=>`<button data-pm="-1" role="menuitemradio" aria-checked="${lens<0}">Universal (no lens)${lens<0?'<span class="pmck">✓</span>':''}</button><div class="popsep"></div>${pri.map(it).join('')}<div class="popsep"></div>${SECTORS.filter(x=>!x.prio).sort((a,b)=>a.name.localeCompare(b.name)).map(it).join('')}`,v=>{setLens(+v);toast(+v<0?'Lens cleared. Showing universal terms.':`Lens set to ${SECTORS[+v].name}.`);return false});return}
+ if(e.target.closest('#hLogAdm')){admPane='news';go('admin');return}
  const stp=e.target.closest('[data-hstep]');if(stp){HC.step=+stp.dataset.hstep;renderConsult();return}
  if(e.target.closest('[data-hask]')){const q=$('#hq').value.trim();$('#hRes').hidden=true;if(q){lcStart(q,null,'ask');$('#hq').value=''}else{lcNewChat();go('leo')}return}
  const t=e.target.closest('[data-htile]');if(t){const v=t.dataset.htile;if(v==='focus'){$('#hq').focus();$('#hq').placeholder='Type a concept, e.g. service catalog';}else go(v)}});
@@ -3178,6 +3207,8 @@ const CHANGELOG=[
   ['improvement','Home','LEO now greets you by name on the Home page.','all'],
   ['feature','Home','What’s new: announcements about updates, new features and news.','all'],
   ['improvement','Navigation','Pages now fade in gently. Admins can adjust the effect and its speed.','all']]},
+ {v:'0.95.013',d:'Nov 30, 2026',items:[['feature','Sectors','Sectors now have a hierarchy: the sector is L0 and subsectors go down to L3. Add, rename, reorder and delete them in place. Admins can allow up to L5.','all'],['feature','Home','Home has a Change log button beside the greeting, and an All sectors dropdown under the prompt to set any sector as the lens.','all'],['feature','Sectors','Every sector and subsector has a description you can write in a rich text editor, with dictation and LEO drafting and polishing.','all']]},
+ {v:'0.95.012',d:'Nov 30, 2026',items:[['feature','LEO','The floating LEO window has a past conversations button that opens your conversation history in a left panel.','all']]},
  {v:'0.95.011',d:'Nov 30, 2026',items:[['feature','LEO','LEO now opens full page when you engage it from Home: past conversations on the left, cited answers that follow the consultation stages, and a consult note that fills in as you go.','all']]},
  {v:'0.95.010',d:'Nov 30, 2026',items:[['improvement','Lexicon','Term miner sources: pick exactly which Research inbox sources to mine, and browse your computer for files or whole folders (Markdown folders with index.md navigation, and zips).','staff']]},
  {v:'0.95.009',d:'Nov 30, 2026',items:[['improvement','Lexicon','A Home button on the Lexicon returns to the top of the map (0-9 and A to Z) from any term.','all']]},
@@ -3189,7 +3220,7 @@ const CHANGELOG=[
  {v:'0.95.002',d:'Nov 29, 2026',items:[['feature','Concept Explorer','Search a concept and explore its satellites in a honeycomb.','all']]},
  {v:'0.95.001',d:'Nov 29, 2026',items:[['feature','Sectors','Industry sectors and subsectors, each with ontology maps at levels 0 to 3.','all'],['feature','Store','Sector packs you can buy (test mode).','all'],['feature','Admin','View as any tier, and set which tier unlocks each capability.','staff'],['improvement','Navigation','A Back button across the app.','all']]}];
 CHANGELOG.sort((a,b)=>b.v.localeCompare(a.v,undefined,{numeric:true}));CHANGELOG.forEach(r=>r.items=r.items.map((x,n)=>({id:r.v+'.'+n,t:x[0],area:x[1],text:x[2],aud:x[3]})));
-const APP_VER='0.95.011';
+const APP_VER='0.95.013';
 const ANN_SEED=[{id:'a4',title:'Meet the Lexicon',type:'feature',ver:'0.95.007',date:'Nov 30, 2026',pin:true,aud:0,live:true,src:['0.95.007.0','0.95.007.1'],body:'The Glossary is now the Lexicon. It opens on a mind map, so you can see broader, narrower and related terms at a glance. Click any term to move to it, or switch to the list to search.'},
  {id:'a3',title:'Resizable LEO window',type:'improvement',ver:'0.95.006',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.006.0'],body:'Drag any edge or corner of the LEO window to make it the size you want. It remembers your choice.'},
  {id:'a2',title:'Start a consultation with LEO',type:'feature',ver:'0.95.003',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.003.0'],body:'Tell LEO what brings you in today. It walks you through listen, analyze, probe, solution and treat, and ends with a consult note you can copy.'},
@@ -3298,10 +3329,10 @@ function lcSend(text){const c=lcChat()||lcNewChat();text=(text||'').trim();if(!t
  LC.busy=true;lcSave();renderLeoPage();
  setTimeout(()=>{const r=lcReply(c,text);if(files.length)r.html=`<p class="faint">I read ${files.map(f=>esc(f)).join(', ')} (simulated) and used it as context.</p>`+r.html;c.msgs.push(r);c.updated=Date.now();LC.busy=false;lcSave();renderLeoPage(true)},reduceMotion?150:750)}
 function lcGroup(ts){const d=new Date(ts),n=new Date();const day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();const diff=Math.round((day(n)-day(d))/864e5);return diff<=0?'Today':diff===1?'Yesterday':diff<=7?'Previous 7 days':diff<=30?'Previous 30 days':'Older'}
-function renderLcList(){const f=LC.find.toLowerCase();const list=LCH.filter(c=>c.msgs.length||c.id===LCUR).filter(c=>!f||c.title.toLowerCase().includes(f)||c.msgs.some(m=>(m.t||'').toLowerCase().includes(f)));
+function renderLcList(tgt,find,menus){tgt=tgt||'#lcList';const f=(find!=null?find:LC.find).toLowerCase();if(menus==null)menus=true;const list=LCH.filter(c=>c.msgs.length||(c.id===LCUR&&tgt==='#lcList')).filter(c=>!f||c.title.toLowerCase().includes(f)||c.msgs.some(m=>(m.t||'').toLowerCase().includes(f)));
  const pins=list.filter(c=>c.pinned),rest=list.filter(c=>!c.pinned);const groups={};rest.forEach(c=>{const g=lcGroup(c.updated);(groups[g]=groups[g]||[]).push(c)});
- const row=c=>`<div class="lcitem${c.id===LCUR?' on':''}" data-lcid="${c.id}"><button class="lcitemb" data-lcopen="${c.id}" title="${esc(c.title)}"><span class="ellip">${esc(c.title)}</span>${c.stage>=0?`<span class="lcst" title="${CONT[Math.min(c.stage,4)][1]}">${CONT[Math.min(c.stage,4)][1]}</span>`:''}</button><button class="lcmore" data-lcmenu="${c.id}" aria-haspopup="true" aria-label="Options for ${esc(c.title)}" id="lcm-${c.id}">⋯</button></div>`;
- $('#lcList').innerHTML=(pins.length?`<div class="lcgrp">Pinned</div>${pins.map(row).join('')}`:'')+['Today','Yesterday','Previous 7 days','Previous 30 days','Older'].filter(g=>groups[g]).map(g=>`<div class="lcgrp">${g}</div>${groups[g].map(row).join('')}`).join('')||`<p class="faint" style="padding:8px">${f?'No conversations match.':'No conversations yet.'}</p>`}
+ const row=c=>`<div class="lcitem${c.id===LCUR?' on':''}" data-lcid="${c.id}"><button class="lcitemb" data-lcopen="${c.id}" title="${esc(c.title)}"><span class="ellip">${esc(c.title)}</span>${c.stage>=0?`<span class="lcst" title="${CONT[Math.min(c.stage,4)][1]}">${CONT[Math.min(c.stage,4)][1]}</span>`:''}</button>${menus?`<button class="lcmore" data-lcmenu="${c.id}" aria-haspopup="true" aria-label="Options for ${esc(c.title)}" id="lcm-${c.id}">⋯</button>`:''}</div>`;
+ $(tgt).innerHTML=(pins.length?`<div class="lcgrp">Pinned</div>${pins.map(row).join('')}`:'')+['Today','Yesterday','Previous 7 days','Previous 30 days','Older'].filter(g=>groups[g]).map(g=>`<div class="lcgrp">${g}</div>${groups[g].map(row).join('')}`).join('')||`<p class="faint" style="padding:8px">${f?'No conversations match.':'No conversations yet.'}</p>`}
 function renderLeoPage(scroll){const P=$('#lcPage');if(!P||viewNow!=='leo')return;let c=lcChat();if(!c){c=LCH.find(x=>!x.msgs.length)||lcNewChat();LCUR=c.id}
  P.classList.toggle('noside',!LC.side);P.classList.toggle('nonote',!LC.note||!c.msgs.length);renderLcList();
  const st0=c.stage;
@@ -3377,6 +3408,100 @@ $('#v-leo').addEventListener('input',e=>{if(e.target.id==='lcIn')lcGrow();if(e.t
 $('#v-leo').addEventListener('change',e=>{if(e.target.id==='lcFile'){[...e.target.files].forEach(f=>{if(!LC.files.includes(f.name))LC.files.push(f.name)});e.target.value='';lcScope()}if(e.target.id==='lcTitle'){const c=lcChat();const v=e.target.value.trim();if(c&&v){c.title=v;lcSave();renderLcList()}}});
 function lcGrow(){const i=$('#lcIn');if(!i)return;i.style.height='auto';i.style.height=Math.min(200,i.scrollHeight)+'px'}
 lcSeed();
+
+
+/* floating LEO: past conversations panel */
+const LH={find:''};
+function lhRender(){renderLcList('#lhList',LH.find,false)}
+function lhToggle(on){const P=$('#leoHistP');on=on==null?P.hidden:on;P.hidden=!on;$('#leoHist').setAttribute('aria-pressed',on);if(on){P.style.top=$('#leoHead').offsetHeight+'px';lhRender();$('#lhFind').focus()}}
+$('#leoHist').onclick=()=>lhToggle();$('#lhX').onclick=()=>lhToggle(false);
+const lhGo=()=>{lhToggle(false);$('#leo').hidden=true;$('#leoFab').setAttribute('aria-expanded','false');go('leo')};
+$('#lhNew').onclick=()=>{lcNewChat();lhGo()};$('#lhAll').onclick=lhGo;
+$('#lhFind').oninput=e=>{LH.find=e.target.value;lhRender()};
+$('#leoHistP').addEventListener('click',e=>{const b=e.target.closest('[data-lcopen]');if(!b)return;LCUR=b.dataset.lcopen;lhGo()});
+$('#leoHistP').addEventListener('keydown',e=>{if(e.key==='Escape'){lhToggle(false);$('#leoHist').focus()}});
+
+
+/* ============ sector hierarchy: L0 sector, L1 to L3 subsectors (create, rename, move, delete) with rich text descriptions ============ */
+const SX_KEY='usmbok-brain-sectors-v1';const SECX={maxL:3,sel:null,edit:null,closed:new Set(),rte:null};let SXN=0;
+const sxMk=(n,k)=>({id:'n'+(++SXN),n,d:'',k:k||[]});
+SECTORS.forEach(S=>{S.tree=S.subs.map(x=>sxMk(x,(S.kids[x]||[]).map(c=>sxMk(c))));S.descHTML=S.desc?`<p>${esc(S.desc)}</p>`:''});
+(()=>{const add=(sec,path,names)=>{const S=SECTORS.find(x=>x.name===sec);if(!S)return;let list=S.tree,nd=null;for(const n of path){nd=list.find(x=>x.n===n);if(!nd){nd=sxMk(n);list.push(nd)}list=nd.k}names.forEach(n=>{if(!list.some(x=>x.n===n))list.push(sxMk(n))})};
+ add('Healthcare and Medical',['Radiology','Diagnostic imaging'],['MRI','CT','Ultrasound','General X-ray']);
+ add('Information Technology',['Service desk'],['Tier 1 support','Field services']);add('Information Technology',['Service desk','Tier 1 support'],['Password and access','Walk-up and remote support']);
+ add('Information Technology',['Cybersecurity'],['Security operations','Identity and access management']);add('Information Technology',['Cybersecurity','Security operations'],['Threat detection','Security incident response'])})();
+try{const z=JSON.parse(localStorage.getItem(SX_KEY)||'null');if(z){if(z.maxL)SECX.maxL=z.maxL;const fix=l=>l.forEach(x=>{x.id='n'+(++SXN);x.k=x.k||[];fix(x.k)});SECTORS.forEach(S=>{const r=z.s&&z.s[S.name];if(r){if(r.tree){fix(r.tree);S.tree=r.tree}if(r.d!=null)S.descHTML=r.d}})}}catch(_){}
+function sxSync(S){S.subs=S.tree.map(x=>x.n);S.kids={};S.tree.forEach(x=>{if(x.k.length)S.kids[x.n]=x.k.map(c=>c.n)});
+ try{const s={};SECTORS.forEach(x=>{s[x.name]={tree:x.tree,d:x.descHTML}});localStorage.setItem(SX_KEY,JSON.stringify({maxL:SECX.maxL,s}))}catch(_){}}
+SECTORS.forEach(S=>{S.subs=S.tree.map(x=>x.n);S.kids={};S.tree.forEach(x=>{if(x.k.length)S.kids[x.n]=x.k.map(c=>c.n)})});
+const sxCount=l=>(l||[]).reduce((n,x)=>n+1+sxCount(x.k),0);
+function sxFind(S,id){const go=(list,lvl,trail)=>{for(let i=0;i<list.length;i++){const x=list[i];if(x.id===id)return{node:x,list,idx:i,lvl,trail};const r=go(x.k,lvl+1,[...trail,x]);if(r)return r}return null};return id==null||id==='root'?null:go(S.tree,1,[])}
+const sxEdit=()=>ROLE==='admin'||ROLE==='editor';
+function sxHierHTML(S){const E=sxEdit(),M=SECX.maxL;const ed=SECX.edit;const sel=SECX.sel&&sxFind(S,SECX.sel)?SECX.sel:null;if(!sel)SECX.sel=null;
+ const addRow=(pid,lvl)=>ed&&ed.mode==='add'&&ed.id===pid?`<div class="sxrow sxin" style="--d:${lvl}"><span class="sxlv l${lvl}">L${lvl}</span><input class="inp" id="sxNew" placeholder="New L${lvl} subsector name, then Enter" aria-label="New level ${lvl} subsector name" autocomplete="off"><button class="btn small primary" data-sx="addok">Add</button><button class="btn small ghost" data-sx="x">Done</button></div>`:'';
+ const row=(x,lvl)=>{const open=!SECX.closed.has(x.id);const ren=ed&&ed.mode==='ren'&&ed.id===x.id;const n=sxCount(x.k);
+  return`<div class="sxrow${sel===x.id?' on':''}" style="--d:${lvl}" role="treeitem" aria-level="${lvl+1}" ${x.k.length?`aria-expanded="${open}"`:''}>
+   ${x.k.length?`<button class="sxtog" data-sx="tog" data-id="${x.id}" aria-label="${open?'Collapse':'Expand'} ${esc(x.n)}">${open?'▾':'▸'}</button>`:'<span class="sxtog"></span>'}<span class="sxlv l${lvl}" title="Level ${lvl}">L${lvl}</span>
+   ${ren?`<input class="inp" id="sxRen" value="${esc(x.n)}" aria-label="Rename ${esc(x.n)}" autocomplete="off"><button class="btn small primary" data-sx="renok" data-id="${x.id}">Save</button><button class="btn small ghost" data-sx="x">Cancel</button>`
+   :`<button class="sxname" data-sx="sel" data-id="${x.id}">${esc(x.n)}${x.d?'<span class="sxdot" title="Has a description"></span>':''}</button>${n?`<span class="faint sxn">${n}</span>`:''}<span class="sxacts">${E&&lvl<M?`<button class="iconbtn" data-sx="add" data-id="${x.id}" title="Add an L${lvl+1} subsector under ${esc(x.n)}" aria-label="Add L${lvl+1} under ${esc(x.n)}">+</button>`:''}${E?`<button class="iconbtn" data-sx="ren" data-id="${x.id}" title="Rename" aria-label="Rename ${esc(x.n)}">${lxIco('edit',13)}</button><button class="iconbtn" data-sx="up" data-id="${x.id}" title="Move up" aria-label="Move ${esc(x.n)} up">↑</button><button class="iconbtn" data-sx="down" data-id="${x.id}" title="Move down" aria-label="Move ${esc(x.n)} down">↓</button><button class="iconbtn" data-sx="del" data-id="${x.id}" title="Delete" aria-label="Delete ${esc(x.n)}">✕</button>`:''}</span>`}</div>
+   ${open?x.k.map(c=>row(c,lvl+1)).join('')+addRow(x.id,lvl+1):''}`};
+ return`<div class="dsec sxh"><div class="ph" style="margin:0 0 6px"><h4 class="grow" style="margin:0">Sector hierarchy</h4>${ROLE==='admin'?`<label class="sxmax faint">Levels allowed <select class="inp" id="sxMax" aria-label="Subsector levels allowed">${[3,4,5].map(v=>`<option value="${v}" ${v===M?'selected':''}>L0 to L${v}</option>`).join('')}</select></label>`:''}</div>
+ <div class="sxtree" role="tree" aria-label="${esc(S.name)} hierarchy"><div class="sxrow sx0${sel?'':' on'}" style="--d:0" role="treeitem" aria-level="1"><span class="sxtog"></span><span class="sxlv l0" title="Level 0: sector">L0</span><button class="sxname" data-sx="sel" data-id="root">${esc(S.name)}${S.descHTML?'<span class="sxdot" title="Has a description"></span>':''}</button><span class="faint sxn">${sxCount(S.tree)}</span><span class="sxacts">${E?`<button class="iconbtn" data-sx="add" data-id="root" title="Add an L1 subsector" aria-label="Add an L1 subsector">+</button>`:''}</span></div>
+ ${S.tree.map(x=>row(x,1)).join('')}${addRow('root',1)}</div>
+ ${S.tree.length?'':`<p class="faint" style="margin:6px 0 0">No subsectors yet. They're optional.${E?' Press + to add the first L1 subsector.':''}</p>`}
+ <p class="faint sxlegend">L0 is the sector. L1 subsectors sit under it, L2 under L1, and so on to L${M}. Select a level to see or edit its description.</p></div>`}
+function sxDescHTML(S){const f=sxFind(S,SECX.sel);const name=f?f.node.n:S.name,lvl=f?f.lvl:0,html=f?f.node.d:S.descHTML;const path=[S.name,...(f?f.trail.map(x=>x.n):[])];const E=sxEdit();
+ const om=f&&f.lvl<=3?`s:${S.i}:`+sxIdxPath(S,f.node.id).join(':'):`s:${S.i}`;
+ return`<div class="dsec sxdesc" id="sxDesc"><div class="ph" style="margin:0 0 6px"><div class="grow"><div class="faint sxcrumb">${path.map(esc).join(' › ')}${f?` › <b>${esc(name)}</b>`:''}</div><h4 style="margin:2px 0 0"><span class="sxlv l${lvl}">L${lvl}</span> ${esc(name)} description</h4></div>${E?`<button class="btn small" data-sx="edit">${lxIco('edit',14)} ${html?'Edit':'Write'}</button>`:''}${f?`<button class="btn small ghost" data-omap="${om}">Ontology maps</button>`:''}</div>
+ <div id="sxDescBody"><div class="rtx">${html?cleanHTML(html):`<p class="faint">No description yet.${E?' Write one, dictate it, or ask LEO to draft it.':''}</p>`}</div></div></div>`}
+function sxIdxPath(S,id){const f=sxFind(S,id);if(!f)return[];const out=[];let list=S.tree;for(const t of [...f.trail,f.node]){out.push(list.indexOf(t));list=t.k}return out}
+function sxGen(S,id){const f=sxFind(S,id);const name=f?f.node.n:S.name,lvl=f?f.lvl:0,kids=f?f.node.k:S.tree;const parent=f?(f.trail.length?f.trail[f.trail.length-1].n:S.name):null;
+ return`<p><strong>${esc(name)}</strong> is ${lvl?`a level ${lvl} subsector of ${esc(parent)}, within the ${esc(S.name)} sector`:'a level 0 industry sector'} in the USMBOK sector model. Its service consumers are labeled <em>${esc(S.c)}</em> and its service providers <em>${esc(S.p)}</em>.</p>${kids.length?`<p>It includes these level ${lvl+1} subsectors:</p><ul>${kids.map(k=>`<li>${esc(k.n)}</li>`).join('')}</ul>`:''}<p>Use it to tag best practice statements, Lexicon terms and ontology maps, so subscribers in ${esc(name)} see the labels, activities and good practice that fit their work.</p>`}
+/* generic rich text editor for sector descriptions: format, dictate, LEO generate and polish (simulated) */
+function sxOpenEditor(S,id,keep){const f=sxFind(S,id);if(!keep)SECX.rte={sec:S.i,id:id||null,html:f?f.node.d:S.descHTML,pv:null,rec:null,dirty:false};sxDrawEditor(S)}
+function sxDrawEditor(S){const R=SECX.rte,B=$('#sxDescBody');if(!B)return;const wb=$('#sxDesc [data-sx="edit"]');if(wb)wb.hidden=true;const pv=R.pv;const ed=$('#sxEd');if(ed)R.html=ed.innerHTML;
+ B.innerHTML=`<div class="rtbar" role="toolbar" aria-label="Formatting">${RTB.filter(x=>x[0]!=='link').map(([c,l,t])=>`<button class="rtb" data-sxr="${c}" title="${t}" aria-label="${t}">${l}</button>`).join('')}</div>
+ <div class="rtbar"><button class="btn small ${R.rec?'primary':''}" data-sxr="dict" aria-pressed="${!!R.rec}">${lxIco('mic',14)} ${R.rec?'Stop dictation':'Dictate'}</button><button class="btn small" data-sxr="gen">✦ Generate with LEO</button><button class="btn small" data-sxr="polish">✦ Polish with LEO</button>${R.rec?'<span class="faint rec">● Listening…</span>':''}</div>
+ <div class="rted rtx" id="sxEd" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Description" spellcheck="true">${R.html||''}</div>
+ ${pv?`<div class="polbox" style="margin-top:8px"><div class="eyebrow">${pv.kind==='gen'?'LEO drafted (simulated)':'LEO suggests (simulated)'}</div><div class="rtx">${pv.html}</div>${pv.changes&&pv.changes.length?`<ul class="clean">${pv.changes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div class="actions">${pv.kind==='gen'?'<button class="btn small primary" data-sxr="pvreplace">Replace with this</button><button class="btn small" data-sxr="pvadd">Add below mine</button>':'<button class="btn small primary" data-sxr="pvreplace">Use this wording</button>'}<button class="btn small ghost" data-sxr="pvx">${pv.kind==='gen'?'Discard':'Keep mine'}</button></div></div>`:''}
+ <div class="actions" style="margin-top:10px"><button class="btn primary" data-sxr="save">Save description</button><button class="btn ghost" data-sxr="cancel">Cancel</button></div>`;
+ try{document.execCommand('defaultParagraphSeparator',false,'p')}catch(_){}}
+function sxRte(a,S){const R=SECX.rte;const ed=$('#sxEd');if(!R||!ed)return;const ex=(c,v)=>{ed.focus();try{document.execCommand(c,false,v)}catch(_){}R.html=ed.innerHTML;R.dirty=true};
+ if(a==='bold'||a==='italic'||a==='underline')ex(a);else if(a==='h3')ex('formatBlock','<h3>');else if(a==='p')ex('formatBlock','<p>');else if(a==='quote')ex('formatBlock','<blockquote>');else if(a==='ul')ex('insertUnorderedList');else if(a==='ol')ex('insertOrderedList');else if(a==='clear')ex('removeFormat');
+ else if(a==='dict'){if(R.rec){R.rec();return}const sp=document.createElement('span');sp.className='dicting';let last=ed.lastElementChild;if(!last||!/^(P|LI|H3|BLOCKQUOTE)$/.test(last.tagName)){last=document.createElement('p');ed.appendChild(last)}if(last.textContent.trim())last.appendChild(document.createTextNode(' '));last.appendChild(sp);
+  R.rec=startDictation(t=>{sp.textContent=t},()=>{if(sp.isConnected)sp.replaceWith(document.createTextNode(sp.textContent));R.rec=null;R.dirty=true;sxDrawEditor(S)});sxDrawEditor(S)}
+ else if(a==='gen'){R.html=ed.innerHTML;R.pv={kind:'gen',html:sxGen(S,R.id)};sxDrawEditor(S)}
+ else if(a==='polish'){R.html=ed.innerHTML;const r=polishHTML(R.html);if(!r.any){toast('LEO found nothing to change. It already reads in USMBOK house style.');return}R.pv={kind:'polish',html:r.html,changes:r.changes};sxDrawEditor(S)}
+ else if(a==='pvreplace'){R.html=cleanHTML(R.pv.html);R.pv=null;R.dirty=true;ed.innerHTML=R.html;sxDrawEditor(S)}
+ else if(a==='pvadd'){R.html=ed.innerHTML+cleanHTML(R.pv.html);R.pv=null;R.dirty=true;ed.innerHTML=R.html;sxDrawEditor(S)}
+ else if(a==='pvx'){R.html=ed.innerHTML;R.pv=null;sxDrawEditor(S)}
+ else if(a==='cancel'){if(R.rec)R.rec();SECX.rte=null;renderSectors()}
+ else if(a==='save'){if(R.rec)R.rec();const html=ed.textContent.trim()?cleanHTML(ed.innerHTML):'';const f=sxFind(S,R.id);if(f)f.node.d=html;else S.descHTML=html;SECX.rte=null;sxSync(S);ontLog(`Updated the description of ${f?f.node.n:S.name}`);toast('Description saved.');renderSectors()}}
+async function sxClick(e,S){const r=e.target.closest('[data-sxr]');if(r){sxRte(r.dataset.sxr,S);return true}
+ const b=e.target.closest('[data-sx]');if(!b)return false;const a=b.dataset.sx,id=b.dataset.id;const f=sxFind(S,id);
+ if(a==='sel'){if(SECX.rte&&SECX.rte.dirty&&!(await confirmBox('Discard your changes?','The description you are editing has unsaved changes.','Discard',true)))return true;if(SECX.rte&&SECX.rte.rec)SECX.rte.rec();SECX.rte=null;SECX.sel=id==='root'?null:id;renderSectors();return true}
+ if(a==='tog'){SECX.closed.has(id)?SECX.closed.delete(id):SECX.closed.add(id);renderSectors();return true}
+ if(a==='edit'){sxOpenEditor(S,SECX.sel);setTimeout(()=>{const ed=$('#sxEd');if(ed)ed.focus()},30);return true}
+ if(!sxEdit())return true;
+ if(a==='add'){if(id!=='root')SECX.closed.delete(id);SECX.edit={mode:'add',id};renderSectors();setTimeout(()=>{const i=$('#sxNew');if(i)i.focus()},20);return true}
+ if(a==='addok'){sxAddNew(S);return true}
+ if(a==='x'){SECX.edit=null;renderSectors();return true}
+ if(a==='ren'){SECX.edit={mode:'ren',id};renderSectors();setTimeout(()=>{const i=$('#sxRen');if(i){i.focus();i.select()}},20);return true}
+ if(a==='renok'){sxRename(S);return true}
+ if((a==='up'||a==='down')&&f){const j=f.idx+(a==='up'?-1:1);if(j<0||j>=f.list.length)return true;[f.list[f.idx],f.list[j]]=[f.list[j],f.list[f.idx]];sxSync(S);renderSectors();const nb=$(`#secDetail [data-sx="${a}"][data-id="${id}"]`);if(nb)nb.focus();return true}
+ if(a==='del'&&f){const n=sxCount(f.node.k);if(!(await confirmBox(`Delete the L${f.lvl} subsector “${f.node.n}”?`,n?`It has ${n} subsector${n===1?'':'s'} below it, which will be deleted too. Statements and terms tagged with it keep their tags until you retag them.`:'Statements and terms tagged with it keep their tags until you retag them.','Delete',true)))return true;
+  f.list.splice(f.idx,1);if(SECX.sel&&!sxFind(S,SECX.sel))SECX.sel=null;sxSync(S);ontLog(`Deleted subsector "${f.node.n}" from ${S.name}`);toast(`Deleted ${f.node.n}.`);renderSectors();return true}
+ return true}
+function sxAddNew(S){const i=$('#sxNew');const v=(i&&i.value||'').trim().replace(/\s+/g,' ');if(!v){if(i)i.focus();return}const pid=SECX.edit.id;const f=sxFind(S,pid);const list=f?f.node.k:S.tree;const lvl=f?f.lvl+1:1;
+ if(lvl>SECX.maxL){toast(`Subsectors stop at L${SECX.maxL}. An admin can allow more levels.`);return}if(list.some(x=>x.n.toLowerCase()===v.toLowerCase())){toast(`${v} is already at this level.`);i.select();return}
+ list.push(sxMk(v));sxSync(S);ontLog(`Added L${lvl} subsector "${v}" to ${f?f.node.n:S.name}`);toast(`Added L${lvl} subsector ${v}.`);renderSectors();setTimeout(()=>{const n=$('#sxNew');if(n)n.focus()},20)}
+function sxRename(S){const f=sxFind(S,SECX.edit.id);const i=$('#sxRen');const v=(i&&i.value||'').trim().replace(/\s+/g,' ');if(!f||!v){SECX.edit=null;renderSectors();return}
+ if(f.list.some(x=>x!==f.node&&x.n.toLowerCase()===v.toLowerCase())){toast(`${v} is already at this level.`);return}const old=f.node.n;f.node.n=v;SECX.edit=null;sxSync(S);if(old!==v){ontLog(`Renamed subsector "${old}" to "${v}"`);toast('Renamed.')}renderSectors()}
+function sxKey(e,S){if(e.target.id==='sxNew'){if(e.key==='Enter'){e.preventDefault();sxAddNew(S)}else if(e.key==='Escape'){SECX.edit=null;renderSectors()}}
+ if(e.target.id==='sxRen'){if(e.key==='Enter'){e.preventDefault();sxRename(S)}else if(e.key==='Escape'){SECX.edit=null;renderSectors()}}}
+function sxChange(e,S){if(e.target.id==='sxMax'){const v=+e.target.value;const deep=(l,d)=>l.reduce((m,x)=>Math.max(m,d,deep(x.k,d+1)),0);const used=Math.max(...SECTORS.map(x=>deep(x.tree,1)));SECX.maxL=v;sxSync(S);renderSectors();toast(v<used?`Levels allowed set to L${v}. Existing subsectors deeper than L${v} stay, but no new ones can be added there.`:`Subsectors can now go to L${v}.`)}}
+document.addEventListener('mousedown',e=>{if(e.target.closest('#secDetail .rtb'))e.preventDefault()});
+document.addEventListener('input',e=>{if(e.target.id==='sxEd'&&SECX.rte){SECX.rte.dirty=true}});
 
 /* ============ init ============ */
 readColors();buildGlossary();buildAreaConcepts();seedSources();

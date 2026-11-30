@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.95.013 (Nov 30, 2026)
+- Sectors: hierarchy with the sector at L0 and subsectors at L1 to L3 (admins can allow up to L5). Add, rename, reorder and delete in place; deleting asks first and counts what sits below.
+- Sectors: every sector and subsector has a rich text description with dictation and LEO generate and polish.
+- Ontology maps reach L3 subsectors.
+- Home: Change log button beside the greeting (admins also get Manage), and an All sectors dropdown under the prompt to set any sector as the lens.
+
+## v0.95.012 (Nov 30, 2026)
+- Floating LEO window: past conversations button opens your history in a left panel.
+
 ## v0.95.011 (Nov 30, 2026)
 - LEO opens full page when engaged from Home: past conversations (grouped by date, searchable, rename, pin, delete), cited answers that follow listen, analyze, probe, solution and treat, a composer with dictation, attachments, sector and area focus, and a consult note that fills in as you go.
 
