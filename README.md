@@ -28,6 +28,7 @@ python3 -m http.server 8000
 
 ## Main sections
 
+- **Home:** "What brings you in today?" search and a five-step consultation (Listen, Analyze, Probe, Solution, Treat), plus readable concept pages.
 - **Command Center:** statement library stats, needs attention, research inbox, and a core widget where clicking a domain shows its six areas as flat-top hexes.
 - **Second Brain:** Rings, Orbit and Hex map layouts you can rotate, focus and save, with search and a needs attention pull-out.
 - **Concept Explorer:** search for a concept and see it as a honeycomb of its related concepts.

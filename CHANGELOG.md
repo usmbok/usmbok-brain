@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.95.003 (2026-11-30)
+- New Home for subscribers: "What brings you in today?" search across situations, concepts, statements and areas, with common presenting situations by sector.
+- Consultation path based on the doctor-patient metaphor: Listen, Analyze, Probe, Solution, Treat, ending in a copyable consult note. Probe questions are not scored.
+- Concept pages: definition, why it matters, good practice statements, how to inspect, policy starter, related concepts, saved and recent items.
+- Information Technology added as the lead sector (code USMBOK-0180 provisional), with Customer Service and Human Resources as priorities 2 and 3. IT uses the IT organization ontology.
+
 ## v0.95.002 (2026-11-29)
 - Concept Explorer: search a concept and explore its satellites in a flat-top hex honeycomb, with relationship labels, layers, 1 or 2 rings and a details panel.
 

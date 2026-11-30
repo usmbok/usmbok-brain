@@ -514,6 +514,36 @@ ul.clean{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
 .exhex[data-exk]{cursor:pointer;transition:opacity .15s}.exhex[data-exk]:hover polygon,.exhex[data-exk]:focus polygon{stroke:#bdebfa;stroke-width:3;stroke-opacity:1}.exhex:focus{outline:none}
 .exhex.r2{opacity:.82}.exhex.r2:hover{opacity:1}
 .expill rect{fill:var(--surface);stroke:#56bce1;stroke-width:1}.expill text{font-size:8.5px;font-style:italic;font-weight:600;fill:var(--fg)}
+.prio{font-size:10px;font-weight:700;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:99px;padding:0 6px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.home{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.hhero{position:relative;text-align:center;padding:28px 16px 18px}.hhero h1{font-size:clamp(26px,4vw,40px);margin:4px 0 6px;letter-spacing:-.01em}.hhero p{margin:0 0 16px}
+.hsearch{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto;background:var(--surface);border:1.5px solid var(--line-2);border-radius:14px;padding:8px 8px 8px 14px;box-shadow:var(--shadow);color:var(--muted)}
+.hsearch:focus-within{border-color:var(--accent)}.hsearch input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:var(--fg);outline:none;padding:6px 0}
+.hres{position:absolute;left:50%;transform:translateX(-50%);width:min(760px,calc(100% - 32px));top:calc(100% - 70px);z-index:12;background:var(--surface);border:1px solid var(--line-2);border-radius:12px;box-shadow:var(--shadow);padding:6px 10px 10px;text-align:left;max-height:60vh;overflow:auto}
+.hsec,.hsym{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:12px}.hsym{flex-direction:column}
+.chip.sym{white-space:normal;text-align:left;cursor:pointer;font-size:13px;padding:5px 11px;border-radius:99px}.chip.sym:hover,[data-hsec]:hover{border-color:var(--accent)}[data-hsec]{cursor:pointer}
+.hcons{padding:16px}.cont{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:12px 0 4px;padding:0;counter-reset:c}
+.cont li{position:relative}.cont li:not(:last-child)::after{content:"";position:absolute;top:17px;left:calc(50% + 20px);right:calc(-50% + 20px);height:2px;background:var(--line-2)}.cont li.done:not(:last-child)::after{background:var(--accent)}
+.cont button{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;border:0;background:none;color:var(--fg);padding:0 4px;text-align:center}
+.cont .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line-2);font-weight:800;background:var(--surface)}.cont li.on .n{background:var(--accent);border-color:var(--accent);color:var(--accent-fg,#fff)}.cont li.done .n{border-color:var(--accent);color:var(--accent)}
+.cont b{font-size:13.5px;margin-top:4px}.cont .faint{font-size:11.5px;line-height:1.3}
+@media (max-width:640px){.cont .faint{display:none}.cont b{font-size:12px}}
+.hstep{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}.hstep h3{margin:0 0 8px}.hstep h4{margin:14px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}
+.hquote{margin:0 0 10px;padding:10px 14px;border-left:3px solid var(--accent);background:var(--surface-2);border-radius:0 8px 8px 0;font-size:16px}
+.kvrow{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;font-size:13.5px}
+.dx{display:flex;flex-direction:column;gap:6px}.dxrow{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--surface)}.dxrow:hover{border-color:var(--accent)}
+.dxbar{width:110px;height:6px;border-radius:99px;background:var(--line);overflow:hidden;flex:none}.dxbar span{display:block;height:100%;background:var(--accent)}
+.probes{display:flex;flex-direction:column;gap:8px}.probe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;font-size:14px}@media (max-width:700px){.probe{grid-template-columns:minmax(0,1fr)}}
+.treat{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}.treat li{display:flex;gap:12px;align-items:baseline;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--surface)}.when{font-family:var(--font-m);font-size:11.5px;color:var(--accent);min-width:74px}
+.htiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.htile{display:flex;flex-direction:column;gap:4px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}.htile:hover{border-color:var(--accent)}.htile b{font-size:15px}.htile span{font-size:13px}
+.hcols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}@media (max-width:700px){.hcols{grid-template-columns:minmax(0,1fr)}}
+.cpage{max-width:1080px;margin:0 auto}.cphead{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;margin:8px 0 6px}.cphead h1{font-size:clamp(26px,3.6vw,36px);margin:2px 0 6px}
+.cpacts{display:flex;gap:6px;flex-wrap:wrap}.cplead{font-size:17px;line-height:1.55;max-width:760px;margin:0 0 16px}
+.cpgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}@media (max-width:900px){.cpgrid{grid-template-columns:minmax(0,1fr)}}
+.cpmain section{margin-bottom:22px}.cpmain h2{font-size:17px;margin:0 0 8px}.cpmain p{line-height:1.6;max-width:720px}
+.insp{margin:0;padding-left:20px;line-height:1.7}
+.policy{white-space:pre-wrap;font-family:var(--font-m);font-size:12.5px;line-height:1.55;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:14px;margin:6px 0 0;max-height:360px;overflow:auto}
+.cpside{display:flex;flex-direction:column;gap:12px}.cpside .panel{padding:12px}.cpside h4{margin:0 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}
 </style>
 
 <div class="backdrop" aria-hidden="true"><img class="pz pz-light" src="puzzle-light.png" alt=""><img class="pz pz-dark" src="puzzle-dark.png" alt=""><canvas id="amb"></canvas></div>
@@ -527,6 +557,7 @@ ul.clean{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
     </div>
     <button class="backbtn" id="navBack" disabled title="Back (Alt+Left)" aria-label="Back to the previous view"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span>Back</span></button>
     <nav class="tabs" aria-label="Views">
+      <button data-view="home">Home</button>
       <button data-view="command">Command Center</button>
       <button data-view="brain">Second Brain</button>
       <button data-view="explore">Concept Explorer</button>
@@ -548,7 +579,7 @@ ul.clean{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
       <button class="iconbtn" id="themeBtn" title="Switch light or dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       <span class="chip-syn" title="IDs, counts, dates and research are synthesized. Statement wording partly comes from the 2026 Guide.">Synthesized</span>
     </div>
-    <span class="appver" id="appVer" title="Prototype version">v0.95.002</span>
+    <span class="appver" id="appVer" title="Prototype version">v0.95.003</span>
   </header>
 
   <div class="impbar" id="impBar" hidden role="status"><span class="dotlive"></span><span id="impTxt"></span><span class="grow"></span><span class="seg" id="impSeg"></span><button class="btn small" id="impPlans">Plans</button><button class="btn small primary" id="impExit">Exit</button></div>
@@ -711,7 +742,7 @@ ul.clean{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
         <div class="panel subnav">
           <div class="ph"><h3>Industry sectors</h3><span class="meta" id="secMeta"></span></div>
           <div class="field"><input id="secq" placeholder="Filter sectors" aria-label="Filter sectors"></div>
-          <p class="src-note" style="margin:0">Your 17 sectors so far. Subsector names are placeholders until you send yours.</p><div class="seclist" id="sectors"></div><button class="btn small" id="packStoreBtn">Sector packs store</button>
+          <p class="src-note" style="margin:0">Your 17 sectors plus Information Technology (code provisional). Subsector names are placeholders until you send yours.</p><div class="seclist" id="sectors"></div><button class="btn small" id="packStoreBtn">Sector packs store</button>
           <div style="display:flex;gap:6px"><input class="inp" id="secNew" placeholder="New sector name" aria-label="New sector name"><button class="btn small" id="secAdd">Add</button></div>
         </div>
         <div class="panel" id="secDetail"></div>
@@ -736,6 +767,22 @@ ul.clean{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
     </section>
 
     <!-- ROADMAP / IDEA QUEUE -->
+    <section class="view pad" id="v-home" hidden>
+      <div class="home">
+        <div class="hhero">
+          <div class="eyebrow">Consult</div>
+          <h1>What brings you in today?</h1>
+          <p class="muted">Describe the situation in your client's words, or search for a concept, practice or statement ID.</p>
+          <div class="hsearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hq" placeholder="e.g. Our service desk is overwhelmed, or service catalog, or USM540-0012" aria-label="What brings you in today?" autocomplete="off"><button class="btn primary" id="hGo">Start consultation</button></div>
+          <div class="hres" id="hRes" hidden></div>
+          <div class="hsec" id="hSec"></div>
+          <div class="hsym"><span class="faint" style="font-size:12px">Common presenting situations</span><div class="chips" id="hSym"></div></div>
+        </div>
+        <div id="hConsult"></div>
+        <div class="hgrid" id="hGrid"></div>
+      </div>
+    </section>
+    <section class="view pad" id="v-concept" hidden><article class="cpage" id="cpage"></article></section>
     <section class="view pad" id="v-explore" hidden>
       <div class="exv">
         <div class="panel subnav">
@@ -859,9 +906,12 @@ USMBOK-0130|Gaming and Esports|Video game development and competitive gaming|Pla
 USMBOK-0140|Government and Public Sector|Public administration and civic services|Citizen|Agency|Central government;Local government;Emergency services
 USMBOK-0150|Healthcare and Medical|Medical services and health technology|Patient|Care provider|Hospitals;Primary care;Radiology>Diagnostic imaging,Interventional radiology,Nuclear medicine;Pharmacy;Mental health
 USMBOK-0160|Hospitality and Tourism|Travel, accommodation and event services|Guest|Hospitality provider|Hotels and resorts;Restaurants;Travel and events
-USMBOK-0170|Human Resources|Workforce management and talent development|Employee|HR function|Recruitment;Payroll and benefits;Learning and development`;
+USMBOK-0170|Human Resources|Workforce management and talent development|Employee|HR function|Recruitment;Payroll and benefits;Learning and development
+USMBOK-0180|Information Technology|IT services, infrastructure and digital operations that underpin every other sector|User|IT service provider|Service desk;IT operations;Cloud and infrastructure;Application management;Cybersecurity`;
 const SECTORS=SECTOR_SRC.split('\n').map((l,i)=>{const[code,n,desc,c,p,s]=l.split('|');const kids={};const subs=s.split(';').map(x=>{const[nm,ch]=x.split('>');if(ch)kids[nm]=ch.split(',');return nm});return{i,code,name:n,desc,c,p,subs,kids}});
 const secIdx=n=>SECTORS.findIndex(x=>x.name===n);
+/* Ian's go-to-market order (2026-11-29): IT first, then Customer Service, then Human Resources */
+[['Information Technology',1],['Customer Service',2],['Human Resources',3]].forEach(([n,pr])=>{const S=SECTORS[secIdx(n)];if(S)S.prio=pr});
 const plural=w=>/[^aeiou]y$/i.test(w)?w.slice(0,-1)+'ies':/(s|x|ch|sh)$/i.test(w)?w+'es':w+'s';
 
 /* ============ model ============ */
@@ -938,7 +988,7 @@ function termDefinition(t){
  const r=mulberry32(hashStr(k));
  return`${base} in the universal service management ecosystem that ${pick(r,['helps the provider plan and control','records and makes visible','connects consumer expectations with','gives governance a view of','supports decisions about','standardises how teams handle'])} ${pick(r,['service outcomes','the consumer experience','service quality and cost','commitments made to consumers','the service lifecycle','risk and compliance obligations'])}.${t.core?'':' Synthesized placeholder definition.'}`}
 function sectorSynonym(t,s){const k=t.name.toLowerCase();const S=SECTORS[s];
- const m={'service consumer':S.c,'service provider':S.p,'service portal':S.c+' portal','service catalog':S.p+' service catalog','service request':S.c+' request','service level agreement':S.c+' charter or SLA','consumer journey':S.c+' journey','service experience':S.c+' experience'};return m[k]||null}
+ const m={'service consumer':S.c,'service provider':S.p,'service portal':S.c+' portal','service catalog':(S.name==='Information Technology'?'IT':S.name)+' service catalog','service request':S.c+' request','service level agreement':S.c+' charter or SLA','consumer journey':S.c+' journey','service experience':S.c+' experience'};return m[k]||null}
 
 /* ============ research ============ */
 const sources=[];let srcSel=0;
@@ -1472,7 +1522,7 @@ function selTerm(i,scroll){if(i==null||!TERMS[i])return;gSel=i;const t=TERMS[i];
  const sample=[];ars.forEach(a=>{for(let k=0;k<2&&a.stmts.length;k++)sample.push(a.stmts[(h>>k*3)%a.stmts.length])});
  const rel=TERMS.map((x,j)=>j).filter(j=>j!==i&&TERMS[j].name.split(' ')[0]===t.name.split(' ')[0]).slice(0,6);
  const synRows=['service consumer','service provider','service portal','service catalog','service request','service level agreement','consumer journey','service experience'].includes(t.name.toLowerCase())?SECTORS.slice(0,10).map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(sectorSynonym(t,s.i))}</td></tr>`).join(''):'';
- $('#termDetail').innerHTML=`<div class="eyebrow">${t.core?'Core term':'Synthesized term'} · ${t.cat}</div><h2 style="margin:2px 0 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">${esc(t.name)}<button class="btn small" data-explore="t:${esc(t.name)}">Explore</button></h2><p style="margin:0 0 10px">${esc(termDefinition(t))}</p>
+ $('#termDetail').innerHTML=`<div class="eyebrow">${t.core?'Core term':'Synthesized term'} · ${t.cat}</div><h2 style="margin:2px 0 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">${esc(t.name)}<button class="btn small primary" data-cpage="t:${esc(t.name)}">Open page</button><button class="btn small" data-explore="t:${esc(t.name)}">Explore</button></h2><p style="margin:0 0 10px">${esc(termDefinition(t))}</p>
  <div class="dsec"><h4>Knowledge areas</h4><div class="chips">${ars.map(a=>`<button class="chip" data-area="${a.idx}">${a.id} ${esc(a.name)}</button>`).join('')}</div></div>
  <div class="dsec" style="margin-top:10px"><h4>Linked statements · ${fmtN(nLinked)}</h4><div class="list">${sample.map(j=>`<button class="row" data-open="${j}"><span class="idtag">${sid(j)}</span><span class="grow ellip muted">${esc(stmtText(j))}</span></button>`).join('')}</div></div>
  ${rel.length?`<div class="dsec" style="margin-top:10px"><h4>Related terms</h4><div class="chips">${rel.map(j=>`<button class="chip" data-tsel2="${j}">${esc(TERMS[j].name)}</button>`).join('')}</div></div>`:''}
@@ -1567,7 +1617,7 @@ function renderLeo(){leoModelLabel();refreshFocus();const b=$('#leoBody');
    sizeBrain();refreshCC();renderLegend();addActivity(`LEO added ${r.out.length} draft${r.out.length>1?'s':''} to ${a.id}`);toast(`Saved to ${a.id} as draft${r.out.length>1?'s':''}.`);LEO.text='';$('#leo').hidden=true;openStatement(last)}},110)}
 
 /* ============ lens + theme + routing ============ */
-function setLens(i){lens=i;$('#lens').value=String(i);renderSectors();renderOnto();renderTermList();if(gSel!=null)selTerm(gSel);if(viewNow==='research')renderResearch();if(drawer.classList.contains('open')&&B.sel!=null)openStatement(B.sel);toast(i<0?'Universal lens: base entity names.':`${SECTORS[i].name} lens: consumer reads as "${SECTORS[i].c}", provider as "${SECTORS[i].p}".`)}
+function setLens(i){lens=i;$('#lens').value=String(i);if(viewNow==='home')renderHome();if(viewNow==='concept')renderConcept();renderSectors();renderOnto();renderTermList();if(gSel!=null)selTerm(gSel);if(viewNow==='research')renderResearch();if(drawer.classList.contains('open')&&B.sel!=null)openStatement(B.sel);toast(i<0?'Universal lens: base entity names.':`${SECTORS[i].name} lens: consumer reads as "${SECTORS[i].c}", provider as "${SECTORS[i].p}".`)}
 $('#lens').innerHTML='<option value="-1">Universal</option>'+SECTORS.map(s=>`<option value="${s.i}">${esc(s.name)}</option>`).join('');
 $('#lens').addEventListener('change',e=>setLens(+e.target.value));
 $('#themeBtn').onclick=()=>{const root=document.documentElement;const cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');root.setAttribute('data-theme',cur==='dark'?'light':'dark');themeChanged()};
@@ -1575,9 +1625,9 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',themeChange
 new MutationObserver(themeChanged).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 function themeChanged(){readColors();renderLegend();refreshCC();drawBrain();if(drawer.classList.contains('open')&&$('#mini'))drawMini(+$('#mini').dataset.area)}
 $('#gsearch').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const q=e.target.value.trim();if(!q)return;const id=idMap.get(q.toUpperCase());if(id!=null){openStatement(id);flyTo(id);return}go('brain');$('#bsearch').value=q;const n=runSearch(q);toast(`${fmtN(n||0)} statements match "${q}"`)});
-const VIEWS=['command','brain','explore','research','skills','glossary','ontology','sectors','roadmap','publishing','admin'];
+const VIEWS=['home','concept','command','brain','explore','research','skills','glossary','ontology','sectors','roadmap','publishing','admin'];
 function go(v){if((v==='publishing'||v==='admin')&&(ROLE!=='admin'||IMP!=null)){toast('This section is only visible to admins.');v='command'}if(viewNow&&v!==viewNow&&!NAV.restoring&&!NAV.held)navPush();viewNow=v;$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);setTimeout(capVeil,0);$$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.view===v));try{if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}catch(e){}
- if(v==='brain')requestAnimationFrame(sizeBrain);if(v==='command')requestAnimationFrame(drawPulse);if(v==='research')renderResearch();if(v==='explore')renderExplore();if(v==='glossary')renderGlossary();if(v==='ontology')renderOntology();if(v==='sectors')renderSectors();if(v==='skills')renderSkillCat();if(v==='roadmap')renderRoadmap();if(v==='publishing')renderPub();if(v==='admin')renderAdmin()}
+ if(v==='brain')requestAnimationFrame(sizeBrain);if(v==='command')requestAnimationFrame(drawPulse);if(v==='research')renderResearch();if(v==='home')renderHome();if(v==='concept')renderConcept();if(v==='explore')renderExplore();if(v==='glossary')renderGlossary();if(v==='ontology')renderOntology();if(v==='sectors')renderSectors();if(v==='skills')renderSkillCat();if(v==='roadmap')renderRoadmap();if(v==='publishing')renderPub();if(v==='admin')renderAdmin()}
 $$('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.view));
 addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.includes(v)&&v!==viewNow)go(v)});
 new ResizeObserver(()=>{if(viewNow==='brain')sizeBrain()}).observe($('#stage'));
@@ -1822,7 +1872,7 @@ $('#resetLayout').onclick=()=>{Object.assign(B,{mode:'rings',colorBy:'status',sp
 function loadLayoutPrefs(){try{const p=JSON.parse(localStorage.getItem(LAYOUT_KEY)||'null');if(p)Object.assign(B,{mode:p.mode||'rings',colorBy:p.colorBy||'status',spin:+p.spin||0,dotScale:+p.dotScale||1,optLabels:p.optLabels!==false,optOuter:p.optOuter!==false,rot:+p.rot||0})}catch(e){}syncDisplayUI()}
 
 /* ============ LEO focus: constrain the conversation to what you are looking at ============ */
-const VIEW_NAMES={command:'Command Center',brain:'Second Brain',explore:'Concept Explorer',research:'Research',skills:'Skills catalog',glossary:'Glossary',ontology:'Ontology',sectors:'Sectors',roadmap:'Roadmap',publishing:'Publishing cycle',admin:'Admin'};
+const VIEW_NAMES={home:'Home',concept:'Concept page',command:'Command Center',brain:'Second Brain',explore:'Concept Explorer',research:'Research',skills:'Skills catalog',glossary:'Glossary',ontology:'Ontology',sectors:'Sectors',roadmap:'Roadmap',publishing:'Publishing cycle',admin:'Admin'};
 function getFocus(){const dr=$('#drawer');
  if(dr.classList.contains('open')){const ey=$('#dTitle .eyebrow'),h=$('#dTitle h2');const kind=ey?ey.textContent:'';const name=h?h.textContent:$('#dTitle').textContent;
   let c={label:name,kind,where:VIEW_NAMES[viewNow]};if(/statement/i.test(kind)&&B.sel!=null)c.stmt=B.sel;else if(B.selArea!=null&&/area/i.test(kind))c.area=B.selArea;else if(B.selDom!=null&&/domain/i.test(kind))c.dom=B.selDom;return c}
@@ -1936,7 +1986,7 @@ function renderOntology(){$('#ontVer').textContent='v'+ONT.ver;$$('#ontNav [data
 $('#ontNav').addEventListener('click',e=>{const b=e.target.closest('[data-ont]');if(!b)return;ontPane=b.dataset.ont;renderOntology()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ontgo]');if(!b)return;ontPane=b.dataset.ontgo;if(viewNow!=='ontology')go('ontology');else renderOntology()});
 function openEntity(id){const x=ONT.entities.find(e=>e.id===id);if(!x)return;const rel=ONT.relations.filter(r=>r[0]===x.name||r[2]===x.name);const ti=termIdx.get(x.name.toLowerCase());
- openDrawer(`<div class="eyebrow">Ontology · ${x.kind}</div><h2 style="font-size:18px">${esc(x.name)}</h2>`,`<button class="btn small" data-explore="e:${esc(x.name)}" style="margin-bottom:8px">Explore its satellites</button><label class="lbl" for="entEdName">Name</label><input class="inp" id="entEdName" value="${esc(x.name)}"><label class="lbl" for="entEdDef">Definition</label><textarea class="inp" id="entEdDef" rows="3">${esc(x.def)}</textarea>
+ openDrawer(`<div class="eyebrow">Ontology · ${x.kind}</div><h2 style="font-size:18px">${esc(x.name)}</h2>`,`<div class="actions" style="margin:0 0 8px"><button class="btn small primary" data-cpage="e:${esc(x.name)}">Open page</button><button class="btn small" data-explore="e:${esc(x.name)}">Explore its satellites</button></div><label class="lbl" for="entEdName">Name</label><input class="inp" id="entEdName" value="${esc(x.name)}"><label class="lbl" for="entEdDef">Definition</label><textarea class="inp" id="entEdDef" rows="3">${esc(x.def)}</textarea>
  <div class="dsec"><h4>Relationships · ${rel.length}</h4><ul class="hist">${rel.map(r=>`<li>${esc(r[0])} <span style="color:var(--accent)">${esc(r[1])}</span> ${esc(r[2])}</li>`).join('')||'<li class="faint">None yet</li>'}</ul></div>
  <div class="dsec"><h4>Sector labels</h4><div class="chips">${x.kind==='Base entity'?SECTORS.slice(0,8).map(S=>`<span class="chip">${esc(S.name)}: ${esc(x.name==='Service Consumer'?S.c:S.p)}</span>`).join(''):'<span class="faint">Uses the universal name in every sector unless a sector overrides it.</span>'}</div></div>
  <div class="actions"><button class="btn primary" id="entSave">Save</button>${ti!=null?`<button class="btn ghost" data-term="${ti}">Open in glossary</button>`:''}</div>`);
@@ -1954,7 +2004,7 @@ function openActivity(id){const a=ONT.activities.find(x=>x.id===id);if(!a)return
 
 /* ============ sectors maintenance ============ */
 function renderSectors(){if(!$('#sectors'))return;const q=($('#secq').value||'').toLowerCase();$('#secMeta').textContent=`${SECTORS.length} sectors · ${SECTORS.reduce((n,x)=>n+x.subs.length,0)} subsectors`;$('#packStoreBtn').onclick=openPackStore;
- $('#sectors').innerHTML=SECTORS.filter(x=>!q||x.name.toLowerCase().includes(q)||x.c.toLowerCase().includes(q)||(x.code||'').toLowerCase().includes(q)).map(x=>`<button class="sector" data-sector="${x.i}" aria-current="${x.i===secSel}"><span class="ellip"><span class="mono faint" style="font-size:10.5px;display:block">${x.code||'draft'}</span>${esc(x.name)}${PACK.owned.has(x.i)?' <span class="owned">Owned</span>':''}</span><span class="n">${x.subs.length||'–'}</span></button>`).join('');
+ $('#sectors').innerHTML=SECTORS.filter(x=>!q||x.name.toLowerCase().includes(q)||x.c.toLowerCase().includes(q)||(x.code||'').toLowerCase().includes(q)).map(x=>`<button class="sector" data-sector="${x.i}" aria-current="${x.i===secSel}"><span class="ellip"><span class="mono faint" style="font-size:10.5px;display:block">${x.code||'draft'}</span>${esc(x.name)}${x.prio?` <span class="prio" title="Go-to-market priority ${x.prio}">Priority ${x.prio}</span>`:''}${PACK.owned.has(x.i)?' <span class="owned">Owned</span>':''}</span><span class="n">${x.subs.length||'–'}</span></button>`).join('');
  const S=SECTORS[secSel];if(!S){$('#secDetail').innerHTML='';return}const h=hashStr(S.name);const core=['service portal','service catalog','service request','service level agreement','service desk','service offering'];
  $('#secDetail').innerHTML=`<div class="ph"><div class="grow"><div class="eyebrow">Sector ${S.code?'· '+S.code:''} ${S.status==='draft'?'· draft':''}</div><h2 style="margin:2px 0 0;font-size:18px">${esc(S.name)}</h2></div><button class="btn small ${lens===secSel?'':'primary'}" id="applyLens">${lens===secSel?'Lens applied':'Apply as lens'}</button>${lens>=0?'<button class="btn small ghost" id="clearLens">Universal</button>':''}</div>
  <div class="dest"><label class="fgroup"><span class="lbl">Sector name</span><input class="inp" id="secName" value="${esc(S.name)}"></label><span></span><label class="fgroup"><span class="lbl">Service consumer is called</span><input class="inp" id="secC" value="${esc(S.c)}"></label><label class="fgroup"><span class="lbl">Service provider is called</span><input class="inp" id="secP" value="${esc(S.p)}"></label></div>
@@ -2042,10 +2092,10 @@ $('#bAttnBody').addEventListener('click',e=>{const b=e.target.closest('[data-bat
 
 /* ============ back navigation (views, sub-sections and details) ============ */
 const DSTACK=[];const NAV={stack:[],restoring:false,held:false};
-function navSnap(){return{v:viewNow,ont:ontPane,adm:admPane,dom:B.focusDom,ex:EX.cur}}
+function navSnap(){return{v:viewNow,ont:ontPane,adm:admPane,dom:B.focusDom,ex:EX.cur,cp:CP.key}}
 function navPush(){const s=navSnap();const top=NAV.stack[NAV.stack.length-1];if(!top||JSON.stringify(top)!==JSON.stringify(s)){NAV.stack.push(s);if(NAV.stack.length>50)NAV.stack.shift()}navUI()}
 function navUI(){const b=$('#navBack');if(!b)return;b.disabled=!NAV.stack.length;const t=NAV.stack[NAV.stack.length-1];b.title=t?`Back to ${VIEW_NAMES[t.v]||t.v} (Alt+Left)`:'Nothing to go back to yet'}
-function navBack(){const s=NAV.stack.pop();if(!s){navUI();return}NAV.restoring=true;try{ontPane=s.ont;admPane=s.adm;closeDrawerSoft();if(s.ex&&s.ex!==EX.cur){if(EX.trail[EX.trail.length-1]===s.ex)EX.trail.pop();EX.cur=s.ex;if(s.v==='explore'&&viewNow==='explore')renderExplore()}go(s.v);if(s.v==='brain'){if(s.dom==null){if(B.focusDom!=null)clearFocus()}else if(B.focusDom!==s.dom)focusDomain(s.dom,false)}}finally{NAV.restoring=false}navUI()}
+function navBack(){const s=NAV.stack.pop();if(!s){navUI();return}NAV.restoring=true;try{ontPane=s.ont;admPane=s.adm;closeDrawerSoft();if(s.cp)CP.key=s.cp;if(s.v==='concept'&&viewNow==='concept')renderConcept();if(s.ex&&s.ex!==EX.cur){if(EX.trail[EX.trail.length-1]===s.ex)EX.trail.pop();EX.cur=s.ex;if(s.v==='explore'&&viewNow==='explore')renderExplore()}go(s.v);if(s.v==='brain'){if(s.dom==null){if(B.focusDom!=null)clearFocus()}else if(B.focusDom!==s.dom)focusDomain(s.dom,false)}}finally{NAV.restoring=false}navUI()}
 function drawerBack(){const d=DSTACK.pop();if(!d)return;[B.sel,B.selArea,B.selDom]=d.sel;drawBrain();openDrawer(d.t,d.b,true)}
 $('#navBack').onclick=navBack;$('#dBack').onclick=drawerBack;
 /* sub-section switches count as steps too */
@@ -2088,10 +2138,11 @@ const OM={scope:'uni',level:0,ent:null,child:null};
 function omScopes(){const out=[['uni','Universal service ontology'],['it','IT organization (template)']];SECTORS.forEach(S=>{out.push(['s:'+S.i,S.name]);S.subs.forEach((x,k)=>{out.push([`s:${S.i}:${k}`,'— '+x]);(S.kids[x]||[]).forEach((c,ci)=>out.push([`s:${S.i}:${k}:${ci}`,'—— '+c]))})});return out}
 function omScopeInfo(sc){if(sc==='uni')return{name:'Universal Service',sub:'A common ontological view for any service business or provider, with consumer and provider perspectives',kind:'authored'};if(sc==='it')return{name:'IT Organization',sub:'Top-level concept domains for a small to medium-size IT organization or department',kind:'authored'};
  const [,si,k,ci]=sc.split(':');const S=SECTORS[+si];if(!S)return omScopeInfo('uni');let name=S.name,parent=null;if(k!=null){parent=S.name;name=S.subs[+k];if(ci!=null){parent=S.subs[+k];name=S.kids[S.subs[+k]][+ci]}}
- const authored=name==='Radiology';return{name:name+(k!=null&&!authored&&ci==null?'':''),S,parent,sub:authored?'Top-level concept domains (core entities)':`Generated from the universal ontology using ${S.name} labels. Not authored yet.`,kind:authored?'authored':'generated'}}
+ const authored=name==='Radiology'||(name==='Information Technology'&&k==null);return{name:name+(k!=null&&!authored&&ci==null?'':''),S,parent,sub:authored?'Top-level concept domains (core entities)':`Generated from the universal ontology using ${S.name} labels. Not authored yet.`,kind:authored?'authored':'generated'}}
 function omModel(sc){const I=omScopeInfo(sc);
  if(sc==='uni')return{I,pos:UNI_POS,ents:UNI_L0.map(r=>({code:r[0],name:r[1],icon:r[2],desc:r[3],ex:r[4].split(';'),cons:r[5],prov:r[6],uni:r[0]})),rels:UNI_L1,l1:'authored',l3:{}};
  if(sc==='it')return{I,pos:SEC_POS,ents:IT_L0.map(r=>({code:r[0],name:r[1],icon:r[2],desc:r[3],ex:r[4].split(';')})),rels:IT_L1,l1:'authored',l3:{}};
+ if(I.name==='Information Technology'&&I.kind==='authored')return{I,pos:SEC_POS,ents:IT_L0.map(r=>({code:r[0],name:r[1],icon:r[2],desc:r[3],ex:r[4].split(';')})),rels:IT_L1,l1:'authored',l3:{}};
  if(I.name==='Radiology')return{I,pos:SEC_POS,ents:RAD_L0.map(r=>({code:r[0],name:r[1],icon:r[2],desc:r[3],ex:r[4].split(';'),uni:r[6]})),rels:RAD_L1,l1:'authored',l3:RAD_L3};
  const S=I.S;const nm={'100':plural(S.c),'200':S.p+(/s$/.test(S.p)?'':'s'),'300':I.name+' services'};
  return{I,pos:UNI_POS,ents:UNI_L0.map(r=>({code:r[0],name:nm[r[0]]||r[1],icon:r[2],desc:r[0]==='100'?`${plural(S.c)} who need, request and consume ${I.name.toLowerCase()} services.`:r[0]==='200'?`The ${S.p.toLowerCase()} that designs, delivers, operates and supports ${I.name.toLowerCase()} services.`:r[3],ex:r[4].split(';'),cons:r[5],prov:r[6],uni:r[0]})),rels:UNI_L1,l1:'generated',l3:{}}}
@@ -2163,7 +2214,7 @@ let IMP=null;
 const TIER_DEF=[{n:'Registered',p:0,d:'Free with registration. Read-only starter access.'},{n:'Level 1',p:19,d:'Deeper reading, LEO Ask and ontology level 1.'},{n:'Level 2',p:49,d:'Research, LEO dictate and polish, skills and level 2 maps.'},{n:'Level 3',p:99,d:'Everything a subscriber can have, including level 3 detail.'}];
 const TIER_LBL=t=>t===9?'Staff only':TIER_DEF[t].n;
 const CAP_DEF=[
- ['view:command','Command Center','Views',0,''],['view:brain','Second Brain','Views',0,''],['view:glossary','Glossary','Views',0,''],['view:sectors','Sectors','Views',0,''],['view:skills','Skills catalog (browse)','Views',0,''],
+ ['view:home','Home and consultation','Views',0,''],['view:concept','Concept pages','Views',0,''],['view:command','Command Center','Views',0,''],['view:brain','Second Brain','Views',0,''],['view:glossary','Glossary','Views',0,''],['view:sectors','Sectors','Views',0,''],['view:skills','Skills catalog (browse)','Views',0,''],
  ['view:ontology','Ontology','Views',1,''],['view:research','Research','Views',2,''],['view:explore','Concept Explorer','Views',2,''],['view:roadmap','Roadmap','Views',9,''],
  ['leo-ask','LEO companion: Ask','LEO',1,'#leoFab,#leoMode [data-v="ask"]'],['leo-focus','LEO focus on what is on screen','LEO',2,'#leoFocus'],['leo-write','LEO dictate and polish','LEO',2,'#leoMode [data-v="dictate"],#leoMode [data-v="polish"],#leoToPolish,#leoMic'],
  ['brain-layout','Save my Second Brain layout','Second Brain',1,'#saveLayout'],['stmt-copy','Copy statements and IDs','Statements',1,'[data-copy]'],
@@ -2268,9 +2319,9 @@ function renderExplore(){const{I,sats}=exSatellites(EX.cur);const Rr=54,S3=Math.
  $('#exSide').innerHTML=`<div class="eyebrow">${esc(I.kind)}</div><h2 style="margin:2px 0 6px;font-size:19px">${esc(I.name)}</h2>${syn?`<div class="chip" style="margin-bottom:6px">${esc(SECTORS[lens].name)}: ${esc(syn)}</div>`:''}<p style="margin:0 0 10px">${esc(I.def||'No definition yet.')}</p>
  <dl class="kv"><dt>Satellites</dt><dd class="mono">${sats.length}</dd><dt>Linked statements</dt><dd class="mono">${fmtN(nSt)}</dd>${mapHit?`<dt>Ontology maps</dt><dd><button class="linkbtn" data-omap="uni">Universal L0 · ${mapHit} ${esc(uniName(mapHit))}</button></dd>`:''}</dl>
  ${ars.length?`<div class="dsec"><h4>Knowledge areas</h4><div class="chips">${ars.map(a=>`<button class="chip" data-area="${a.idx}">${a.id}</button>`).join('')}</div></div>`:''}
- ${ars.length?`<div class="dsec"><h4>Top statements</h4><div class="list">${ars.slice(0,3).map(a=>a.stmts[h%Math.max(1,a.stmts.length)]).filter(j=>j!=null).map(j=>`<button class="row" data-open="${j}"><span class="idtag">${sid(j)}</span><span class="grow ellip muted">${esc(stmtText(j))}</span></button>`).join('')}</div></div>`:''}
+ ${ars.length?`<div class="dsec"><h4>Top statements</h4><div class="list">${ars.slice(0,3).map(a=>a.stmts[Math.abs(h)%Math.max(1,a.stmts.length)]).filter(j=>j!=null).map(j=>`<button class="row" data-open="${j}"><span class="idtag">${sid(j)}</span><span class="grow ellip muted">${esc(stmtText(j))}</span></button>`).join('')}</div></div>`:''}
  <div class="dsec"><h4>Direct relationships</h4><ul class="clean" style="color:var(--fg)">${sats.filter(o=>o.type==='ont').map(o=>`<li>${esc(I.name)} <span style="color:var(--accent)">${esc(o.rel)}</span> <button class="linkbtn" data-exk="${esc(o.key)}">${esc(o.name)}</button></li>`).join('')||'<li class="faint">None in the ontology yet</li>'}</ul></div>
- <div class="actions">${t?`<button class="btn small" data-term="${termIdx.get(t.name.toLowerCase())}">Open in glossary</button>`:''}<button class="btn small primary" id="exAsk">Ask LEO about this</button></div>`;
+ <div class="actions"><button class="btn small primary" data-cpage="${esc(EX.cur)}">Open page</button>${t?`<button class="btn small" data-term="${termIdx.get(t.name.toLowerCase())}">Open in glossary</button>`:''}<button class="btn small" id="exAsk">Ask LEO about this</button></div>`;
  const ask=$('#exAsk');if(ask)ask.onclick=()=>{leoOpen('ask');toast(`LEO is focused on ${I.name}.`)};
  exSearch()}
 function exGo(k){if(k===EX.cur)return;navPush();NAV.held=true;setTimeout(()=>NAV.held=false,0);EX.trail.push(EX.cur);if(EX.trail.length>20)EX.trail.shift();EX.cur=k;renderExplore()}
@@ -2289,10 +2340,134 @@ $('#v-explore').addEventListener('click',e=>{const cr=e.target.closest('[data-ex
 $('#exSvg').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-exk]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-explore]');if(!b)return;e.preventDefault();let k=b.dataset.explore;if(k[0]==='t'){const x=ONT.entities.find(en=>en.name.toLowerCase()===k.slice(2).toLowerCase());if(x)k='e:'+x.name}closeDrawerSoft();if(viewNow!=='explore'){EX.trail=[];EX.cur=k;go('explore')}else exGo(k)});
 
+
+/* ============ home: "what brings you in today?" and the consultation continuum ============ */
+/* Ian's doctor-patient metaphor: listen, analyze, probe further, solution, treat */
+const CONT=[['listen','Listen','What the client is telling you'],['analyze','Analyze','What is likely going on'],['probe','Probe','Questions to ask next'],['solution','Solution','Good practice that applies'],['treat','Treat','Steps to improve']];
+const SYMPTOMS=[
+ {sec:'Information Technology',t:'Our service desk is overwhelmed with tickets',cues:['ticket volume','backlog','repeat calls','long waits'],concepts:['e:Service Request','e:Service Catalog','t:knowledge management','e:Service Channel'],areas:[510,530,250,540],
+  probe:['What share of tickets are requests rather than incidents?','Which ten ticket types repeat most often?','Is there a published service catalog users can order from?','Can users find answers without calling?','How is work prioritized and routed today?'],
+  treat:['Quick win: publish answers to the ten most repeated questions','Route requests through the catalog, separate from incidents','Set response targets per priority and report them weekly','Match desk staffing to hourly demand']},
+ {sec:'Information Technology',t:'The same outages keep happening',cues:['recurring incidents','firefighting','no root cause'],concepts:['t:problem management','e:Service Owner','e:Service Level Agreement'],areas:[540,550,560,460],
+  probe:['Which incidents recurred in the last 90 days?','Who owns root cause analysis, and is it time-boxed?','Are known errors recorded and shared with the desk?','How is business impact measured during an outage?'],
+  treat:['Quick win: run a root cause review on the top three repeat incidents','Create a known error record the service desk can search','Name a problem owner per critical service','Track repeat incident rate as a headline measure']},
+ {sec:'Information Technology',t:'Changes keep breaking production',cues:['failed changes','unplanned downtime','weekend fixes'],concepts:['e:Service Owner','e:Service Level Agreement'],areas:[650,660,640,450],
+  probe:['What share of changes failed or were rolled back last quarter?','Is there an accurate record of what depends on what?','Who approves high-risk changes, and on what evidence?','Are releases tested in a production-like environment?'],
+  treat:['Quick win: require a back-out plan for every high-risk change','Classify changes by risk and pre-approve the routine ones','Link changes to configuration records to see impact','Review failed changes monthly with service owners']},
+ {sec:'Information Technology',t:"The business says IT doesn't deliver value",cues:['cost pressure','no shared measures','unclear priorities'],concepts:['e:Desired Outcome','e:Service Portfolio','e:Service Level Agreement'],areas:[710,750,410,220],
+  probe:['Which business outcomes does each major service support?','What measures does the business actually look at?','How are new investments prioritized and reviewed?','When did IT last review services with business owners?'],
+  treat:['Quick win: map the top ten services to the outcomes they enable','Agree three value measures per service with business owners','Run a quarterly service review instead of ticket reports','Use the portfolio to retire low-value services']},
+ {sec:'Information Technology',t:"We don't know what services we offer",cues:['no catalog','shadow IT','unclear ownership'],concepts:['e:Service Catalog','e:Service Portfolio','e:Service Offering','e:Service Owner'],areas:[220,120,230,250],
+  probe:['Can anyone list the services IT provides, with owners?','How do users find out what they can request?','Which services are being retired or planned?'],
+  treat:['Quick win: list the twenty most-used services with a named owner each','Publish a first catalog in the service portal','Add request options and targets to each catalog entry','Review the portfolio twice a year']},
+ {sec:'Customer Service',t:'Customer satisfaction scores are dropping',cues:['falling CSAT','complaints','churn risk'],concepts:['t:customer satisfaction','e:Service Experience','e:Touchpoint'],areas:[950,930,140,310],
+  probe:['Which touchpoints get the lowest scores?','What do customers say in their own words?','How quickly is feedback acted on and closed?','Are front-line staff measured on speed or on resolution?'],
+  treat:['Quick win: call back a sample of low scorers this week','Map the journey and mark the pain points','Close the loop on every complaint within an agreed time','Balance speed measures with resolution and effort']},
+ {sec:'Customer Service',t:'Customers get bounced between teams',cues:['transfers','repeat explanations','no ownership'],concepts:['e:Service Episode','e:Touchpoint','e:Service Channel'],areas:[930,920,530,130],
+  probe:['How many hand-offs does a typical case have?','Does the customer have to repeat their story?','Who owns a case end to end?'],
+  treat:['Quick win: give every case a single named owner','Share case history across channels','Redesign the top three journeys to cut hand-offs','Measure customer effort, not just handle time']},
+ {sec:'Human Resources',t:'Onboarding new employees is slow and inconsistent',cues:['day-one gaps','missing equipment','manual steps'],concepts:['e:Journey Phase','e:Service Request','e:Service Episode'],areas:[920,930,250,330],
+  probe:['What must be ready on day one, and how often is it?','How many teams take part, and who coordinates them?','Which steps are still on paper or email?'],
+  treat:['Quick win: a day-one checklist owned by one coordinator','Bundle onboarding into a single catalog request','Track time-to-productive for new starters','Ask new starters for feedback at 30 days']},
+ {sec:'Human Resources',t:"Employees can't get answers to HR questions",cues:['email overload','policy confusion','slow replies'],concepts:['e:Service Portal','t:knowledge management','e:Service Support'],areas:[510,250,930],
+  probe:['What are the twenty questions HR answers most?','Where do employees look first for answers?','How are HR queries tracked and timed today?'],
+  treat:['Quick win: publish answers to the top twenty questions','Offer one front door for HR questions','Track and report response times','Review answers when policies change']}];
+const HC={sym:null,text:'',step:0,notes:{}};
+const keyExists=k=>{const{k:t,n}=exParse(k);return t==='e'?!!ONT.entities.find(e=>e.name===n):t==='t'?termIdx.has(n.toLowerCase()):true};
+const areaByCode=c=>areas.find(a=>a.code==c||a.id==='USM'+c);
+let RECENT=[];let SAVED=[];try{SAVED=JSON.parse(localStorage.getItem('usmbok-brain-saved-v1')||'[]')}catch(e){}
+const saveSaved=()=>{try{localStorage.setItem('usmbok-brain-saved-v1',JSON.stringify(SAVED))}catch(e){}};
+function secLabelC(){return lens>=0?SECTORS[lens].c:'Service Consumer'}
+function homeSector(){return lens>=0?SECTORS[lens].name:'Information Technology'}
+function matchSymptoms(q){const w=q.toLowerCase().split(/[^a-z]+/).filter(x=>x.length>3);if(!w.length)return[];return SYMPTOMS.map(sy=>({sy,sc:w.filter(x=>(sy.t+' '+sy.cues.join(' ')).toLowerCase().includes(x.slice(0,6))).length})).filter(x=>x.sc).sort((a,b)=>b.sc-a.sc).map(x=>x.sy)}
+function renderHome(){
+ const pri=SECTORS.filter(x=>x.prio).sort((a,b)=>a.prio-b.prio);
+ $('#hSec').innerHTML=`<span class="faint" style="font-size:12px">Client sector</span>${pri.map(S=>`<button class="chip ${lens===S.i?'on':''}" data-hsec="${S.i}">${esc(S.name)}</button>`).join('')}<button class="chip ${lens<0?'on':''}" data-hsec="-1">Universal</button><span class="faint" style="font-size:12px">or pick any sector from the Lens menu</span>`;
+ const sec=lens>=0?SECTORS[lens].name:null;const list=SYMPTOMS.filter(x=>!sec||x.sec===sec);
+ $('#hSym').innerHTML=(list.length?list:SYMPTOMS).slice(0,6).map(x=>`<button class="chip sym" data-hsym="${SYMPTOMS.indexOf(x)}">“${esc(x.t)}”</button>`).join('');
+ renderConsult();
+ const tiles=[['Understand a concept','Plain-language pages with definitions, practice and policy starters.','focus'],['Find good practice','Browse the 54 knowledge areas and their best practice statements.','brain'],['See how concepts connect','The Concept Explorer shows any concept and its satellites.','explore'],['Glossary','5,000+ terms, with sector names when a lens is on.','glossary']];
+ $('#hGrid').innerHTML=`<div class="htiles">${tiles.map(t=>`<button class="htile" data-htile="${t[2]}"><b>${t[0]}</b><span class="muted">${t[1]}</span></button>`).join('')}</div>
+  <div class="hcols"><div class="panel"><div class="ph"><h3>Saved</h3><span class="meta">${SAVED.length}</span></div>${SAVED.length?`<div class="list">${SAVED.map(k=>`<button class="row" data-cpage="${esc(k)}"><span class="grow ellip">${esc(exInfo(k).name)}</span><span class="faint" style="font-size:11.5px">${esc(exInfo(k).kind.split(' · ')[0])}</span></button>`).join('')}</div>`:'<p class="faint" style="margin:0">Star a concept page to keep it here.</p>'}</div>
+  <div class="panel"><div class="ph"><h3>Recently viewed</h3></div>${RECENT.length?`<div class="list">${RECENT.slice(0,6).map(k=>`<button class="row" data-cpage="${esc(k)}"><span class="grow ellip">${esc(exInfo(k).name)}</span></button>`).join('')}</div>`:'<p class="faint" style="margin:0">Pages you open appear here.</p>'}</div></div>`}
+function hSearch(){const q=$('#hq').value.trim();const R=$('#hRes');if(!q){R.hidden=true;return}const ql=q.toLowerCase();
+ const syms=matchSymptoms(q).slice(0,3);
+ const ents=ONT.entities.filter(e=>e.name.toLowerCase().includes(ql)).slice(0,4).map(e=>'e:'+e.name);
+ const terms=TERMS.filter(t=>t.name.toLowerCase().includes(ql)&&!ONT.entities.some(e=>e.name.toLowerCase()===t.name.toLowerCase())).sort((a,b)=>(b.core?1:0)-(a.core?1:0)).slice(0,5).map(t=>'t:'+t.name);
+ const idm=q.toUpperCase().match(/USM\d{3}-\d{4}/);let stm=[];if(idm){for(let i=0;i<st.area.length;i++)if(sid(i)===idm[0]){stm=[i];break}}else if(q.length>4){for(let i=0;i<st.area.length&&stm.length<3;i++){const b=bookFor(i);if(b&&b[1].toLowerCase().includes(ql))stm.push(i)}}
+ const ar=areas.filter(a=>a.name.toLowerCase().includes(ql)||a.id.toLowerCase()===ql).slice(0,3);
+ const g=(t,h)=>h?`<div class="exgrp">${t}</div>${h}`:'';
+ R.innerHTML=g('Start a consultation',syms.map(sy=>`<button class="row" data-hsym="${SYMPTOMS.indexOf(sy)}"><span class="grow ellip">“${esc(sy.t)}”</span><span class="faint" style="font-size:11.5px">${esc(sy.sec)}</span></button>`).join('')||(q.length>12?`<button class="row" data-hfree="1"><span class="grow ellip">Consult on “${esc(q)}”</span></button>`:''))
+  +g('Concepts',[...ents,...terms].map(k=>`<button class="row" data-cpage="${esc(k)}"><span class="grow ellip">${esc(exInfo(k).name)}</span><span class="faint" style="font-size:11.5px">${esc(exInfo(k).kind.split(' · ')[0])}</span></button>`).join(''))
+  +g('Statements',stm.map(i=>`<button class="row" data-open="${i}"><span class="idtag">${sid(i)}</span><span class="grow ellip muted">${esc(stmtText(i))}</span></button>`).join(''))
+  +g('Knowledge areas',ar.map(a=>`<button class="row" data-area="${a.idx}"><span class="mono" style="width:58px">${a.id}</span><span class="grow ellip">${esc(a.name)}</span></button>`).join(''))
+  +`<div class="exgrp">Or</div><button class="row" data-hask="1"><span class="grow">Ask LEO: “${esc(q)}”</span></button>`;R.hidden=false}
+function startConsult(sy,text){HC.sym=sy;HC.text=text||(sy?sy.t:'');HC.step=0;HC.notes={};$('#hRes').hidden=true;renderConsult();setTimeout(()=>{const c=$('#hConsult');if(c)c.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'})},30)}
+function consultModel(){const sy=HC.sym;if(sy)return sy;const q=HC.text.toLowerCase();const ws=q.split(/[^a-z]+/).filter(x=>x.length>3);
+ const concepts=ONT.entities.filter(e=>ws.some(w=>e.name.toLowerCase().includes(w.slice(0,5)))).slice(0,4).map(e=>'e:'+e.name);const ars=areas.filter(a=>ws.some(w=>a.name.toLowerCase().includes(w.slice(0,5)))).slice(0,4).map(a=>a.code);
+ return{sec:homeSector(),t:HC.text,cues:ws.slice(0,4),concepts:concepts.length?concepts:['e:Service','e:Service Experience'],areas:ars.length?ars:[510,310,930],probe:['When did this start, and what changed around then?','Who is most affected, and how do they describe it?','What has already been tried?','How would the client know it is fixed?'],treat:['Agree the outcome the client wants','Pick one quick win to build trust','Plan the next 90 days against the good practice found','Review progress with the client after 30 days']}}
+function renderConsult(){const C=$('#hConsult');if(!C)return;if(!HC.text){C.innerHTML='';return}const m=consultModel();const st0=HC.step;const cl=secLabelC().toLowerCase();
+ const ars=m.areas.map(areaByCode).filter(Boolean);const h=hashStr(m.t);
+ const bar=`<ol class="cont">${CONT.map((c,i)=>`<li class="${i<st0?'done':i===st0?'on':''}"><button data-hstep="${i}"><span class="n">${i+1}</span><b>${c[1]}</b><span class="faint">${c[2]}</span></button></li>`).join('')}</ol>`;
+ let body='';
+ if(st0===0)body=`<h3>What we heard</h3><blockquote class="hquote">“${esc(m.t)}”</blockquote><div class="kvrow"><span class="faint">Sector</span><b>${esc(lens>=0?SECTORS[lens].name:m.sec)}</b><span class="faint">Who is affected</span><b>${esc(plural(secLabelC()))}</b></div><h4>Cues to listen for</h4><div class="chips">${m.cues.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div><p class="muted">Let the client tell the story in full before naming causes. Note their words; they become the measures of success later.</p>`;
+ if(st0===1)body=`<h3>Likely areas involved</h3><p class="muted" style="margin-top:0">Like a differential diagnosis: the concepts and knowledge areas most often behind this situation.</p><div class="dx">${m.concepts.filter(keyExists).map((k,i)=>`<button class="dxrow" data-cpage="${esc(k)}"><span class="grow"><b>${esc(exInfo(k).name)}</b><span class="faint" style="display:block;font-size:12px">${esc((exInfo(k).def||'').slice(0,110))}</span></span><span class="dxbar"><span style="width:${92-i*14}%"></span></span></button>`).join('')}</div><h4>Knowledge areas</h4><div class="chips">${ars.map(a=>`<button class="chip" data-area="${a.idx}">${a.id} ${esc(a.name)}</button>`).join('')}</div>`;
+ if(st0===2)body=`<h3>Probe further</h3><p class="muted" style="margin-top:0">Questions to ask the client. Jot what you hear; nothing is scored.</p><div class="probes">${m.probe.map((q,i)=>`<label class="probe"><span>${esc(q.replace(/users|customers|employees/gi,w=>plural(secLabelC()).toLowerCase()))}</span><input class="inp" data-hnote="${i}" placeholder="What did you hear?" value="${esc(HC.notes[i]||'')}"></label>`).join('')}</div>`;
+ if(st0===3){const stm=[];ars.forEach(a=>{for(let k=0;k<2&&a.stmts.length;k++)stm.push(a.stmts[Math.abs(h>>k*2)%a.stmts.length])});
+  body=`<h3>Good practice that applies</h3><div class="list">${stm.slice(0,6).map(i=>`<button class="row" data-open="${i}"><span class="idtag">${sid(i)}</span><span class="grow muted" style="white-space:normal">${applyLens(stmtText(i))}</span></button>`).join('')}</div><h4>Concept pages with policy starters</h4><div class="chips">${m.concepts.filter(keyExists).map(k=>`<button class="chip" data-cpage="${esc(k)}">${esc(exInfo(k).name)}</button>`).join('')}</div>`}
+ if(st0===4)body=`<h3>Treatment plan</h3><ol class="treat">${m.treat.map((t,i)=>`<li><span class="when">${['This week','30 days','60 days','90 days'][i]||'Later'}</span>${esc(t)}</li>`).join('')}</ol><div class="actions"><button class="btn primary" id="hNote">Copy consult note</button><button class="btn" data-hask="1">Discuss with LEO</button></div>`;
+ C.innerHTML=`<div class="panel hcons"><div class="ph"><div class="grow"><div class="eyebrow">Consultation</div><b>“${esc(m.t)}”</b></div><button class="btn small ghost" id="hClose">Close</button></div>${bar}<div class="hstep">${body}</div><div class="actions" style="justify-content:space-between"><button class="btn" id="hPrev" ${st0===0?'disabled':''}>Back a step</button><button class="btn primary" id="hNext" ${st0===4?'disabled':''}>${st0<4?'Next: '+CONT[st0+1][1]:'Done'}</button></div></div>`;
+ $('#hPrev').onclick=()=>{HC.step=Math.max(0,HC.step-1);renderConsult()};$('#hNext').onclick=()=>{HC.step=Math.min(4,HC.step+1);renderConsult()};$('#hClose').onclick=()=>{HC.text='';HC.sym=null;renderConsult()};
+ C.oninput=e=>{const n=e.target.dataset.hnote;if(n!=null)HC.notes[n]=e.target.value};
+ const hn=$('#hNote');if(hn)hn.onclick=()=>{const txt=`Consult note: ${m.t}\nSector: ${lens>=0?SECTORS[lens].name:m.sec}\n\nListen: ${m.cues.join(', ')}\nAnalyze: ${m.concepts.filter(keyExists).map(k=>exInfo(k).name).join(', ')}; areas ${ars.map(a=>a.id).join(', ')}\nProbe:\n${m.probe.map((q,i)=>'- '+q+(HC.notes[i]?' → '+HC.notes[i]:'')).join('\n')}\nTreat:\n${m.treat.map(t=>'- '+t).join('\n')}\n\nSource: USMBOK Brain`;try{navigator.clipboard.writeText(txt).then(()=>toast('Consult note copied.'),()=>toast('Copy is blocked here; the note is ready in the real build.'))}catch(_){toast('Copy is blocked here.')}}}
+$('#hq').addEventListener('input',hSearch);
+$('#hq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#hGo').click()}if(e.key==='Escape')$('#hRes').hidden=true});
+$('#hGo').onclick=()=>{const q=$('#hq').value.trim();if(!q){$('#hq').focus();return}const sy=matchSymptoms(q)[0];startConsult(sy||null,sy?null:q)};
+$('#v-home').addEventListener('click',e=>{const sy=e.target.closest('[data-hsym]');if(sy){startConsult(SYMPTOMS[+sy.dataset.hsym]);return}
+ if(e.target.closest('[data-hfree]')){startConsult(null,$('#hq').value.trim());return}
+ const sc=e.target.closest('[data-hsec]');if(sc){setLens(+sc.dataset.hsec);return}
+ const stp=e.target.closest('[data-hstep]');if(stp){HC.step=+stp.dataset.hstep;renderConsult();return}
+ if(e.target.closest('[data-hask]')){leoOpen('ask');toast('LEO has the consultation as context (simulated).');return}
+ const t=e.target.closest('[data-htile]');if(t){const v=t.dataset.htile;if(v==='focus'){$('#hq').focus();$('#hq').placeholder='Type a concept, e.g. service catalog';}else go(v)}});
+document.addEventListener('click',e=>{if(!e.target.closest('#hRes,#hq')){const r=$('#hRes');if(r)r.hidden=true}});
+
+/* ============ concept pages: one readable page per concept ============ */
+const CP={key:'e:Service Catalog'};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cpage]');if(!b)return;e.preventDefault();let k=b.dataset.cpage;if(k[0]==='t'){const x=ONT.entities.find(en=>en.name.toLowerCase()===k.slice(2).toLowerCase());if(x)k='e:'+x.name}closeDrawerSoft();
+ if(viewNow==='concept'){if(k!==CP.key){navPush();CP.key=k;renderConcept()}}else{CP.key=k;go('concept')}});
+function renderConcept(){const k=CP.key;const I=exInfo(k);const t=I.term||(termIdx.get(I.name.toLowerCase())!=null?TERMS[termIdx.get(I.name.toLowerCase())]:null);RECENT=[k,...RECENT.filter(x=>x!==k)].slice(0,12);
+ const n=I.name,nl=n.toLowerCase();const C=secLabelC(),Cl=C.toLowerCase();const syn=lens>=0&&t?sectorSynonym(t,lens):null;
+ const ars=t?termAreas(t).filter(Boolean):[];const h=hashStr(n);const stm=[];ars.forEach(a=>{for(let j=0;j<2&&a.stmts.length;j++)stm.push(a.stmts[Math.abs(h>>j*3)%a.stmts.length])});
+ const syms=SYMPTOMS.filter(s=>s.concepts.includes(k)||s.concepts.includes('t:'+nl));
+ const sats=exSatellites(k).sats.filter(o=>o.type!=='hop'&&(o.key[0]==='e'||o.key[0]==='t')).slice(0,8);
+ const saved=SAVED.includes(k);const shown=syn||n;
+ const policy=`Policy: ${shown}\n\nPurpose\nTo make sure the ${shown} is defined, owned and kept up to date so ${plural(Cl)} get consistent, reliable service.\n\nScope\nAll services and teams that create, use or change the ${shown}.\n\nPrinciples\n1. A named owner is accountable for the ${shown}.\n2. It is documented, published and easy for ${plural(Cl)} to find.\n3. It is reviewed at least once a year and after any major change.\n4. Its performance is measured and reported to stakeholders.\n\nRoles\nService owner: accountable. Service manager: maintains it. Governance board: approves changes.\n\nReview\nThis policy is reviewed annually.`;
+ const insp=[`Is there a named owner for the ${shown}?`,`Is it documented and published where ${plural(Cl)} can find it?`,`When was it last reviewed, and what changed?`,`Which measures show it is working?`,`How do ${plural(Cl)} give feedback on it, and what happens to that feedback?`];
+ $('#cpage').innerHTML=`<nav class="crumbs"><button class="linkbtn" data-go="home">Home</button><span class="faint"> › </span>${esc(I.kind.split(' · ')[0])}<span class="faint"> › </span><b>${esc(n)}</b></nav>
+ <header class="cphead"><div class="grow"><div class="eyebrow">${esc(I.kind)}${t&&t.core?' · Core term':''}</div><h1>${esc(n)}</h1>${syn?`<div class="chip on">In ${esc(SECTORS[lens].name)}: ${esc(syn)}</div>`:''}</div>
+  <div class="cpacts"><button class="btn small ${saved?'primary':''}" id="cpSave" aria-pressed="${saved}">${saved?'★ Saved':'☆ Save'}</button><button class="btn small" data-explore="${esc(k)}">See connections</button><button class="btn small" id="cpAsk">Ask LEO</button></div></header>
+ <p class="cplead">${esc(I.def||'No definition yet.')}</p>
+ <div class="cpgrid"><div class="cpmain">
+  <section><h2>Why it matters</h2><p>${syms.length?`Consultants reach for this when a client says ${syms.slice(0,2).map(s=>`“${esc(s.t.toLowerCase())}”`).join(' or ')}. `:''}Getting the ${esc(shown)} right gives ${esc(plural(Cl))} a clear, dependable experience and gives the provider a basis for measuring and improving it.</p></section>
+  <section><h2>Good practice <span class="faint" style="font-weight:400;font-size:13px">${stm.length} statements</span></h2>${stm.length?`<div class="list">${stm.slice(0,6).map(i=>`<button class="row" data-open="${i}"><span class="idtag">${sid(i)}</span><span class="grow" style="white-space:normal">${applyLens(stmtText(i))}</span></button>`).join('')}</div>`:'<p class="faint">No statements linked yet.</p>'}</section>
+  <section><h2>How to inspect it</h2><ol class="insp">${insp.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></section>
+  <section><div class="ph" style="margin:0"><h2 class="grow">Policy starter</h2><button class="btn small" id="cpCopy">Copy</button></div><pre class="policy">${esc(policy)}</pre></section>
+ </div><aside class="cpside">
+  ${sats.length?`<div class="panel"><h4>Related concepts</h4><div class="list">${sats.map(o=>`<button class="row" data-cpage="${esc(o.key)}"><span class="grow ellip">${esc(o.name)}</span><span class="faint" style="font-size:11.5px">${esc(o.rel)}</span></button>`).join('')}</div><button class="btn small ghost" data-explore="${esc(k)}" style="margin-top:6px">Open as honeycomb</button></div>`:''}
+  ${ars.length?`<div class="panel"><h4>Knowledge areas</h4><div class="chips">${ars.map(a=>`<button class="chip" data-area="${a.idx}">${a.id} ${esc(a.name)}</button>`).join('')}</div></div>`:''}
+  ${syms.length?`<div class="panel"><h4>Presenting situations</h4><div class="list">${syms.map(s=>`<button class="row" data-cons="${SYMPTOMS.indexOf(s)}"><span class="grow" style="white-space:normal">“${esc(s.t)}”</span></button>`).join('')}</div></div>`:''}
+  <div class="panel"><h4>Also see</h4><div class="chips">${t?`<button class="chip" data-term="${termIdx.get(t.name.toLowerCase())}">Glossary entry</button>`:''}<button class="chip" data-omap="${lens>=0?'s:'+lens:'uni'}">Ontology maps</button></div></div>
+ </aside></div>`;
+ $('#cpSave').onclick=()=>{if(SAVED.includes(k))SAVED=SAVED.filter(x=>x!==k);else SAVED.unshift(k);saveSaved();renderConcept();toast(SAVED.includes(k)?`Saved ${n}.`:`Removed ${n} from saved.`)};
+ $('#cpAsk').onclick=()=>{leoOpen('ask');toast(`LEO is focused on ${n}.`)};
+ $('#cpCopy').onclick=()=>{try{navigator.clipboard.writeText(policy).then(()=>toast('Policy starter copied.'),()=>toast('Copy is blocked here.'))}catch(_){toast('Copy is blocked here.')}};
+ $('#v-concept').scrollTop=0}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cons]');if(!b)return;e.preventDefault();go('home');startConsult(SYMPTOMS[+b.dataset.cons])});
+
 /* ============ init ============ */
 readColors();buildGlossary();buildAreaConcepts();seedSources();
 renderSkills();renderRoutines();renderCal();renderInbox();renderActivity();renderLegend();renderDomList();syncBrainControls();setTime(NOW);refreshCC();
-applyRole();capStyle();loadLayoutPrefs();const startV=location.hash.slice(1);go(VIEWS.includes(startV)?startV:'command');
+applyRole();capStyle();loadLayoutPrefs();const startV=location.hash.slice(1);go(VIEWS.includes(startV)&&startV!=='concept'?startV:'home');
 fetch('book.json').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;BOOK=j;buildGlossary();buildAreaConcepts();sources.forEach((s,k)=>{if(s.cands.length&&s.status!=='reviewed')s.cands=mkCands(s,s.n,900+k)});refreshCC();if(viewNow==='glossary')renderGlossary();if(viewNow==='research')renderResearch()}).catch(()=>{});
 document.fonts&&document.fonts.ready.then(()=>{drawBrain();drawPulse()});
 
