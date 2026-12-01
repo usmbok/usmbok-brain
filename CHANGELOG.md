@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.95.020 (Dec 1, 2026)
+- Cleaner welcome page: the four large cards (Understand a concept, Find good practice, See how concepts connect, Lexicon) moved into a themed Explore dropdown at the top of Home.
+- More space between the LEO mode icons and the mode description.
+
 ## v0.95.019 (Nov 30, 2026)
 - What's new moved off Home into a bell dropdown in the top bar, with an unread count, dismiss, All updates and release notes, and Manage for admins.
 - The Solution phase is now Solve (Listen, Analyze, Probe, Solve, Treat) in LEO and in the Service Doctor skill (v1.0.1).

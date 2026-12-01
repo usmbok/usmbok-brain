@@ -763,7 +763,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
 .lmb:hover{color:var(--fg);border-color:var(--accent)}.lmb .lmi{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent)}
 .lmb[aria-checked="true"]{border-color:var(--accent);color:var(--fg);font-weight:700;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}.lmb[aria-checked="true"] .lmi{background:var(--accent);color:var(--accent-fg)}
 .lmarrow{color:var(--faint);font-size:13px}
-.lmdesc{margin:8px auto 0;max-width:520px;text-align:center;font-size:13px;color:var(--muted)}
+.lmdesc{margin:16px auto 0;max-width:520px;text-align:center;font-size:13px;color:var(--muted)}
 .lmpick.sm{justify-content:flex-start;gap:2px}.lmpick.sm .lmb{flex-direction:row;min-width:0;padding:3px 8px 3px 4px;border-radius:99px;font-size:12px;gap:5px}.lmpick.sm .lmi{width:22px;height:22px}.lmpick.sm .lmarrow{display:none}.hlog{white-space:nowrap}
 .lcmodes{margin-top:18px}
 .lcsteps button{display:inline-flex;align-items:center;gap:5px}
@@ -773,6 +773,8 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
 .annn{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--accent);color:var(--accent-fg);font-size:10.5px;font-weight:700;display:grid;place-items:center;line-height:1}
 .annpop{position:fixed;top:56px;right:16px;z-index:120;width:min(420px,calc(100vw - 24px));max-height:min(620px,calc(100vh - 80px));overflow:auto;background:var(--surface);border:1px solid var(--line-2);border-radius:14px;box-shadow:var(--shadow);padding:14px}
 .annpop[hidden]{display:none}@media (max-width:420px){.annbell{right:calc(max(16px,env(safe-area-inset-right,0px)) + 84px)}}.annfoot{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.popm .pmrich{display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:normal;max-width:340px;padding:8px 12px}.popm .pmrich .pmt{font-weight:600}.popm .pmrich .faint{font-size:12px;line-height:1.35}
+.hexp{margin-right:2px}
 </style>
 
 <div class="backdrop" aria-hidden="true"><img class="pz pz-light" src="puzzle-light.png" alt=""><img class="pz pz-dark" src="puzzle-dark.png" alt=""><canvas id="amb"></canvas></div>
@@ -811,7 +813,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
     <span class="demochip" id="demoChip" hidden title="You are viewing the shared demo at Level 1">Demo · Level 1</span>
     <button class="iconbtn annbell" id="annBell" aria-haspopup="dialog" aria-expanded="false" aria-controls="annPop" title="What's new" aria-label="What's new"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="annn" id="annN" hidden></span></button>
     <div class="annpop" id="annPop" role="dialog" aria-label="What's new" hidden></div>
-    <span class="appver" id="appVer" title="Prototype version">v0.95.019</span>
+    <span class="appver" id="appVer" title="Prototype version">v0.95.020</span>
   </header>
 
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle"><div class="gatecard" id="gateCard"><p class="faint" style="margin:0">Checking access…</p></div></div>
@@ -1014,7 +1016,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
     <section class="view pad" id="v-home" hidden>
       <div class="home">
         <div class="hhero">
-          <div class="hhd"><div class="eyebrow" id="hEyebrow">Consult</div><span class="grow"></span><span id="hVer" class="hver"></span></div>
+          <div class="hhd"><div class="eyebrow" id="hEyebrow">Consult</div><span class="grow"></span><button class="hlog hexp" id="hExplore" aria-haspopup="true" aria-expanded="false" title="Concept pages, good practice, the Concept Explorer and the Lexicon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg> Explore ▾</button><span id="hVer" class="hver"></span></div>
           <h1 id="homeHi">Hi there, I'm LEO, how can I help you today?</h1>
           <p class="muted">Describe the situation in your client's words, or search for a concept, practice or statement ID.</p>
           <div class="hsearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hq" placeholder="e.g. Our service desk is overwhelmed, or service catalog, or USM540-0012" aria-label="What brings you in today?" autocomplete="off"><button class="btn primary" id="hGo">Start consultation</button></div>
@@ -2672,6 +2674,7 @@ const saveSaved=()=>{try{localStorage.setItem('usmbok-brain-saved-v1',JSON.strin
 function secLabelC(){return lens>=0?SECTORS[lens].c:'Service Consumer'}
 function homeSector(){return lens>=0?SECTORS[lens].name:'Information Technology'}
 function matchSymptoms(q){const w=q.toLowerCase().split(/[^a-z]+/).filter(x=>x.length>3);if(!w.length)return[];return SYMPTOMS.map(sy=>({sy,sc:w.filter(x=>(sy.t+' '+sy.cues.join(' ')).toLowerCase().includes(x.slice(0,6))).length})).filter(x=>x.sc).sort((a,b)=>b.sc-a.sc).map(x=>x.sy)}
+let HTILES=[];
 function renderHome(){const P=PERSP[LPERSP];$('#hPerspBox').innerHTML=modePicker('hLM');$('#hEyebrow').textContent='Consult · '+LMODES[LMODE].n;$('#hGo').textContent=LMODES[LMODE].btn;$('#hq').placeholder=P.ph;$('#hq').setAttribute('aria-label',LMODES[LMODE].ask);
  const pri=SECTORS.filter(x=>x.prio).sort((a,b)=>a.prio-b.prio);
  $('#hSec').innerHTML=`<span class="faint" style="font-size:12px">Client sector</span>${pri.map(S=>`<button class="chip ${lens===S.i?'on':''}" data-hsec="${S.i}">${esc(S.name)}</button>`).join('')}<button class="chip ${lens<0?'on':''}" data-hsec="-1">Universal</button><button class="chip hlens${lens>=0&&!SECTORS[lens].prio?' on':''}" id="hLens" aria-haspopup="true" title="Choose any sector as the lens">${lens>=0&&!SECTORS[lens].prio?esc(SECTORS[lens].name):'All sectors'} ▾</button>`;
@@ -2680,7 +2683,7 @@ function renderHome(){const P=PERSP[LPERSP];$('#hPerspBox').innerHTML=modePicker
  $('#hSym').innerHTML=(list.length?list:SYMPTOMS).slice(0,6).map(x=>`<button class="chip sym" data-hsym="${SYMPTOMS.indexOf(x)}">“${esc(x.t)}”</button>`).join('');
  renderConsult();
  const tiles=[['Understand a concept','Plain-language pages with definitions, practice and policy starters.','focus'],['Find good practice','Browse the 54 knowledge areas and their best practice statements.','brain'],['See how concepts connect','The Concept Explorer shows any concept and its satellites.','explore'],['Lexicon','5,000+ terms, with sector names when a lens is on.','glossary']];
- $('#hGrid').innerHTML=`<div class="htiles">${tiles.map(t=>`<button class="htile" data-htile="${t[2]}"><b>${t[0]}</b><span class="muted">${t[1]}</span></button>`).join('')}</div>
+ HTILES=tiles;$('#hGrid').innerHTML=`
   <div class="hcols"><div class="panel"><div class="ph"><h3>Saved</h3><span class="meta">${SAVED.length}</span></div>${SAVED.length?`<div class="list">${SAVED.map(k=>`<button class="row" data-cpage="${esc(k)}"><span class="grow ellip">${esc(exInfo(k).name)}</span><span class="faint" style="font-size:11.5px">${esc(exInfo(k).kind.split(' · ')[0])}</span></button>`).join('')}</div>`:'<p class="faint" style="margin:0">Star a concept page to keep it here.</p>'}</div>
   <div class="panel"><div class="ph"><h3>Recently viewed</h3></div>${RECENT.length?`<div class="list">${RECENT.slice(0,6).map(k=>`<button class="row" data-cpage="${esc(k)}"><span class="grow ellip">${esc(exInfo(k).name)}</span></button>`).join('')}</div>`:'<p class="faint" style="margin:0">Pages you open appear here.</p>'}</div></div>`}
 function hSearch(){const q=$('#hq').value.trim();const R=$('#hRes');if(!q){R.hidden=true;return}const ql=q.toLowerCase();
@@ -2724,6 +2727,7 @@ $('#v-home').addEventListener('click',e=>{const sy=e.target.closest('[data-hsym]
  if(e.target.closest('#hLogAdm')){admPane='news';go('admin');return}
  const stp=e.target.closest('[data-hstep]');if(stp){HC.step=+stp.dataset.hstep;renderConsult();return}
  if(e.target.closest('[data-hask]')){const q=$('#hq').value.trim();$('#hRes').hidden=true;if(q){lcStart(q,null,'ask');$('#hq').value=''}else{lcNewChat();go('leo')}return}
+ const hx=e.target.closest('#hExplore');if(hx){hx.setAttribute('aria-expanded','true');popMenu(hx,()=>HTILES.map(t=>`<button data-pm="${t[2]}" class="pmrich"><span class="pmt">${esc(t[0])}</span><span class="faint">${esc(t[1])}</span></button>`).join(''),v=>{hx.setAttribute('aria-expanded','false');if(v==='focus'){$('#hq').focus();$('#hq').placeholder='Type a concept, e.g. service catalog'}else go(v);return false});return}
  const t=e.target.closest('[data-htile]');if(t){const v=t.dataset.htile;if(v==='focus'){$('#hq').focus();$('#hq').placeholder='Type a concept, e.g. service catalog';}else go(v)}});
 document.addEventListener('click',e=>{if(!e.target.closest('#hRes,#hq')){const r=$('#hRes');if(r)r.hidden=true}});
 
@@ -3213,7 +3217,7 @@ const LX_TYPES={Concept:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 1
 const typeIco=(c,s=14)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LX_TYPES[c]||LX_TYPES.Concept}</svg>`;
 function setMeta(i,patch){const t=TERMS[i];const k=t.name.toLowerCase();if(!LEX.meta)LEX.meta={};const m=Object.assign({},LEX.meta[k]||{},patch);LEX.meta[k]=m;if(m.cat)t.cat=m.cat;t.tags=m.tags||t.tags||[];if(t.user){const u=LEX.terms.find(x=>x.name.toLowerCase()===k);if(u&&m.cat)u.cat=m.cat}lexSave()}
 /* themed popup menu (no native selects) */
-let POPM=null;function closePop(){if(POPM){POPM.remove();POPM=null;document.removeEventListener('pointerdown',popOut,true)}}
+let POPM=null;function closePop(){const hx=document.getElementById('hExplore');if(hx)hx.setAttribute('aria-expanded','false');if(POPM){POPM.remove();POPM=null;document.removeEventListener('pointerdown',popOut,true)}}
 function popOut(e){if(POPM&&!POPM.contains(e.target)&&!e.target.closest('[aria-haspopup]'))closePop()}
 function popMenu(anchor,render,onPick,input){closePop();const m=document.createElement('div');m.className='popm';m.setAttribute('role','menu');document.body.appendChild(m);POPM=m;
  const draw=()=>{if(!anchor.isConnected&&anchor.id)anchor=document.getElementById(anchor.id)||anchor;m.innerHTML=render()+(input?`<div class="popin"><input class="inp" placeholder="${input.ph}" aria-label="${input.ph}"></div>`:'');const r=anchor.getBoundingClientRect();const h=m.offsetHeight,w=m.offsetWidth;let top=r.bottom+4;if(top+h>innerHeight-8)top=Math.max(8,r.top-h-4);m.style.top=top+'px';m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';
@@ -3289,6 +3293,7 @@ const CHANGELOG=[
   ['improvement','Home','LEO now greets you by name on the Home page.','all'],
   ['feature','Home','What’s new: announcements about updates, new features and news.','all'],
   ['improvement','Navigation','Pages now fade in gently. Admins can adjust the effect and its speed.','all']]},
+ {v:'0.95.020',d:'Dec 1, 2026',items:[['improvement','Home','Cleaner welcome page: the four large cards moved into an Explore dropdown at the top of Home, and there is more space under the LEO mode icons.','all']]},
  {v:'0.95.019',d:'Nov 30, 2026',items:[['improvement','LEO','The Solution phase is now Solve, so every phase is an action: Listen, Analyze, Probe, Solve, Treat.','all'],['improvement','Home','What’s new moved from the Home page into a bell in the top bar, with an unread count. Home is cleaner.','all']]},
  {v:'0.95.018',d:'Nov 30, 2026',items:[['feature','Skills','Service Doctor is in the Skills catalog: the doctor consulting method (listen, analyze, probe, solution, treat) packaged to work in LEO, Claude or any AI assistant.','all']]},
  {v:'0.95.017',d:'Nov 30, 2026',items:[['feature','LEO','Pick LEO’s mode with icons: Listen, Analyze, Probe, Solution or Treat. It’s on Home under the prompt, in the LEO window and on the LEO page, and the conversation starts at the phase you pick.','all']]},
@@ -3308,7 +3313,7 @@ const CHANGELOG=[
  {v:'0.95.002',d:'Nov 29, 2026',items:[['feature','Concept Explorer','Search a concept and explore its satellites in a honeycomb.','all']]},
  {v:'0.95.001',d:'Nov 29, 2026',items:[['feature','Sectors','Industry sectors and subsectors, each with ontology maps at levels 0 to 3.','all'],['feature','Store','Sector packs you can buy (test mode).','all'],['feature','Admin','View as any tier, and set which tier unlocks each capability.','staff'],['improvement','Navigation','A Back button across the app.','all']]}];
 CHANGELOG.sort((a,b)=>b.v.localeCompare(a.v,undefined,{numeric:true}));CHANGELOG.forEach(r=>r.items=r.items.map((x,n)=>({id:r.v+'.'+n,t:x[0],area:x[1],text:x[2],aud:x[3]})));
-const APP_VER='0.95.019';
+const APP_VER='0.95.020';
 const ANN_SEED=[{id:'a4',title:'Meet the Lexicon',type:'feature',ver:'0.95.007',date:'Nov 30, 2026',pin:true,aud:0,live:true,src:['0.95.007.0','0.95.007.1'],body:'The Glossary is now the Lexicon. It opens on a mind map, so you can see broader, narrower and related terms at a glance. Click any term to move to it, or switch to the list to search.'},
  {id:'a3',title:'Resizable LEO window',type:'improvement',ver:'0.95.006',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.006.0'],body:'Drag any edge or corner of the LEO window to make it the size you want. It remembers your choice.'},
  {id:'a2',title:'Start a consultation with LEO',type:'feature',ver:'0.95.003',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.003.0'],body:'Tell LEO what brings you in today. It walks you through listen, analyze, probe, solve and treat, and ends with a consult note you can copy.'},
