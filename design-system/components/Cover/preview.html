@@ -1,0 +1,29 @@
+<!-- @dsCard height=320 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>body{margin:0;background:var(--bg);font-family:var(--font-sans)}
+.c{position:relative;width:960px;height:320px;overflow:hidden;background:var(--bg)}
+svg{position:absolute;left:480px;top:0}
+.navy{fill:var(--brand-navy)}.acc{fill:var(--accent)}.bok{fill:var(--bok)}.glow{fill:var(--glow)}.sur{fill:var(--surface)}.teal{fill:var(--brand-teal)}
+.t{position:absolute;left:40px;bottom:34px;max-width:440px}
+.n{font-weight:800;font-size:104px;line-height:.95;letter-spacing:-.04em;color:var(--ink);margin:0}
+.n span{color:var(--bok)}
+.s{margin:12px 0 0;font-size:14px;color:var(--ink-muted)}</style>
+<div class="c">
+<svg width="480" height="320" viewBox="0 0 480 320">
+<!-- blocks: brand-navy slab 200x320, accent 140x140, bok 140x96, brand-teal 112x84, surface relief
+     arrangement: one tall slab bleeding off the top with satellites to its left
+     pattern: flat-top hexes, the literal motif of the USMBOK domain map ("hexes are flat-top")
+     scales: radius-lg 14 on satellites, hex radius 22 at space-4 pitch -->
+<rect class="navy" x="280" y="-14" width="200" height="348"/>
+<rect class="acc" x="120" y="34" width="140" height="140" rx="14"/>
+<rect class="bok" x="120" y="190" width="140" height="96" rx="14"/>
+<rect class="teal" x="16" y="190" width="88" height="96" rx="14"/>
+<rect class="sur" x="16" y="34" width="88" height="140" rx="14"/>
+<g id="hx"></g>
+</svg>
+<div class="t"><p class="n">USM<span>BOK</span><br>Brain</p><p class="s">The second brain for the Universal Service Management Body of Knowledge.</p></div>
+</div>
+<script>(function(){const g=document.getElementById('hx');const P=(x,y,r)=>Array.from({length:6},(_,k)=>{const a=k*Math.PI/3;return(x+Math.cos(a)*r).toFixed(1)+','+(y+Math.sin(a)*r).toFixed(1)}).join(' ');
+const hs=22,cx=380,cy=150;let h='';const cls=['glow','bok','acc','glow','bok','acc'];
+for(let k=0;k<6;k++){const a=(-90+60*k)*Math.PI/180;h+=`<polygon class="${cls[k]}" points="${P(cx+Math.cos(a)*Math.sqrt(3)*hs,cy+Math.sin(a)*Math.sqrt(3)*hs,hs*.9)}"/>`}
+h+=`<polygon class="bok" points="${P(cx,cy,hs*.9)}"/>`;g.innerHTML=h})()</script>

@@ -1,0 +1,128 @@
+[
+ {
+  "code": "USM1XX",
+  "name": "Service Consumer Management",
+  "short": "Consumer",
+  "orientation": "out",
+  "areas": [
+   "USM110",
+   "USM120",
+   "USM130",
+   "USM140",
+   "USM150",
+   "USM160"
+  ]
+ },
+ {
+  "code": "USM2XX",
+  "name": "Service Strategy Management",
+  "short": "Strategy",
+  "orientation": "out",
+  "areas": [
+   "USM210",
+   "USM220",
+   "USM230",
+   "USM240",
+   "USM250",
+   "USM260"
+  ]
+ },
+ {
+  "code": "USM3XX",
+  "name": "Service Performance Management",
+  "short": "Performance",
+  "orientation": "out",
+  "areas": [
+   "USM310",
+   "USM320",
+   "USM330",
+   "USM340",
+   "USM350",
+   "USM360"
+  ]
+ },
+ {
+  "code": "USM4XX",
+  "name": "Service Delivery Management",
+  "short": "Delivery",
+  "orientation": "in",
+  "areas": [
+   "USM410",
+   "USM420",
+   "USM430",
+   "USM440",
+   "USM450",
+   "USM460"
+  ]
+ },
+ {
+  "code": "USM5XX",
+  "name": "Service Operations Management",
+  "short": "Operations",
+  "orientation": "in",
+  "areas": [
+   "USM510",
+   "USM520",
+   "USM530",
+   "USM540",
+   "USM550",
+   "USM560"
+  ]
+ },
+ {
+  "code": "USM6XX",
+  "name": "Service Infrastructure Management",
+  "short": "Infrastructure",
+  "orientation": "in",
+  "areas": [
+   "USM610",
+   "USM620",
+   "USM630",
+   "USM640",
+   "USM650",
+   "USM660"
+  ]
+ },
+ {
+  "code": "USM7XX",
+  "name": "Service Value Management",
+  "short": "Value",
+  "orientation": "out",
+  "areas": [
+   "USM710",
+   "USM720",
+   "USM730",
+   "USM740",
+   "USM750",
+   "USM760"
+  ]
+ },
+ {
+  "code": "USM8XX",
+  "name": "Intelligent Automation",
+  "short": "Automation",
+  "orientation": "out",
+  "areas": [
+   "USM810",
+   "USM820",
+   "USM830",
+   "USM840",
+   "USM850",
+   "USM860"
+  ]
+ },
+ {
+  "code": "USM9XX",
+  "name": "Service Experience Management",
+  "short": "Experience",
+  "orientation": "out",
+  "areas": [
+   "USM910",
+   "USM920",
+   "USM930",
+   "USM940",
+   "USM950",
+   "USM960"
+  ]
+ }
+]

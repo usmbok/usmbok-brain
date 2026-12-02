@@ -1,0 +1,591 @@
+[
+ {
+  "name": "Digital front door: patient access study 2026.pdf",
+  "type": "PDF",
+  "sector": 14,
+  "areas": [
+   930,
+   250,
+   140,
+   510
+  ],
+  "status": "mined",
+  "added": "Today 07:02",
+  "via": "Reference-inbox routine",
+  "pages": 42,
+  "n": 9,
+  "cands": [
+   {
+    "text": "All planning artifacts should explicitly reference the consumer scenarios and service models they support to maintain alignment with customer value and context.",
+    "area": 24,
+    "conf": 0.96,
+    "concepts": [
+     4528,
+     3256
+    ],
+    "dup": {
+     "i": 11431,
+     "score": 94
+    },
+    "state": "pending"
+   },
+   {
+    "text": "Service owners should review journey and interaction engineering arrangements at planned intervals and after major change across the full service lifecycle.",
+    "area": 50,
+    "conf": 0.96,
+    "concepts": [
+     3562,
+     1211
+    ],
+    "dup": {
+     "i": 24523,
+     "score": 93
+    },
+    "state": "pending"
+   },
+   {
+    "text": "Patients must be able to see the status of their request at every stage without contacting the care provider.",
+    "area": 10,
+    "conf": 0.7092419810709544,
+    "concepts": [
+     4500,
+     666
+    ],
+    "dup": null,
+    "state": "pending"
+   },
+   {
+    "text": "Service owners should review journey and interaction engineering arrangements at planned intervals and after major change across the full service lifecycle.",
+    "area": 50,
+    "conf": 0.96,
+    "concepts": [
+     2466,
+     4480
+    ],
+    "dup": {
+     "i": 24523,
+     "score": 94
+    },
+    "state": "pending"
+   },
+   {
+    "text": "The service provider should retire journey and interaction engineering practices that no longer create value for the consumer and report the outcome through the governance framework.",
+    "area": 50,
+    "conf": 0.96,
+    "concepts": [
+     1162,
+     2466
+    ],
+    "dup": {
+     "i": 24509,
+     "score": 92
+    },
+    "state": "pending"
+   },
+   {
+    "text": "Every consumer success commitment made to patients must be traceable to a named owner and a review date.",
+    "area": 3,
+    "conf": 0.743949145951774,
+    "concepts": [
+     4891,
+     4890
+    ],
+    "dup": null,
+    "state": "pending"
+   },
+   {
+    "text": "The care provider must define who is accountable when an automated agent makes a service request decision on behalf of patients.",
+    "area": 10,
+    "conf": 0.8099634040426463,
+    "concepts": [
+     4500
+    ],
+    "dup": null,
+    "state": "pending"
+   },
+   {
+    "text": "Patients must be able to see the status of their request at every stage without contacting the care provider.",
+    "area": 3,
+    "conf": 0.8888691200152972,
+    "concepts": [
+     1755,
+     1124
+    ],
+    "dup": null,
+    "state": "pending"
+   },
+   {
+    "text": "Every journey and interaction engineering commitment made to patients must be traceable to a named owner and a review date.",
+    "area": 50,
+    "conf": 0.7121866210759618,
+    "concepts": [
+     2466,
+     1402
+    ],
+    "dup": null,
+    "state": "pending"
+   }
+  ]
+ },
+ {
+  "name": "USMBOK statements master v14.xlsx",
+  "type": "XLSX",
+  "sector": null,
+  "areas": [
+   410,
+   540,
+   550,
+   510
+  ],
+  "status": "transformed",
+  "added": "Today 07:03",
+  "via": "Reference-inbox routine",
+  "rows": 1240,
+  "sheets": [
+   "USM4XX",
+   "USM5XX",
+   "Lookups"
+  ],
+  "n": 0,
+  "cands": []
+ },
+ {
+  "name": "Guide 2027, chapter 7 Experience (draft).docx",
+  "type": "DOCX",
+  "sector": null,
+  "areas": [
+   910,
+   920,
+   930,
+   950
+  ],
+  "status": "mined",
+  "added": "Yesterday",
+  "via": "Added by Ian",
+  "pages": 38,
+  "n": 12,
+  "cands": [
+   {
+    "text": "Measures of experience measurement and insight should combine operational data with sentiment expressed by service consumers.",
+    "area": 52,
+    "conf": 0.8073007853375748,
+    "concepts": [
+     1777,
+     4397
+    ],
+    "dup": null,
+    "state": "pending"
+   },
+   {
+    "text": "Every experience design and blueprinting commitment made to service consumers must be traceable to a named owner and a review date.",
+    "area": 49,
+    "conf": 0.7645918043516576,
+    "concepts": [
+     4397,
+     4480
+    ],
+    "dup": null,
+    "state": "pending"
+   },
+   {
+    "text": "Measures of journey and interaction engineering should combine operational data with sentiment expressed by service consumers.",
+    "area": 50,
+    "conf": 0.7542386057064868,
+    "concepts": [
+     1162,
+     1402
+    ],
+    "dup": null,
+    "state": "pending"
+   },
+   {
+    "text": "The service provider must record where experience design and blueprinting practice differs between subsectors and why.",
+    "area": 49,
+    "conf": 0.6566804475989193,
+    "concepts": [
+     1587,
+     1585
+    ],
+    "dup": null,
+    "state": "pending"
+   },
+   {
+    "text": "Each service team should define and maintain a documented approach to experience measurement and insight and report the outcome through the governance framework.",
+    "area": 52,
+    "conf": 0.96,
+    "concepts": [
+     4397,
+     4480
+    ],
+    "dup": {
+     "i": 25287,
+     "score": 95
+    },
+    "state": "pending"
+   },
+   {
+    "text": "The service provider should publish the experience measurement and insight options available to service consumers in plain language, before the first encounter.",
+    "area": 52,
+    "conf": 0.9382933945883997,
+    "concepts": [
+     1777,
+     648
+    ],
+    "dup": null,
+    "state": "pending"
+   },
+   {
+    "text": "Every experience design and blueprinting commitment made to service consumers must be traceable to a named owner and a review date.",
+    "area": 49,
+    "conf": 0.7337659294879996,
+    "concepts": [
+     4480,
+     1585
+    ],
+    "dup": null,
+    "state": "pending"
+   },
+   {
+    "text": "Every experience measurement and insight commitment made to service consumers must be traceable to a named owner and a review date.",
+    "area": 52,
+    "conf": 0.8706158434646204,
+    "concepts": [
+     4480,
+     1399
+    ],
+    "dup": null,
+    "state": "pending"
+   },
+   {
+    "text": "The service provider must record where experience strategy and architecture practice differs between subsectors and why.",
+    "area": 48,
+    "conf": 0.8503509464324452,
+    "concepts": [
+     2017,
+     1389
+    ],
+    "dup": null,
+    "state": "pending"
+   },
+   {
+    "text": "Measures of journey and interaction engineering should combine operational data with sentiment expressed by service consumers.",
+    "area": 50,
+    "conf": 0.9048228563065641,
+    "concepts": [
+     1402
+    ],
+    "dup": null,
+    "state": "pending"
+   },
+   {
+    "text": "Measures of experience strategy and architecture should combine operational data with sentiment expressed by service consumers.",
+    "area": 48,
+    "conf": 0.7770228185248561,
+    "concepts": [
+     4335,
+     1816
+    ],
+    "dup": null,
+    "state": "pending"
+   },
+   {
+    "text": "The service provider must record where experience measurement and insight practice differs between subsectors and why.",
+    "area": 52,
+    "conf": 0.8631210999237373,
+    "concepts": [
+     1816,
+     1399
+    ],
+    "dup": null,
+    "state": "pending"
+   }
+  ]
+ },
+ {
+  "name": "NIST AI RMF playbook, 2026 update.pdf",
+  "type": "PDF",
+  "sector": 13,
+  "areas": [
+   810,
+   820,
+   850
+  ],
+  "status": "mined",
+  "added": "Fri 27 Nov",
+  "via": "Horizon scan",
+  "pages": 61,
+  "n": 6,
+  "cands": [
+   {
+    "text": "The agency must record where data readiness and stewardship practice differs between subsectors and why.",
+    "area": 43,
+    "conf": 0.8371514143398963,
+    "concepts": [
+     1429,
+     2815
+    ],
+    "dup": null,
+    "state": "pending"
+   },
+   {
+    "text": "Citizens must be able to see the status of their request at every stage without contacting the agency.",
+    "area": 43,
+    "conf": 0.726148970995564,
+    "concepts": [
+     2815,
+     1424
+    ],
+    "dup": null,
+    "state": "pending"
+   },
+   {
+    "text": "Citizens must be able to see the status of their request at every stage without contacting the agency.",
+    "area": 43,
+    "conf": 0.769621219902765,
+    "concepts": [
+     5423,
+     2815
+    ],
+    "dup": null,
+    "state": "pending"
+   },
+   {
+    "text": "The agency should test changes to data readiness and stewardship with a representative group of citizens before release.",
+    "area": 43,
+    "conf": 0.8464566811313853,
+    "concepts": [
+     5423,
+     3796
+    ],
+    "dup": null,
+    "state": "pending"
+   },
+   {
+    "text": "Measures of data readiness and stewardship should combine operational data with sentiment expressed by citizens.",
+    "area": 43,
+    "conf": 0.8512397566833534,
+    "concepts": [
+     1414,
+     4368
+    ],
+    "dup": null,
+    "state": "pending"
+   },
+   {
+    "text": "The service management program should measure governance and ethics framework against the desired outcomes of service consumers across the full service lifecycle.",
+    "area": 42,
+    "conf": 0.96,
+    "concepts": [
+     4405
+    ],
+    "dup": {
+     "i": 20870,
+     "score": 96
+    },
+    "state": "pending"
+   }
+  ]
+ },
+ {
+  "name": "Experience benchmark survey 2026.xlsx",
+  "type": "XLSX",
+  "sector": null,
+  "areas": [
+   950,
+   310
+  ],
+  "status": "received",
+  "added": "Today 07:04",
+  "via": "Reference-inbox routine",
+  "rows": 860,
+  "sheets": [
+   "Responses",
+   "Codebook"
+  ],
+  "n": 5,
+  "cands": []
+ },
+ {
+  "name": "Council resident services review.docx",
+  "type": "DOCX",
+  "sector": 13,
+  "areas": [
+   130,
+   250,
+   560
+  ],
+  "status": "reviewed",
+  "added": "Wed 25 Nov",
+  "via": "Added by Ian",
+  "pages": 24,
+  "n": 5,
+  "cands": [
+   {
+    "text": "Measures of service request should combine operational data with sentiment expressed by citizens.",
+    "area": 10,
+    "conf": 0.6866216166131198,
+    "concepts": [
+     3902
+    ],
+    "dup": null,
+    "state": "accepted"
+   },
+   {
+    "text": "The agency should test changes to consumer relationship with a representative group of citizens before release.",
+    "area": 2,
+    "conf": 0.7103361513093114,
+    "concepts": [
+     3902
+    ],
+    "dup": null,
+    "state": "accepted"
+   },
+   {
+    "text": "Each service team must integrate consumer relationship with the service management system and adjacent knowledge areas.",
+    "area": 2,
+    "conf": 0.96,
+    "concepts": [
+     3947,
+     3902
+    ],
+    "dup": {
+     "i": 1023,
+     "score": 90
+    },
+    "state": "accepted"
+   },
+   {
+    "text": "The service management program should communicate changes to consumer relationship commitments before they take effect across the full service lifecycle.",
+    "area": 2,
+    "conf": 0.96,
+    "concepts": [
+     3902,
+     1064
+    ],
+    "dup": {
+     "i": 1036,
+     "score": 89
+    },
+    "state": "rejected"
+   },
+   {
+    "text": "Each service team must integrate service impact with the service management system and adjacent knowledge areas using an agreed, repeatable method.",
+    "area": 29,
+    "conf": 0.96,
+    "concepts": [
+     3947,
+     3902
+    ],
+    "dup": {
+     "i": 14207,
+     "score": 94
+    },
+    "state": "accepted"
+   }
+  ]
+ },
+ {
+  "name": "Token cost governance whitepaper.pdf",
+  "type": "PDF",
+  "sector": 6,
+  "areas": [
+   860,
+   720,
+   750
+  ],
+  "status": "received",
+  "added": "Today 07:05",
+  "via": "Reference-inbox routine",
+  "pages": 18,
+  "n": 6,
+  "cands": []
+ },
+ {
+  "name": "Service ecosystems and value co-creation (journal, 2025)",
+  "type": "URL",
+  "sector": null,
+  "areas": [
+   710,
+   740,
+   760
+  ],
+  "status": "mined",
+  "added": "Thu 26 Nov",
+  "via": "Find research",
+  "pages": 16,
+  "n": 6,
+  "cands": [
+   {
+    "text": "The service provider must record where outcome and value modeling practice differs between subsectors and why.",
+    "area": 39,
+    "conf": 0.6491032436140813,
+    "concepts": [
+     4891,
+     4368
+    ],
+    "dup": null,
+    "state": "pending"
+   },
+   {
+    "text": "Status codes used to describe lifecycle stage progress should be consistent with those used in other related lifecycles.",
+    "area": 36,
+    "conf": 0.96,
+    "concepts": [
+     3961
+    ],
+    "dup": {
+     "i": 18155,
+     "score": 95
+    },
+    "state": "pending"
+   },
+   {
+    "text": "The service provider must record where value strategy and lifecycle practice differs between subsectors and why.",
+    "area": 36,
+    "conf": 0.8354468956566415,
+    "concepts": [
+     1389,
+     2414
+    ],
+    "dup": null,
+    "state": "pending"
+   },
+   {
+    "text": "A service provider should review value realization and optimization arrangements at planned intervals and after major change and report the outcome through the governance framework.",
+    "area": 41,
+    "conf": 0.96,
+    "concepts": [
+     4368,
+     4539
+    ],
+    "dup": {
+     "i": 20515,
+     "score": 93
+    },
+    "state": "pending"
+   },
+   {
+    "text": "The service provider should publish the value realization and optimization options available to service consumers in plain language, before the first encounter.",
+    "area": 41,
+    "conf": 0.6238920687674545,
+    "concepts": [
+     5288,
+     5271
+    ],
+    "dup": null,
+    "state": "pending"
+   },
+   {
+    "text": "The service provider must record where outcome and value modeling practice differs between subsectors and why.",
+    "area": 39,
+    "conf": 0.9286161537282169,
+    "concepts": [
+     1412,
+     4890
+    ],
+    "dup": null,
+    "state": "pending"
+   }
+  ]
+ }
+]

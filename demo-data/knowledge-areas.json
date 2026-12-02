@@ -1,0 +1,380 @@
+[
+ {
+  "id": "USM110",
+  "code": 110,
+  "name": "Governance & Regulations",
+  "domain": "USM1XX",
+  "statements": 480
+ },
+ {
+  "id": "USM120",
+  "code": 120,
+  "name": "Consumer Portfolio",
+  "domain": "USM1XX",
+  "statements": 539
+ },
+ {
+  "id": "USM130",
+  "code": 130,
+  "name": "Consumer Relationship",
+  "domain": "USM1XX",
+  "statements": 338
+ },
+ {
+  "id": "USM140",
+  "code": 140,
+  "name": "Consumer Success",
+  "domain": "USM1XX",
+  "statements": 471
+ },
+ {
+  "id": "USM150",
+  "code": 150,
+  "name": "Consumer Risk",
+  "domain": "USM1XX",
+  "statements": 402
+ },
+ {
+  "id": "USM160",
+  "code": 160,
+  "name": "Consumer Continuity",
+  "domain": "USM1XX",
+  "statements": 345
+ },
+ {
+  "id": "USM210",
+  "code": 210,
+  "name": "Service Marketing",
+  "domain": "USM2XX",
+  "statements": 548
+ },
+ {
+  "id": "USM220",
+  "code": 220,
+  "name": "Service Portfolio",
+  "domain": "USM2XX",
+  "statements": 656
+ },
+ {
+  "id": "USM230",
+  "code": 230,
+  "name": "Service Provision",
+  "domain": "USM2XX",
+  "statements": 391
+ },
+ {
+  "id": "USM240",
+  "code": 240,
+  "name": "Service Capability",
+  "domain": "USM2XX",
+  "statements": 584
+ },
+ {
+  "id": "USM250",
+  "code": 250,
+  "name": "Service Request",
+  "domain": "USM2XX",
+  "statements": 483
+ },
+ {
+  "id": "USM260",
+  "code": 260,
+  "name": "Service Opportunity",
+  "domain": "USM2XX",
+  "statements": 649
+ },
+ {
+  "id": "USM310",
+  "code": 310,
+  "name": "Service Quality",
+  "domain": "USM3XX",
+  "statements": 546
+ },
+ {
+  "id": "USM320",
+  "code": 320,
+  "name": "Vendor Performance",
+  "domain": "USM3XX",
+  "statements": 481
+ },
+ {
+  "id": "USM330",
+  "code": 330,
+  "name": "Service Workforce",
+  "domain": "USM3XX",
+  "statements": 504
+ },
+ {
+  "id": "USM340",
+  "code": 340,
+  "name": "Sustainability & Social Responsibility",
+  "domain": "USM3XX",
+  "statements": 521
+ },
+ {
+  "id": "USM350",
+  "code": 350,
+  "name": "Audit & Assessment",
+  "domain": "USM3XX",
+  "statements": 295
+ },
+ {
+  "id": "USM360",
+  "code": 360,
+  "name": "Continuous Improvement",
+  "domain": "USM3XX",
+  "statements": 293
+ },
+ {
+  "id": "USM410",
+  "code": 410,
+  "name": "Service Level",
+  "domain": "USM4XX",
+  "statements": 501
+ },
+ {
+  "id": "USM420",
+  "code": 420,
+  "name": "Service Asset",
+  "domain": "USM4XX",
+  "statements": 277
+ },
+ {
+  "id": "USM430",
+  "code": 430,
+  "name": "Service Security",
+  "domain": "USM4XX",
+  "statements": 568
+ },
+ {
+  "id": "USM440",
+  "code": 440,
+  "name": "Service Resource",
+  "domain": "USM4XX",
+  "statements": 506
+ },
+ {
+  "id": "USM450",
+  "code": 450,
+  "name": "Service Continuity",
+  "domain": "USM4XX",
+  "statements": 459
+ },
+ {
+  "id": "USM460",
+  "code": 460,
+  "name": "Service Availability",
+  "domain": "USM4XX",
+  "statements": 572
+ },
+ {
+  "id": "USM510",
+  "code": 510,
+  "name": "Service Support",
+  "domain": "USM5XX",
+  "statements": 641
+ },
+ {
+  "id": "USM520",
+  "code": 520,
+  "name": "Service Data",
+  "domain": "USM5XX",
+  "statements": 584
+ },
+ {
+  "id": "USM530",
+  "code": 530,
+  "name": "Service Flow & Workload",
+  "domain": "USM5XX",
+  "statements": 576
+ },
+ {
+  "id": "USM540",
+  "code": 540,
+  "name": "Service Incident",
+  "domain": "USM5XX",
+  "statements": 402
+ },
+ {
+  "id": "USM550",
+  "code": 550,
+  "name": "Service Problem",
+  "domain": "USM5XX",
+  "statements": 594
+ },
+ {
+  "id": "USM560",
+  "code": 560,
+  "name": "Service Impact",
+  "domain": "USM5XX",
+  "statements": 654
+ },
+ {
+  "id": "USM610",
+  "code": 610,
+  "name": "Service Facilities",
+  "domain": "USM6XX",
+  "statements": 446
+ },
+ {
+  "id": "USM620",
+  "code": 620,
+  "name": "Service Application",
+  "domain": "USM6XX",
+  "statements": 630
+ },
+ {
+  "id": "USM630",
+  "code": 630,
+  "name": "Service Systems",
+  "domain": "USM6XX",
+  "statements": 593
+ },
+ {
+  "id": "USM640",
+  "code": 640,
+  "name": "Service Configuration",
+  "domain": "USM6XX",
+  "statements": 564
+ },
+ {
+  "id": "USM650",
+  "code": 650,
+  "name": "Service Change",
+  "domain": "USM6XX",
+  "statements": 385
+ },
+ {
+  "id": "USM660",
+  "code": 660,
+  "name": "Service Release",
+  "domain": "USM6XX",
+  "statements": 652
+ },
+ {
+  "id": "USM710",
+  "code": 710,
+  "name": "Value Strategy & Lifecycle",
+  "domain": "USM7XX",
+  "statements": 595
+ },
+ {
+  "id": "USM720",
+  "code": 720,
+  "name": "Investment & Value Planning",
+  "domain": "USM7XX",
+  "statements": 553
+ },
+ {
+  "id": "USM730",
+  "code": 730,
+  "name": "Demand & Stakeholder",
+  "domain": "USM7XX",
+  "statements": 438
+ },
+ {
+  "id": "USM740",
+  "code": 740,
+  "name": "Outcome & Value Modeling",
+  "domain": "USM7XX",
+  "statements": 374
+ },
+ {
+  "id": "USM750",
+  "code": 750,
+  "name": "Value Metrics, Evidence & Reporting",
+  "domain": "USM7XX",
+  "statements": 408
+ },
+ {
+  "id": "USM760",
+  "code": 760,
+  "name": "Value Realization & Optimization",
+  "domain": "USM7XX",
+  "statements": 367
+ },
+ {
+  "id": "USM810",
+  "code": 810,
+  "name": "Governance & Ethics Framework",
+  "domain": "USM8XX",
+  "statements": 427
+ },
+ {
+  "id": "USM820",
+  "code": 820,
+  "name": "Data Readiness & Stewardship",
+  "domain": "USM8XX",
+  "statements": 327
+ },
+ {
+  "id": "USM830",
+  "code": 830,
+  "name": "Human-Centered Design & World Modeling",
+  "domain": "USM8XX",
+  "statements": 436
+ },
+ {
+  "id": "USM840",
+  "code": 840,
+  "name": "Context & Prompt Engineering",
+  "domain": "USM8XX",
+  "statements": 366
+ },
+ {
+  "id": "USM850",
+  "code": 850,
+  "name": "AI Architecture & Orchestration",
+  "domain": "USM8XX",
+  "statements": 565
+ },
+ {
+  "id": "USM860",
+  "code": 860,
+  "name": "Consumption Mgmt: Token & Cost",
+  "domain": "USM8XX",
+  "statements": 368
+ },
+ {
+  "id": "USM910",
+  "code": 910,
+  "name": "Experience Strategy & Architecture",
+  "domain": "USM9XX",
+  "statements": 479
+ },
+ {
+  "id": "USM920",
+  "code": 920,
+  "name": "Experience Design & Blueprinting",
+  "domain": "USM9XX",
+  "statements": 661
+ },
+ {
+  "id": "USM930",
+  "code": 930,
+  "name": "Journey & Interaction Engineering",
+  "domain": "USM9XX",
+  "statements": 453
+ },
+ {
+  "id": "USM940",
+  "code": 940,
+  "name": "Experience Governance & Assurance",
+  "domain": "USM9XX",
+  "statements": 304
+ },
+ {
+  "id": "USM950",
+  "code": 950,
+  "name": "Experience Measurement & Insight",
+  "domain": "USM9XX",
+  "statements": 259
+ },
+ {
+  "id": "USM960",
+  "code": 960,
+  "name": "Experience Adaptation & Optimization",
+  "domain": "USM9XX",
+  "statements": 261
+ }
+]

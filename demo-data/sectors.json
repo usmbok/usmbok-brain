@@ -1,0 +1,273 @@
+[
+ {
+  "i": 0,
+  "code": "USMBOK-0010",
+  "name": "Aerospace and Defense",
+  "desc": "Military, aviation and space industries",
+  "c": "Mission customer",
+  "p": "Prime contractor",
+  "subs": [
+   "Commercial aviation",
+   "Military aviation",
+   "Space systems",
+   "Defense electronics",
+   "Maintenance, repair and overhaul",
+   "Missiles and munitions",
+   "Training and simulation"
+  ],
+  "kids": {}
+ },
+ {
+  "i": 1,
+  "code": "USMBOK-0020",
+  "name": "Agriculture and Food Production",
+  "desc": "Farming, food processing and supply",
+  "c": "Grower",
+  "p": "Agri-service provider",
+  "subs": [
+   "Crop farming",
+   "Livestock",
+   "Food processing",
+   "Agri-technology",
+   "Food distribution"
+  ],
+  "kids": {}
+ },
+ {
+  "i": 2,
+  "code": "USMBOK-0030",
+  "name": "Arts and Culture",
+  "desc": "Creative industries and cultural institutions",
+  "c": "Patron",
+  "p": "Cultural institution",
+  "subs": [
+   "Museums and galleries",
+   "Performing arts",
+   "Libraries and archives"
+  ],
+  "kids": {}
+ },
+ {
+  "i": 3,
+  "code": "USMBOK-0040",
+  "name": "Automotive and Transportation",
+  "desc": "Vehicle manufacturing and transport services",
+  "c": "Traveler",
+  "p": "Transport operator",
+  "subs": [
+   "Vehicle sales and servicing",
+   "Public transit",
+   "Freight and logistics"
+  ],
+  "kids": {}
+ },
+ {
+  "i": 4,
+  "code": "USMBOK-0050",
+  "name": "Boating and Marine",
+  "desc": "Maritime industry and water-based activities",
+  "c": "Boat owner",
+  "p": "Marine operator",
+  "subs": [
+   "Marinas",
+   "Shipping and ports",
+   "Marine services"
+  ],
+  "kids": {}
+ },
+ {
+  "i": 5,
+  "code": "USMBOK-0060",
+  "name": "Construction and Engineering",
+  "desc": "Building, infrastructure and civil engineering",
+  "c": "Project owner",
+  "p": "Contractor",
+  "subs": [
+   "Residential construction",
+   "Civil infrastructure",
+   "Engineering services"
+  ],
+  "kids": {}
+ },
+ {
+  "i": 6,
+  "code": "USMBOK-0070",
+  "name": "Customer Service",
+  "desc": "Support operations and customer experience",
+  "c": "Customer",
+  "p": "Support organization",
+  "subs": [
+   "Contact centers",
+   "Field service",
+   "Self-service and digital support"
+  ],
+  "kids": {},
+  "prio": 2
+ },
+ {
+  "i": 7,
+  "code": "USMBOK-0080",
+  "name": "Education and Training",
+  "desc": "Learning institutions and professional development",
+  "c": "Learner",
+  "p": "Education provider",
+  "subs": [
+   "Schools",
+   "Higher education",
+   "Professional training"
+  ],
+  "kids": {}
+ },
+ {
+  "i": 8,
+  "code": "USMBOK-0090",
+  "name": "Energy and Utilities",
+  "desc": "Power generation and utility services",
+  "c": "Ratepayer",
+  "p": "Utility",
+  "subs": [
+   "Electricity",
+   "Gas",
+   "Water"
+  ],
+  "kids": {}
+ },
+ {
+  "i": 9,
+  "code": "USMBOK-0100",
+  "name": "Environmental and Renewable Energy",
+  "desc": "Clean energy and environmental management",
+  "c": "Customer",
+  "p": "Clean energy provider",
+  "subs": [
+   "Solar and wind",
+   "Waste and recycling",
+   "Environmental consulting"
+  ],
+  "kids": {}
+ },
+ {
+  "i": 10,
+  "code": "USMBOK-0110",
+  "name": "Facilities Management",
+  "desc": "Building operations and maintenance",
+  "c": "Occupant",
+  "p": "FM provider",
+  "subs": [
+   "Maintenance",
+   "Cleaning and soft services",
+   "Workplace services"
+  ],
+  "kids": {}
+ },
+ {
+  "i": 11,
+  "code": "USMBOK-0120",
+  "name": "Finance and Banking",
+  "desc": "Financial services and banking industry",
+  "c": "Account holder",
+  "p": "Financial institution",
+  "subs": [
+   "Retail banking",
+   "Insurance",
+   "Wealth management"
+  ],
+  "kids": {}
+ },
+ {
+  "i": 12,
+  "code": "USMBOK-0130",
+  "name": "Gaming and Esports",
+  "desc": "Video game development and competitive gaming",
+  "c": "Player",
+  "p": "Publisher",
+  "subs": [
+   "Game development",
+   "Esports leagues",
+   "Live operations"
+  ],
+  "kids": {}
+ },
+ {
+  "i": 13,
+  "code": "USMBOK-0140",
+  "name": "Government and Public Sector",
+  "desc": "Public administration and civic services",
+  "c": "Citizen",
+  "p": "Agency",
+  "subs": [
+   "Central government",
+   "Local government",
+   "Emergency services"
+  ],
+  "kids": {}
+ },
+ {
+  "i": 14,
+  "code": "USMBOK-0150",
+  "name": "Healthcare and Medical",
+  "desc": "Medical services and health technology",
+  "c": "Patient",
+  "p": "Care provider",
+  "subs": [
+   "Hospitals",
+   "Primary care",
+   "Radiology",
+   "Pharmacy",
+   "Mental health"
+  ],
+  "kids": {
+   "Radiology": [
+    "Diagnostic imaging",
+    "Interventional radiology",
+    "Nuclear medicine"
+   ]
+  }
+ },
+ {
+  "i": 15,
+  "code": "USMBOK-0160",
+  "name": "Hospitality and Tourism",
+  "desc": "Travel, accommodation and event services",
+  "c": "Guest",
+  "p": "Hospitality provider",
+  "subs": [
+   "Hotels and resorts",
+   "Restaurants",
+   "Travel and events"
+  ],
+  "kids": {}
+ },
+ {
+  "i": 16,
+  "code": "USMBOK-0170",
+  "name": "Human Resources",
+  "desc": "Workforce management and talent development",
+  "c": "Employee",
+  "p": "HR function",
+  "subs": [
+   "Recruitment",
+   "Payroll and benefits",
+   "Learning and development"
+  ],
+  "kids": {},
+  "prio": 3
+ },
+ {
+  "i": 17,
+  "code": "USMBOK-0180",
+  "name": "Information Technology",
+  "desc": "IT services, infrastructure and digital operations that underpin every other sector",
+  "c": "User",
+  "p": "IT service provider",
+  "subs": [
+   "Service desk",
+   "IT operations",
+   "Cloud and infrastructure",
+   "Application management",
+   "Cybersecurity"
+  ],
+  "kids": {},
+  "prio": 1
+ }
+]
