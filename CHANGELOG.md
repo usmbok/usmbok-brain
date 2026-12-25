@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.95.021 (Dec 25, 2026)
+- Second Brain: new Graph layout of movable dots in different sizes (USMBOK.md hub, 9 domains, 54 areas, sample statements, skills, routines and apps). White canvas with blue dots by default, or the dark blue reverse with white dots. Drag a dot and it stays put (Re-layout releases them); hover to see its links; click to open. Canvas choice is saved with My layout.
+
 ## v0.95.020 (Dec 1, 2026)
 - Cleaner welcome page: the four large cards (Understand a concept, Find good practice, See how concepts connect, Lexicon) moved into a themed Explore dropdown at the top of Home.
 - More space between the LEO mode icons and the mode description.

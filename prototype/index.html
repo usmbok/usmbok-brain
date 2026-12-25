@@ -813,7 +813,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
     <span class="demochip" id="demoChip" hidden title="You are viewing the shared demo at Level 1">Demo · Level 1</span>
     <button class="iconbtn annbell" id="annBell" aria-haspopup="dialog" aria-expanded="false" aria-controls="annPop" title="What's new" aria-label="What's new"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="annn" id="annN" hidden></span></button>
     <div class="annpop" id="annPop" role="dialog" aria-label="What's new" hidden></div>
-    <span class="appver" id="appVer" title="Prototype version">v0.95.020</span>
+    <span class="appver" id="appVer" title="Prototype version">v0.95.021</span>
   </header>
 
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle"><div class="gatecard" id="gateCard"><p class="faint" style="margin:0">Checking access…</p></div></div>
@@ -845,7 +845,14 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
       <div class="bv">
         <aside class="controls" aria-label="Second Brain controls">
           <div class="cgroup"><span class="lbl">Layout</span>
-            <div class="seg" id="segLayout"><button data-v="rings" aria-pressed="true">Rings</button><button data-v="orbit" aria-pressed="false">Orbit</button><button data-v="hex" aria-pressed="false"title="All 54 areas as flat-top hexes">Hex map</button></div></div>
+            <div class="seg" id="segLayout"><button data-v="rings" aria-pressed="true">Rings</button><button data-v="orbit" aria-pressed="false">Orbit</button><button data-v="hex" aria-pressed="false"title="All 54 areas as flat-top hexes">Hex map</button><button data-v="graph" aria-pressed="false" title="Movable dots: domains, areas, statements, skills and apps">Graph</button></div></div>
+          <div class="cgroup" id="grpGraph" hidden><span class="lbl">Graph</span>
+            <span class="faint" style="font-size:12px">Canvas</span>
+            <div class="seg" id="segGBg"><button data-v="light" aria-pressed="true">White</button><button data-v="dark" aria-pressed="false">Dark blue</button></div>
+            <label class="optrow"><span>Labels</span><input type="checkbox" id="gLabels" checked></label>
+            <label class="optrow"><span>Skills, routines and apps</span><input type="checkbox" id="gOuter" checked></label>
+            <div class="actions"><button class="btn small" id="gSave">Save as my layout</button><button class="btn small ghost" id="gRelayout" title="Release every dot you moved and lay the graph out again">Re-layout</button></div>
+            <span class="faint" style="font-size:12px">Drag any dot to move it, and it stays where you put it. Hover to see its links, click to open it. Bigger dots hold more statements.</span></div>
           <div class="cgroup" id="grpDisplay"><span class="lbl">Display</span>
             <label class="optrow" for="spin">Ring spin<input type="range" id="spin" min="0" max="1" step="0.05" value="0"></label>
             <label class="optrow" for="dotSize">Dot size<input type="range" id="dotSize" min="0.6" max="1.8" step="0.1" value="1"></label>
@@ -1281,7 +1288,7 @@ function seedSources(){
  S.forEach((s,k)=>{s.cands=['mined','reviewed'].includes(s.status)?mkCands(s,s.n,900+k):[];if(s.status==='reviewed')s.cands.forEach((c,j)=>c.state=j%4===3?'rejected':'accepted');sources.push(s)})}
 
 /* ============ brain layout + draw ============ */
-const B={rot:0,spin:0,focusDom:null,dotScale:1,optLabels:true,optOuter:true,L0:null,mode:'rings',colorBy:'status',shade:'count',orient:'all',t:NOW,statusOn:[1,1,1,1,1],mask:null,k:1,tx:0,ty:0,hover:null,sel:null,selArea:null,selDom:null,W:0,H:0,L:null,HX:null};
+const B={rot:0,spin:0,focusDom:null,dotScale:1,optLabels:true,optOuter:true,L0:null,mode:'rings',gBg:'light',colorBy:'status',shade:'count',orient:'all',t:NOW,statusOn:[1,1,1,1,1],mask:null,k:1,tx:0,ty:0,hover:null,sel:null,selArea:null,selDom:null,W:0,H:0,L:null,HX:null};
 function layoutRings(W,H){const cx=W/2,cy=H/2,R=Math.min(W,H)/2*.95;
  const g={cx,cy,R,rC:R*.12,rS:R*.19,mIn:R*.25,mOut:R*.63,rL:R*.715,rRt:R*.83,rAp:R*.93,dom:[],area:[],nodes:[]};
  const N=domains.length,span=2*Math.PI/N,gap=Math.min(.06,span*.09);
@@ -1442,7 +1449,7 @@ let rotAnim=0;
 function rotTo(target){const from=B.rot;let d=target-from;d=((d+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;const t0=performance.now(),dur=reduceMotion?0:650;cancelAnimationFrame(rotAnim);
  const step=now=>{const u=dur?Math.min(1,(now-t0)/dur):1;const e=1-Math.pow(1-u,3);setRot(from+d*e);if(u<1)rotAnim=requestAnimationFrame(step)};rotAnim=requestAnimationFrame(step)}
 function domMid0(di){const D=B.L0.g.dom[di];return B.L0.g.kind==='orbit'?D.an:(D.a0+D.a1)/2}
-function focusDomain(di,open=true){if(B.mode==='hex'){B.focusDom=di;B.selDom=di;renderFocusChip();drawBrain();if(open)openDomain(di);return}
+function focusDomain(di,open=true){if(B.mode==='graph'&&G){const n=G.byKey['d'+di];if(n){B.tx=B.W/2-n.x*B.k;B.ty=B.H/2-n.y*B.k}}if(B.mode==='hex'||B.mode==='graph'){B.focusDom=di;B.selDom=di;renderFocusChip();drawBrain();if(open)openDomain(di);return}
  B.focusDom=di;B.selDom=di;rotTo(-Math.PI/2-domMid0(di));renderFocusChip();if(open)openDomain(di)}
 function clearFocus(){B.focusDom=null;B.selDom=null;renderFocusChip();drawBrain()}
 function renderFocusChip(){setTimeout(renderBAttn,0);const el=$('#ovFocus');if(B.focusDom==null){el.hidden=true;return}const d=domains[B.focusDom];const n=d.areas.reduce((m,ai)=>m+areas[ai].stmts.length,0);
@@ -1450,18 +1457,18 @@ function renderFocusChip(){setTimeout(renderBAttn,0);const el=$('#ovFocus');if(B
 
 /* ============ brain canvas plumbing ============ */
 const cv=$('#brain'),cx2=cv.getContext('2d');let dpr=1;
-function sizeBrain(){const r=$('#stage').getBoundingClientRect();if(!r.width)return;dpr=window.devicePixelRatio||1;B.W=r.width;B.H=r.height;cv.width=r.width*dpr;cv.height=r.height*dpr;B.L0=B.mode==='orbit'?layoutOrbit(B.W,B.H-30):layoutRings(B.W,B.H-30);B.L=rotL(B.L0,B.rot);B.HX=layoutHex(B.W,B.H);drawBrain()}
+function sizeBrain(){const r=$('#stage').getBoundingClientRect();if(!r.width)return;dpr=window.devicePixelRatio||1;B.W=r.width;B.H=r.height;cv.width=r.width*dpr;cv.height=r.height*dpr;B.L0=B.mode==='orbit'?layoutOrbit(B.W,B.H-30):layoutRings(B.W,B.H-30);B.L=rotL(B.L0,B.rot);B.HX=layoutHex(B.W,B.H);if(B.mode==='graph')graphEnsure();drawBrain()}
 const bcan=document.createElement('canvas'),bctx=bcan.getContext('2d');
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let raf=0;function drawBrain(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!B.L)return;bcan.width=cv.width;bcan.height=cv.height;bctx.setTransform(dpr,0,0,dpr,0,0);bctx.fillStyle=tok('--canvas');bctx.fillRect(0,0,B.W,B.H);
- if(B.mode==='rings')drawRings(bctx,B.L,{k:B.k,tx:B.tx,ty:B.ty,labels:true});else if(B.mode==='orbit')drawOrbit(bctx,B.L,{k:B.k,tx:B.tx,ty:B.ty});else drawHex(bctx,B.HX,{k:B.k,tx:B.tx,ty:B.ty});paint(performance.now())})}
+ if(B.mode==='rings')drawRings(bctx,B.L,{k:B.k,tx:B.tx,ty:B.ty,labels:true});else if(B.mode==='orbit')drawOrbit(bctx,B.L,{k:B.k,tx:B.tx,ty:B.ty});else if(B.mode==='hex')drawHex(bctx,B.HX,{k:B.k,tx:B.tx,ty:B.ty});paint(performance.now())})}
 /* constellation: a jigsaw piece of drifting, connected dots at the centre (placeholder until the real puzzle SVG arrives) */
 function inPiece(x,y){const sq=Math.abs(x)<.6&&Math.abs(y)<.6;const knob=Math.hypot(x,y+.6)<.25||Math.hypot(x-.6,y)<.25;const hole=Math.hypot(x+.6,y)<.23||Math.hypot(x,y-.6)<.23;return(sq||knob)&&!hole}
 const PZ={l:new Image(),d:new Image()};PZ.l.src='puzzle-light.png';PZ.d.src='puzzle-dark.png';PZ.l.onload=PZ.d.onload=()=>{drawBrain();if(typeof drawPulse==='function')drawPulse()};
 const isDark=()=>tok('--accent-fg').toUpperCase()==='#0B0E13';
 const CONST=(()=>{const r=mulberry32(5);const pts=[];while(pts.length<90){const x=r()*2-1,y=r()*2-1;if(inPiece(x,y))pts.push({x,y,ph:r()*6.28,sp:.4+r()*.8,big:r()<.12})}return pts})();
 const AMB=(()=>{const r=mulberry32(9);return Array.from({length:46},()=>({x:r(),y:r(),vx:(r()-.5)*.00012,vy:(r()-.5)*.00012}))})();
-function paint(now){if(!B.L)return;cx2.setTransform(1,0,0,1,0,0);cx2.drawImage(bcan,0,0);cx2.setTransform(dpr,0,0,dpr,0,0);
+function paint(now){if(!B.L)return;if(B.mode==='graph'){paintGraph(now);return}cx2.setTransform(1,0,0,1,0,0);cx2.drawImage(bcan,0,0);cx2.setTransform(dpr,0,0,dpr,0,0);
  const t=reduceMotion?0:now/1000;const glow=tok('--glow'),glow2=tok('--glow-2');
  // ambient drifting network across the stage
  cx2.globalAlpha=.5;cx2.strokeStyle=glow;cx2.lineWidth=.5;cx2.fillStyle=glow;
@@ -1481,10 +1488,11 @@ const amb=$('#amb'),actx=amb.getContext('2d');
 function ambPaint(){const w=innerWidth,h=innerHeight,d=devicePixelRatio||1;if(amb.width!==w*d||amb.height!==h*d){amb.width=w*d;amb.height=h*d}actx.setTransform(d,0,0,d,0,0);actx.clearRect(0,0,w,h);const glow=tok('--glow');actx.fillStyle=glow;actx.strokeStyle=glow;actx.lineWidth=.6;
  const P=AMB.map(p=>{if(!reduceMotion){p.x=(p.x+p.vx+1)%1;p.y=(p.y+p.vy+1)%1}return[p.x*w,p.y*h]});
  for(let i=0;i<P.length;i++){actx.globalAlpha=.55;actx.beginPath();actx.arc(P[i][0],P[i][1],1.6,0,7);actx.fill();for(let j=i+1;j<P.length;j++){const dd=Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1]);if(dd<150){actx.globalAlpha=.35*(1-dd/150);actx.beginPath();actx.moveTo(P[i][0],P[i][1]);actx.lineTo(P[j][0],P[j][1]);actx.stroke()}}}actx.globalAlpha=1}
-let lastNow=0;function loop(now){const dt=lastNow?Math.min(.05,(now-lastNow)/1000):0;lastNow=now;if(!document.hidden&&!reduceMotion){if(viewNow==='brain'){if(B.spin>0&&B.mode!=='hex'&&!drag){setRot(B.rot+B.spin*.25*dt)}paint(now)}else{ambPaint();if(viewNow==='command')paintPulse(now)}}requestAnimationFrame(loop)}requestAnimationFrame(loop);
+let lastNow=0;function loop(now){const dt=lastNow?Math.min(.05,(now-lastNow)/1000):0;lastNow=now;if(!document.hidden&&!reduceMotion){if(viewNow==='brain'){if(B.spin>0&&B.mode!=='hex'&&B.mode!=='graph'&&!drag){setRot(B.rot+B.spin*.25*dt)}paint(now)}else{ambPaint();if(viewNow==='command')paintPulse(now)}}requestAnimationFrame(loop)}requestAnimationFrame(loop);
 setTimeout(ambPaint,50);
 function toWorld(mx,my){return[(mx-B.tx)/B.k,(my-B.ty)/B.k]}
 function hitTest(mx,my){const[wx,wy]=toWorld(mx,my);
+ if(B.mode==='graph'){const n=graphHit(wx,wy);return n?n.h:null}
  if(B.mode==='hex'){const HX=B.HX;for(const f of HX.fl){if(Math.hypot(wx-f.x,wy-f.y)<HX.hs*.86)return{type:'domain',di:f.di};for(const p of f.petals)if(Math.hypot(wx-p.x,wy-p.y)<HX.hs*.86)return{type:'area',ai:p.ai}}return null}
  const g=B.L.g;for(const n of g.nodes){if(!B.optOuter&&n.type!=='skill')continue;if(Math.hypot(wx-n.x,wy-n.y)<n.r*1.15)return{type:n.type,ref:n.ref}}
  if(g.kind==='orbit'){if(Math.hypot(wx-g.cx,wy-g.cy)<g.rC)return{type:'claude'};
@@ -1513,32 +1521,116 @@ function showTip(h,e){if(!h){tip.hidden=true;return}let html='';
  tip.innerHTML=html;tip.hidden=false;const x=Math.min(e.clientX+14,innerWidth-330),y=Math.min(e.clientY+14,innerHeight-140);tip.style.left=x+'px';tip.style.top=y+'px'}
 let drag=null;
 cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,tx:B.tx,ty:B.ty,moved:false};
- if(B.mode!=='hex'&&B.L&&!e.shiftKey&&B.k<1.8){const r=cv.getBoundingClientRect();const[wx,wy]=toWorld(e.clientX-r.left,e.clientY-r.top);const g=B.L.g;const rr=Math.hypot(wx-g.cx,wy-g.cy);
+ if(B.mode==='graph'&&G){const r=cv.getBoundingClientRect();const[wx,wy]=toWorld(e.clientX-r.left,e.clientY-r.top);const n=graphHit(wx,wy);if(n){drag.node=n;drag.ox=n.x-wx;drag.oy=n.y-wy}}
+ if(B.mode!=='hex'&&B.mode!=='graph'&&B.L&&!e.shiftKey&&B.k<1.8){const r=cv.getBoundingClientRect();const[wx,wy]=toWorld(e.clientX-r.left,e.clientY-r.top);const g=B.L.g;const rr=Math.hypot(wx-g.cx,wy-g.cy);
   if(rr>g.rC*1.1&&rr<g.rAp*1.12){drag.rot=true;drag.a0=Math.atan2(wy-g.cy,wx-g.cx);drag.r0=B.rot;cancelAnimationFrame(rotAnim)}}
  cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
  if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;if(drag.moved){tip.hidden=true;
+  if(drag.node){const[wx,wy]=toWorld(mx,my);const n=drag.node;n.x=wx+drag.ox;n.y=wy+drag.oy;n.vx=n.vy=0;n.pin=true;G.alpha=Math.max(G.alpha,.25);cv.style.cursor='grabbing';drawBrain();return}
   if(drag.rot){const[wx,wy]=toWorld(mx,my);const g=B.L.g;setRot(drag.r0+Math.atan2(wy-g.cy,wx-g.cx)-drag.a0);cv.style.cursor='grabbing';return}
   B.tx=drag.tx+dx;B.ty=drag.ty+dy;drawBrain();return}}
- const h=hitTest(mx,my);const same=JSON.stringify(h)===JSON.stringify(B.hover);B.hover=h;cv.style.cursor=h?'pointer':'grab';showTip(h,e);if(!same)drawBrain()});
-cv.addEventListener('pointerleave',()=>{B.hover=null;tip.hidden=true;drawBrain()});
-cv.addEventListener('pointerup',e=>{const was=drag;drag=null;if(was&&was.moved)return;const r=cv.getBoundingClientRect();const h=hitTest(e.clientX-r.left,e.clientY-r.top);if(!h)return;openHit(h)});
+ const h=hitTest(mx,my);if(B.mode==='graph'&&G){const[wx,wy]=toWorld(mx,my);G.hover=graphHit(wx,wy)}const same=JSON.stringify(h)===JSON.stringify(B.hover);B.hover=h;cv.style.cursor=h?'pointer':'grab';showTip(h,e);if(!same)drawBrain()});
+cv.addEventListener('pointerleave',()=>{B.hover=null;if(G)G.hover=null;tip.hidden=true;drawBrain()});
+cv.addEventListener('pointerup',e=>{const was=drag;drag=null;if(was&&was.node&&was.moved){graphSavePins();return}if(was&&was.moved)return;const r=cv.getBoundingClientRect();const h=hitTest(e.clientX-r.left,e.clientY-r.top);if(!h)return;openHit(h)});
 cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(-e.deltaY*.0015))},{passive:false});
 function zoomAt(mx,my,f){const k2=Math.max(.6,Math.min(14,B.k*f));B.tx=mx-(mx-B.tx)*(k2/B.k);B.ty=my-(my-B.ty)*(k2/B.k);B.k=k2;drawBrain()}
 $('#keyBtn').onclick=()=>{const b=$('#keyBody');b.hidden=!b.hidden;$('#keyBtn').textContent=b.hidden?'Key ▸':'Key ▾';$('#keyBtn').setAttribute('aria-expanded',!b.hidden)};
 $('#zIn').onclick=()=>zoomAt(B.W/2,B.H/2,1.4);$('#zOut').onclick=()=>zoomAt(B.W/2,B.H/2,1/1.4);$('#zReset').onclick=()=>{B.k=1;B.tx=0;B.ty=0;rotTo(0);clearFocus()};
 $('#rotL').onclick=()=>rotTo(B.rot-Math.PI*2/Math.max(1,domains.length));$('#rotR').onclick=()=>rotTo(B.rot+Math.PI*2/Math.max(1,domains.length));
 function openHit(h){if(h.type==='stmt')openStatement(h.i);else if(h.type==='area')openArea(h.ai);else if(h.type==='domain')focusDomain(h.di);else if(h.type==='skill')openSkill(h.ref);else if(h.type==='routine')openRoutine(h.ref);else if(h.type==='app')openApp(h.ref);else if(h.type==='claude')openClaude()}
-function flyTo(i){go('brain');if(B.mode==='hex'){setSeg('segLayout','rings');B.mode='rings';syncBrainControls();sizeBrain()}requestAnimationFrame(()=>{if(!B.L)sizeBrain();B.k=3.2;B.tx=B.W/2-B.L.px[i]*B.k;B.ty=(B.H-30)/2-B.L.py[i]*B.k;B.sel=i;drawBrain()})}
+function flyTo(i){go('brain');if(B.mode==='hex'||B.mode==='graph'){setSeg('segLayout','rings');B.mode='rings';syncBrainControls();sizeBrain()}requestAnimationFrame(()=>{if(!B.L)sizeBrain();B.k=3.2;B.tx=B.W/2-B.L.px[i]*B.k;B.ty=(B.H-30)/2-B.L.py[i]*B.k;B.sel=i;drawBrain()})}
+
+
+/* ============ Graph layout: movable dots (force-directed) ============ */
+let G=null;const GKEY='usmbok-brain-graph-v1';
+function graphPal(dark){return{bg:dark?'#0B2A4A':'#F7FAFD',bg2:dark?'#061A31':'#EAF2FA',grid:dark?'rgba(197,221,248,.07)':'rgba(23,45,73,.07)',
+ link:dark?'rgba(197,221,248,':'rgba(26,84,144,',fg:dark?'#F4F9FF':'#172D49',mute:dark?'rgba(214,232,250,.72)':'rgba(23,45,73,.66)',halo:dark?'rgba(255,255,255,':'rgba(23,45,73,',
+ hub:dark?'#FFFFFF':'#00204E',dom:i=>dark?`hsl(${198+(i*11)%26},${70+(i%3)*8}%,${80+(i*5)%14}%)`:`hsl(${200+(i*11)%24},${62+(i%3)*10}%,${20+(i*6)%26}%)`,
+ tool:dark?'#9FD3F2':'#3E95D3'}}
+function graphBuild(){const W=B.W||900,H=B.H||600,cx=W/2,cy=H/2,nodes=[],links=[],byKey={};const rr=mulberry32(21);
+ const add=(key,o)=>{o.key=key;o.vx=0;o.vy=0;nodes.push(o);byKey[key]=o;return o};const L=(a,b,d,k)=>links.push({a,b,d,k});
+ const hub=add('hub',{kind:'hub',r:20,q:4,x:cx,y:cy,h:{type:'claude'},lab:'USMBOK.md'});
+ const nd=domains.length;domains.forEach((d,di)=>{const an=-Math.PI/2+di*2*Math.PI/nd;const tot=d.areas.reduce((m,ai)=>m+areas[ai].stmts.length,0);
+  const D=add('d'+di,{kind:'dom',di,r:11+Math.min(7,Math.sqrt(tot)/9),q:5,x:cx+Math.cos(an)*300,y:cy+Math.sin(an)*300,h:{type:'domain',di},lab:d.code+' · '+d.short});L(hub,D,300,.25);
+  d.areas.forEach((ai,j)=>{const a=areas[ai],aa=an+(j-(d.areas.length-1)/2)*.42;const A=add('a'+ai,{kind:'area',di,ai,r:5+Math.min(7,Math.sqrt(a.stmts.length)/3),q:2,x:D.x+Math.cos(aa)*95,y:D.y+Math.sin(aa)*95,h:{type:'area',ai},lab:a.id+' '+a.name});L(D,A,95,.6);
+   const pick=a.stmts.filter((_,k)=>k%Math.max(1,Math.floor(a.stmts.length/6))===0).slice(0,6);
+   pick.forEach((si,k)=>{const sa=rr()*6.283;const S=add('s'+si,{kind:'stmt',di,ai,si,r:2.4,q:.35,x:A.x+Math.cos(sa)*22,y:A.y+Math.sin(sa)*22,h:{type:'stmt',i:si}});L(A,S,26,.8)})})});
+ // statements citing the same source, across areas of a domain: one weak link each
+ const bySrc={};nodes.forEach(n=>{if(n.kind!=='stmt')return;const k=n.di+':'+(st.refs[n.si]||[])[0];(bySrc[k]=bySrc[k]||[]).push(n)});
+ Object.values(bySrc).forEach(arr=>{for(let i=1;i<arr.length;i++)if(arr[i].ai!==arr[i-1].ai)L(arr[i-1],arr[i],90,.04)});
+ SKILLS.forEach((x,i)=>{const an=i*2*Math.PI/SKILLS.length;const K=add('k'+i,{kind:'skill',r:5.5,q:1,hexs:true,x:cx+Math.cos(an)*95,y:cy+Math.sin(an)*95,h:{type:'skill',ref:i},lab:'/'+x.id});L(hub,K,95,.35)});
+ ROUTINES.forEach((x,i)=>{const an=.3+i*2*Math.PI/ROUTINES.length;const K=add('r'+i,{kind:'routine',r:4,q:.8,x:cx+Math.cos(an)*520,y:cy+Math.sin(an)*520,h:{type:'routine',ref:i},lab:x.name});L(hub,K,520,.05)});
+ APPS.forEach((x,i)=>{const an=.6+i*2*Math.PI/APPS.length;const K=add('p'+i,{kind:'app',r:x.cos?9:6,q:1,hexs:true,x:cx+Math.cos(an)*580,y:cy+Math.sin(an)*580,h:{type:'app',ref:i},lab:x.name});L(hub,K,580,.05)});
+ nodes.forEach(n=>n.nb=new Set());links.forEach(l=>{l.a.nb.add(l.b);l.b.nb.add(l.a)});
+ G={nodes,links,byKey,cx,cy,alpha:1,hover:null};
+ try{const P=JSON.parse(localStorage.getItem(GKEY)||'{}');Object.entries(P).forEach(([k,v])=>{const n=byKey[k];if(n&&Array.isArray(v)){n.x=cx+v[0];n.y=cy+v[1];n.pin=true}})}catch(_){}
+ for(let i=0;i<(reduceMotion?420:300);i++)graphTick();G.alpha=reduceMotion?0:.25;
+ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;nodes.forEach(n=>{x0=Math.min(x0,n.x-n.r);y0=Math.min(y0,n.y-n.r);x1=Math.max(x1,n.x+n.r);y1=Math.max(y1,n.y+n.r)});
+ const fk=Math.max(.35,Math.min(1.2,(W-(W<640?150:200))/(x1-x0),(H-120)/(y1-y0)));G.fit={k:fk,tx:W/2-(W<640?45:60)-(x0+x1)/2*fk,ty:(H-40)/2-(y0+y1)/2*fk}}
+function graphEnsure(){if(!G||G.n!==domains.length*1000+areas.length){graphBuild();G.n=domains.length*1000+areas.length}if(B.k===1&&B.tx===0&&B.ty===0&&G.fit){B.k=G.fit.k;B.tx=G.fit.tx;B.ty=G.fit.ty}}
+function graphVisible(n){if(n.kind==='stmt'){const s=statusAt(n.si,B.t);if(s<0||!B.statusOn[s])return false}
+ if(n.di!=null&&!domOk(domains[n.di]))return false;if((n.kind==='routine'||n.kind==='app'||n.kind==='skill')&&!B.optOuter)return false;return true}
+function graphTick(){const N=G.nodes,a=G.alpha;if(a<.004)return;
+ for(let i=0;i<N.length;i++){const p=N[i];for(let j=i+1;j<N.length;j++){const q=N[j];let dx=q.x-p.x,dy=q.y-p.y,d2=dx*dx+dy*dy;if(d2>250000)continue;if(d2<1){dx=Math.random()-.5;dy=Math.random()-.5;d2=1}
+   const f=a*520*p.q*q.q/d2,d=Math.sqrt(d2),fx=dx/d*f,fy=dy/d*f;p.vx-=fx/p.q;p.vy-=fy/p.q;q.vx+=fx/q.q;q.vy+=fy/q.q}}
+ for(const l of G.links){const dx=l.b.x-l.a.x,dy=l.b.y-l.a.y,d=Math.hypot(dx,dy)||1,f=(d-l.d)/d*l.k*a*.5;l.a.vx+=dx*f;l.a.vy+=dy*f;l.b.vx-=dx*f;l.b.vy-=dy*f}
+ for(const n of N){n.vx+=(G.cx-n.x)*.0015*a;n.vy+=(G.cy-n.y)*.0015*a;if(n.pin||(drag&&drag.node===n)){n.vx=n.vy=0;continue}const v=Math.hypot(n.vx,n.vy);if(v>12){n.vx*=12/v;n.vy*=12/v}n.x+=n.vx;n.y+=n.vy;n.vx*=.55;n.vy*=.55}
+ G.alpha*=.985}
+function graphHit(wx,wy){if(!G)return null;let best=null,bd=1e9;for(const n of G.nodes){if(!graphVisible(n))continue;const d=Math.hypot(wx-n.x,wy-n.y),lim=n.r+Math.max(3,5/B.k);if(d<lim&&d-n.r<bd){bd=d-n.r;best=n}}return best}
+function graphSavePins(){if(!G)return;const P={};G.nodes.forEach(n=>{if(n.pin)P[n.key]=[Math.round(n.x-G.cx),Math.round(n.y-G.cy)]});try{localStorage.setItem(GKEY,JSON.stringify(P))}catch(_){}}
+function hexPath(c,x,y,r){c.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3;c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}c.closePath()}
+function paintGraph(now){if(!G)graphEnsure();const c=cx2,W=B.W,H=B.H,k=B.k,P=graphPal(B.gBg==='dark');
+ if(!reduceMotion&&G.alpha>.004)graphTick();
+ c.setTransform(dpr,0,0,dpr,0,0);const gr=c.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.75);gr.addColorStop(0,P.bg);gr.addColorStop(1,P.bg2);c.fillStyle=gr;c.fillRect(0,0,W,H);
+ c.fillStyle=P.grid;const gs=26*Math.max(.6,Math.min(2,k));for(let x=((B.tx%gs)+gs)%gs;x<W;x+=gs)for(let y=((B.ty%gs)+gs)%gs;y<H;y+=gs)c.fillRect(x,y,1.2,1.2);
+ const X=n=>n.x*k+B.tx,Y=n=>n.y*k+B.ty;
+ const hv=G.hover&&graphVisible(G.hover)?G.hover:null,fd=B.focusDom;
+ const lit=n=>{if(hv)return n===hv||hv.nb.has(n);if(fd!=null)return n.kind==='hub'||n.di===fd;return true};
+ // links
+ c.lineWidth=Math.max(.4,.7*Math.sqrt(k));
+ for(const l of G.links){if(!graphVisible(l.a)||!graphVisible(l.b))continue;const on=lit(l.a)&&lit(l.b);const hot=hv&&(l.a===hv||l.b===hv);
+  c.strokeStyle=P.link+(hot?.75:on?(l.k<.1?.14:.26):.05)+')';c.beginPath();c.moveTo(X(l.a),Y(l.a));c.lineTo(X(l.b),Y(l.b));c.stroke()}
+ // nodes, small first so big ones sit on top
+ const order=G.nodes.filter(graphVisible).sort((p,q)=>p.r-q.r);
+ for(const n of order){const x=X(n),y=Y(n),r=n.r*Math.sqrt(k)*(n.kind==='stmt'?B.dotScale:1),on=lit(n);c.globalAlpha=on?1:.18;
+  const col=n.kind==='hub'?P.hub:(n.kind==='skill'||n.kind==='app'||n.kind==='routine')?P.tool:P.dom(n.di);
+  if(n.kind==='hub'||n.kind==='dom'||n.kind==='area'){c.fillStyle=P.halo+(n.kind==='area'?.06:.08)+')';c.beginPath();c.arc(x,y,r*1.75,0,7);c.fill();c.strokeStyle=P.halo+'.18)';c.lineWidth=1;c.stroke()}
+  c.fillStyle=col;if(n.hexs){hexPath(c,x,y,r*1.1);c.fill();if(n.kind==='app'&&APPS[+n.key.slice(1)].cos){c.strokeStyle=COS.st==='on'?'#2FB67C':P.fg;c.lineWidth=1.5;c.stroke()}}else{c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+  if(n===hv||(B.sel!=null&&n.si===B.sel)||(B.selArea!=null&&n.kind==='area'&&n.ai===B.selArea)){c.strokeStyle=P.fg;c.lineWidth=2;c.beginPath();c.arc(x,y,r+4,0,7);c.stroke()}}
+ c.globalAlpha=1;
+ // labels: hub and domains always, areas when Labels is on, everything else on hover
+ c.textBaseline='middle';
+ const pri=n=>n===hv?0:n.kind==='hub'?1:n.kind==='dom'?2:hv&&hv.nb.has(n)?3:n.kind==='area'?4:5;const boxes=[];
+ for(const n of order.slice().sort((p,q)=>pri(p)-pri(q))){const on=lit(n);let show=n.kind==='hub'||n.kind==='dom'||(n.kind==='area'&&B.optLabels&&(k>=.95||on&&(hv||fd!=null)))||(hv&&(n===hv||(hv.nb.has(n)&&n.kind!=='stmt')))||(n.kind==='skill'&&B.optLabels&&k>=1.3);if(!show||!n.lab)continue;
+  const x=X(n),y=Y(n),r=n.r*Math.sqrt(k);c.globalAlpha=on?1:.25;
+  if(n.kind==='hub'){c.font='700 14px "IBM Plex Mono",monospace';c.textAlign='center';c.fillStyle=P.fg;const hy=y+r*1.75+12;c.fillText(n.lab,x,hy);boxes.push({x0:x-40,y0:hy-9,x1:x+40,y1:hy+9});continue}
+  c.font=n.kind==='dom'?'700 13px Inter,system-ui,sans-serif':n.kind==='area'?'500 11px Inter,system-ui,sans-serif':'500 11px Inter,system-ui,sans-serif';
+  c.textAlign='left';const t=n.lab.length>34?n.lab.slice(0,33)+'…':n.lab;const tx=x+r*(n.kind==='stmt'?1.6:1.85)+4;
+  const bw=c.measureText(t).width,bh=n.kind==='dom'?16:13,bx={x0:tx-2,y0:y-bh/2,x1:tx+bw+2,y1:y+bh/2};if(n!==hv&&boxes.some(o=>bx.x0<o.x1&&bx.x1>o.x0&&bx.y0<o.y1&&bx.y1>o.y0))continue;boxes.push(bx);
+  c.lineWidth=3;c.strokeStyle=B.gBg==='dark'?'rgba(11,42,74,.85)':'rgba(247,250,253,.9)';c.strokeText(t,tx,y);c.fillStyle=n.kind==='dom'?P.fg:P.mute;c.fillText(t,tx,y)}
+ c.globalAlpha=1;
+ // legend
+ if(W<640)return;
+ const cnt={dom:0,area:0,stmt:0,tool:0};order.forEach(n=>{if(n.kind==='dom')cnt.dom++;else if(n.kind==='area')cnt.area++;else if(n.kind==='stmt')cnt.stmt++;else if(n.kind!=='hub')cnt.tool++});
+ const items=[['Domains',cnt.dom,P.dom(2),0],['Areas',cnt.area,P.dom(5),0],['Sample statements',cnt.stmt,P.dom(7),0],['Skills, routines and apps',cnt.tool,P.tool,1]];
+ c.font='500 11.5px Inter,system-ui,sans-serif';c.textAlign='left';let lx=14;const ly=18;
+ items.forEach(([t,v,col,hx])=>{c.fillStyle=col;if(hx){hexPath(c,lx+4,ly,4.6);c.fill()}else{c.beginPath();c.arc(lx+4,ly,4,0,7);c.fill()}c.fillStyle=P.mute;const s=`${t} ${fmtN(v)}`;c.fillText(s,lx+13,ly);lx+=c.measureText(s).width+30})}
+$('#gLabels').addEventListener('change',e=>{B.optLabels=e.target.checked;$('#optLabels').checked=B.optLabels;drawBrain()});
+$('#gOuter').addEventListener('change',e=>{B.optOuter=e.target.checked;$('#optOuter').checked=B.optOuter;drawBrain()});
+$('#gSave').onclick=()=>{graphSavePins();$('#saveLayout').click()};
+$('#gRelayout').onclick=()=>{try{localStorage.removeItem(GKEY)}catch(_){}G=null;B.k=1;B.tx=0;B.ty=0;graphEnsure();drawBrain()};
+$('#zReset').addEventListener('click',()=>{if(B.mode==='graph'&&G&&G.fit){B.k=G.fit.k;B.tx=G.fit.tx;B.ty=G.fit.ty;drawBrain()}});
 
 /* ============ brain controls ============ */
 function setSeg(id,v){$$('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
 function bindSeg(id,fn){$('#'+id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setSeg(id,b.dataset.v);fn(b.dataset.v)})}
 bindSeg('segLayout',v=>{B.mode=v;B.k=1;B.tx=0;B.ty=0;syncBrainControls();sizeBrain()});
+bindSeg('segGBg',v=>{B.gBg=v;drawBrain()});
 bindSeg('segColor',v=>{B.colorBy=v;drawBrain()});
 bindSeg('segShade',v=>{B.shade=v;drawBrain()});
 bindSeg('segOrient',v=>{B.orient=v;drawBrain();renderDomList()});
-function syncBrainControls(){$('#grpColor').hidden=B.mode==='hex';$('#grpShade').hidden=B.mode!=='hex';$('#grpDisplay').hidden=B.mode==='hex';$('#ovKey').style.visibility=B.mode!=='hex'?'visible':'hidden'}
+function syncBrainControls(){const gr=B.mode==='graph';$('#grpColor').hidden=B.mode==='hex'||gr;$('#grpShade').hidden=B.mode!=='hex';$('#grpDisplay').hidden=B.mode==='hex'||gr;$('#grpGraph').hidden=!gr;$('#ovKey').style.visibility=B.mode!=='hex'&&!gr?'visible':'hidden';setSeg('segGBg',B.gBg);$('#gLabels').checked=B.optLabels;$('#gOuter').checked=B.optOuter}
 function renderLegend(){const c=[0,0,0,0,0];for(let i=0;i<st.area.length;i++){const s=statusAt(i,B.t);if(s>=0)c[s]++}
  $('#legend').innerHTML=STATUS.map((s,k)=>`<button class="legend-row" data-s="${k}" aria-pressed="${!!B.statusOn[k]}"><span class="sw" style="background:${SC[k]}"></span>${s.l}<span class="n">${fmtN(c[k])}</span></button>`).join('')}
 $('#legend').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const k=+b.dataset.s;B.statusOn[k]=B.statusOn[k]?0:1;renderLegend();drawBrain()});
@@ -2132,9 +2224,9 @@ $('#spin').oninput=e=>{B.spin=+e.target.value};
 $('#dotSize').oninput=e=>{B.dotScale=+e.target.value;drawBrain()};
 $('#optLabels').onchange=e=>{B.optLabels=e.target.checked;drawBrain()};
 $('#optOuter').onchange=e=>{B.optOuter=e.target.checked;drawBrain()};
-$('#saveLayout').onclick=()=>{try{localStorage.setItem(LAYOUT_KEY,JSON.stringify({mode:B.mode,colorBy:B.colorBy,spin:B.spin,dotScale:B.dotScale,optLabels:B.optLabels,optOuter:B.optOuter,rot:B.rot}));toast('Saved. The Second Brain opens this way next time.')}catch(e){toast('Could not save in this browser.')}};
+$('#saveLayout').onclick=()=>{try{localStorage.setItem(LAYOUT_KEY,JSON.stringify({mode:B.mode,gBg:B.gBg,colorBy:B.colorBy,spin:B.spin,dotScale:B.dotScale,optLabels:B.optLabels,optOuter:B.optOuter,rot:B.rot}));toast('Saved. The Second Brain opens this way next time.')}catch(e){toast('Could not save in this browser.')}};
 $('#resetLayout').onclick=()=>{Object.assign(B,{mode:'rings',colorBy:'status',spin:0,dotScale:1,optLabels:true,optOuter:true,k:1,tx:0,ty:0,rot:0});B.focusDom=null;B.selDom=null;renderFocusChip();try{localStorage.removeItem(LAYOUT_KEY)}catch(e){}syncDisplayUI();sizeBrain();toast('Layout reset.')};
-function loadLayoutPrefs(){try{const p=JSON.parse(localStorage.getItem(LAYOUT_KEY)||'null');if(p)Object.assign(B,{mode:p.mode||'rings',colorBy:p.colorBy||'status',spin:+p.spin||0,dotScale:+p.dotScale||1,optLabels:p.optLabels!==false,optOuter:p.optOuter!==false,rot:+p.rot||0})}catch(e){}syncDisplayUI()}
+function loadLayoutPrefs(){try{const p=JSON.parse(localStorage.getItem(LAYOUT_KEY)||'null');if(p)Object.assign(B,{mode:p.mode||'rings',gBg:p.gBg==='dark'?'dark':'light',colorBy:p.colorBy||'status',spin:+p.spin||0,dotScale:+p.dotScale||1,optLabels:p.optLabels!==false,optOuter:p.optOuter!==false,rot:+p.rot||0})}catch(e){}syncDisplayUI()}
 
 /* ============ LEO focus: constrain the conversation to what you are looking at ============ */
 const VIEW_NAMES={leo:'LEO',home:'Home',concept:'Concept page',command:'Command Center',brain:'Second Brain',explore:'Concept Explorer',research:'Research',skills:'Skills catalog',glossary:'Lexicon',ontology:'Ontology',sectors:'Sectors',roadmap:'Roadmap',publishing:'Publishing cycle',admin:'Admin'};
@@ -3293,6 +3385,7 @@ const CHANGELOG=[
   ['improvement','Home','LEO now greets you by name on the Home page.','all'],
   ['feature','Home','What’s new: announcements about updates, new features and news.','all'],
   ['improvement','Navigation','Pages now fade in gently. Admins can adjust the effect and its speed.','all']]},
+ {v:'0.95.021',d:'Dec 25, 2026',items:[['feature','Second Brain','New Graph layout: movable dots of different sizes for domains, areas, sample statements, skills and apps. Choose a white canvas with blue dots or the dark blue reverse. Drag any dot and it stays put; hover to see its links; click to open it.','all']]},
  {v:'0.95.020',d:'Dec 1, 2026',items:[['improvement','Home','Cleaner welcome page: the four large cards moved into an Explore dropdown at the top of Home, and there is more space under the LEO mode icons.','all']]},
  {v:'0.95.019',d:'Nov 30, 2026',items:[['improvement','LEO','The Solution phase is now Solve, so every phase is an action: Listen, Analyze, Probe, Solve, Treat.','all'],['improvement','Home','What’s new moved from the Home page into a bell in the top bar, with an unread count. Home is cleaner.','all']]},
  {v:'0.95.018',d:'Nov 30, 2026',items:[['feature','Skills','Service Doctor is in the Skills catalog: the doctor consulting method (listen, analyze, probe, solution, treat) packaged to work in LEO, Claude or any AI assistant.','all']]},
@@ -3313,7 +3406,7 @@ const CHANGELOG=[
  {v:'0.95.002',d:'Nov 29, 2026',items:[['feature','Concept Explorer','Search a concept and explore its satellites in a honeycomb.','all']]},
  {v:'0.95.001',d:'Nov 29, 2026',items:[['feature','Sectors','Industry sectors and subsectors, each with ontology maps at levels 0 to 3.','all'],['feature','Store','Sector packs you can buy (test mode).','all'],['feature','Admin','View as any tier, and set which tier unlocks each capability.','staff'],['improvement','Navigation','A Back button across the app.','all']]}];
 CHANGELOG.sort((a,b)=>b.v.localeCompare(a.v,undefined,{numeric:true}));CHANGELOG.forEach(r=>r.items=r.items.map((x,n)=>({id:r.v+'.'+n,t:x[0],area:x[1],text:x[2],aud:x[3]})));
-const APP_VER='0.95.020';
+const APP_VER='0.95.021';
 const ANN_SEED=[{id:'a4',title:'Meet the Lexicon',type:'feature',ver:'0.95.007',date:'Nov 30, 2026',pin:true,aud:0,live:true,src:['0.95.007.0','0.95.007.1'],body:'The Glossary is now the Lexicon. It opens on a mind map, so you can see broader, narrower and related terms at a glance. Click any term to move to it, or switch to the list to search.'},
  {id:'a3',title:'Resizable LEO window',type:'improvement',ver:'0.95.006',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.006.0'],body:'Drag any edge or corner of the LEO window to make it the size you want. It remembers your choice.'},
  {id:'a2',title:'Start a consultation with LEO',type:'feature',ver:'0.95.003',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.003.0'],body:'Tell LEO what brings you in today. It walks you through listen, analyze, probe, solve and treat, and ends with a consult note you can copy.'},
