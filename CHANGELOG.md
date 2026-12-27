@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.95.022 (Dec 27, 2026)
+- Second Brain: the Graph layout is renamed Dots and now navigates like secondbrainos.dev. Clicking a dot (or its label) flies it to the center, zooms to frame its neighbors and opens a right-hand panel with its details, a primary action and its children and links. Click deeper (domain, area, statement), use the breadcrumb or Esc to go up a level, and Whole map to reset. Brain search flies to the result in Dots. On phones the panel is a bottom sheet.
+
 ## v0.95.021 (Dec 25, 2026)
 - Second Brain: new Graph layout of movable dots in different sizes (USMBOK.md hub, 9 domains, 54 areas, sample statements, skills, routines and apps). White canvas with blue dots by default, or the dark blue reverse with white dots. Drag a dot and it stays put (Re-layout releases them); hover to see its links; click to open. Canvas choice is saved with My layout.
 
