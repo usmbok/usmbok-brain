@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.95.026 (Dec 27, 2026)
+- Second Brain: the map re-centers in the visible space when the window is resized or when Contents, the side panel or the reader open or close. A selected dot stays centered; zoomed Rings, Orbit and Hex views keep their center on resize.
+
 ## v0.95.025 (Dec 27, 2026)
 - Second Brain: Dots is now the default layout. Layouts saved before this release switch to Dots once; a layout saved afterwards is kept.
 
