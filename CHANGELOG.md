@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.95.024 (Dec 27, 2026)
+- Second Brain Dots: optional 3D view (Flat or 3D) that slowly spins when idle, turns a selected dot to the front, and can be dragged to orbit; Lexicon term chips on statements and areas, with a term panel (definition, areas that lean on it hardest with bars, often alongside, where it is used); back and forward history; keyboard shortcuts (arrows, Enter, Esc/Backspace, [ ], C, R, 3, H, /); clickable legend filters; Leans on (sources) and Shares sources with (related areas) in the side panel; richer hover cards. 3D and spin choices are saved with My layout.
+
 ## v0.95.023 (Dec 27, 2026)
 - Second Brain Dots, matched to Ian's reference video: a Contents panel (domains, areas, sample statements) that follows the selection; dots float gently when nothing is selected and settle when one is; eased fades on dimming and panel content; a Read the area reader with every statement, previous and next area; previous and next links in the side panel.
 
