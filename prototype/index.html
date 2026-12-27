@@ -797,6 +797,24 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
 .dotbody .btn.dotgo{align-self:flex-start;margin:4px 0 2px;background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600;padding:8px 14px}
 .dotsec{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:5px;margin-top:10px}
 .dotp{transition:opacity .2s}
+
+.dotnav{display:flex;gap:6px}
+.dotfade{animation:dotfade .35s ease}@keyframes dotfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.dotbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dotbtns .btn.dotgo{margin:4px 0 2px}
+.dotpn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.dotpn button{display:flex;flex-direction:column;gap:2px;text-align:left;padding:8px 10px;border:1px solid var(--line-2);border-radius:9px;background:var(--surface);color:var(--fg);font:inherit;font-size:12.5px;cursor:pointer;min-width:0}.dotpn button.nx{text-align:right;align-items:flex-end}.dotpn button:hover{border-color:var(--accent)}.dotpn .faint{font-size:11px}
+.dottoc{position:absolute;left:12px;top:76px;bottom:56px;width:min(290px,25%);z-index:4;overflow:auto;background:color-mix(in srgb,var(--surface) 95%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line-2);border-radius:14px;box-shadow:var(--shadow);padding:0 6px 10px;animation:tocin .3s ease}
+@keyframes tocin{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.tochd{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:10px 6px 8px;background:var(--surface);z-index:1;font-size:13px}
+.tocrow{display:flex;align-items:center;gap:7px;width:100%;padding:5px 6px;border:0;border-radius:7px;background:none;color:var(--fg);font:inherit;font-size:12.5px;text-align:left;cursor:pointer}.tocrow:hover{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.tocrow .grow{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tocrow .mono{font-size:11px;color:var(--muted)}.tocrow .faint{font-size:11px;font-variant-numeric:tabular-nums}
+.tocdom{font-weight:600;margin-top:4px}.tocdom i{width:8px;height:8px;border-radius:50%;flex:none}
+.tocarea{padding-left:22px;color:var(--muted)}.tocst{padding-left:44px;font-size:11.5px;color:var(--muted)}.tocst .grow{font-family:"IBM Plex Mono",monospace}
+.tocrow.cur{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--fg);box-shadow:inset 2px 0 0 var(--accent)}
+.dotread{position:absolute;top:66px;right:12px;bottom:56px;width:min(720px,56%);z-index:5;overflow:auto;background:var(--surface);border:1px solid var(--line-2);border-radius:14px;box-shadow:var(--shadow);animation:dotin .35s ease}
+.rdhd{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted);z-index:1}
+.rdbody{padding:18px 28px 28px;max-width:680px}.rdbody h2{margin:6px 0 4px;font-size:26px;line-height:1.2}
+.rdst{padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.rdst:hover p{color:var(--accent)}.rdst p{margin:6px 0 0;font-size:15.5px;line-height:1.6}.rdid{display:flex;gap:10px;align-items:center;font-size:12.5px}
+@media (max-width:760px){.dottoc{left:8px;right:8px;width:auto;top:8px;bottom:auto;max-height:calc(54% - 64px);z-index:6}.dotread{left:8px;right:8px;width:auto;top:8px;bottom:8px}.rdbody{padding:14px 16px 80px}}
 </style>
 
 <div class="backdrop" aria-hidden="true"><img class="pz pz-light" src="puzzle-light.png" alt=""><img class="pz pz-dark" src="puzzle-dark.png" alt=""><canvas id="amb"></canvas></div>
@@ -835,7 +853,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
     <span class="demochip" id="demoChip" hidden title="You are viewing the shared demo at Level 1">Demo · Level 1</span>
     <button class="iconbtn annbell" id="annBell" aria-haspopup="dialog" aria-expanded="false" aria-controls="annPop" title="What's new" aria-label="What's new"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="annn" id="annN" hidden></span></button>
     <div class="annpop" id="annPop" role="dialog" aria-label="What's new" hidden></div>
-    <span class="appver" id="appVer" title="Prototype version">v0.95.022</span>
+    <span class="appver" id="appVer" title="Prototype version">v0.95.023</span>
   </header>
 
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle"><div class="gatecard" id="gateCard"><p class="faint" style="margin:0">Checking access…</p></div></div>
@@ -897,7 +915,9 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
         <div class="stage" id="stage">
           <canvas id="brain" aria-label="Radial map of the statement library"></canvas>
           <aside class="dotp" id="dotPanel" hidden aria-label="Selected dot"></aside>
-          <div class="dotnav" id="dotNav" hidden><button class="btn small" id="dotHome" title="Back to the whole map">⌂ Whole map</button></div>
+          <div class="dotnav" id="dotNav" hidden><button class="btn small" id="dotToc" aria-expanded="false" title="Table of contents">☰ Contents</button><button class="btn small" id="dotHome" title="Back to the whole map">⌂ Whole map</button></div>
+          <nav class="dottoc" id="dotTocP" hidden aria-label="Contents"></nav>
+          <article class="dotread" id="dotRead" hidden aria-label="Reader"></article>
           <div class="overlay ov-key" id="ovKey">
             <button class="btn small ghost" id="keyBtn" aria-expanded="false" style="align-self:flex-start;padding:2px 6px">Key ▸</button>
             <div id="keyBody" hidden style="display:flex;flex-direction:column;gap:3px"><strong style="font-family:var(--font-d)">Rings, from the center</strong>
@@ -1534,7 +1554,7 @@ function hitTest(mx,my){const[wx,wy]=toWorld(mx,my);
     return{type:'domain',di}}}}
  return null}
 const tip=$('#tip');
-function showTip(h,e){if(!h){tip.hidden=true;return}let html='';
+function showTip(h,e){if(!h){tip.hidden=true;return}let html='';if(B.mode==='graph'&&G&&G.sel&&G.hover===G.sel){tip.hidden=true;return}
  if(h.type==='stmt'){const i=h.i,a=areas[st.area[i]],s=statusAt(i,B.t);html=`<div class="idtag">${sid(i)}</div><div style="margin:3px 0">${applyLens(stmtText(i).slice(0,150))}${stmtText(i).length>150?'…':''}</div><span class="pill"><span class="d" style="background:${SC[s]}"></span>${STATUS[s].l}</span> <span class="faint">${a.name}</span>`}
  else if(h.type==='area'){const a=areas[h.ai],S=areaStats(h.ai,B.t);html=`<strong>${a.id} ${esc(a.name)}</strong><br><span class="muted">${fmtN(S.tot)} statements · ${S.c[3]} stale · ${S.c[1]+S.c[2]} draft or in review</span>`}
  else if(h.type==='domain'){const d=domains[h.di];html=`<strong>${d.code} ${esc(d.name)}</strong><br><span class="muted">${d.orient==='in'?'Inside-Out':d.orient==='out'?'Outside-In':'Orientation not set'} · ${d.areas.length} areas</span>`}
@@ -1602,23 +1622,25 @@ function graphTick(){const N=G.nodes,a=G.alpha;if(a<.004)return;
  for(const l of G.links){const dx=l.b.x-l.a.x,dy=l.b.y-l.a.y,d=Math.hypot(dx,dy)||1,f=(d-l.d)/d*l.k*a*.5;l.a.vx+=dx*f;l.a.vy+=dy*f;l.b.vx-=dx*f;l.b.vy-=dy*f}
  for(const n of N){n.vx+=(G.cx-n.x)*.0015*a;n.vy+=(G.cy-n.y)*.0015*a;if(n.pin||(drag&&drag.node===n)){n.vx=n.vy=0;continue}const v=Math.hypot(n.vx,n.vy);if(v>12){n.vx*=12/v;n.vy*=12/v}n.x+=n.vx;n.y+=n.vy;n.vx*=.55;n.vy*=.55}
  G.alpha*=.985}
-function graphHit(wx,wy){if(!G)return null;let best=null,bd=1e9;for(const n of G.nodes){if(!graphVisible(n))continue;const d=Math.hypot(wx-n.x,wy-n.y),lim=n.r+Math.max(3,5/B.k);if(d<lim&&d-n.r<bd){bd=d-n.r;best=n}}return best}
+function graphHit(wx,wy){if(!G)return null;let best=null,bd=1e9;for(const n of G.nodes){if(!graphVisible(n))continue;const d=Math.hypot(wx-n.x-(n.dx||0),wy-n.y-(n.dy||0)),lim=n.r+Math.max(3,5/B.k);if(d<lim&&d-n.r<bd){bd=d-n.r;best=n}}return best}
 function graphSavePins(){if(!G)return;const P={};G.nodes.forEach(n=>{if(n.pin)P[n.key]=[Math.round(n.x-G.cx),Math.round(n.y-G.cy)]});try{localStorage.setItem(GKEY,JSON.stringify(P))}catch(_){}}
 function hexPath(c,x,y,r){c.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3;c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}c.closePath()}
 function paintGraph(now){if(!G)graphEnsure();const c=cx2,W=B.W,H=B.H,k=B.k,P=graphPal(B.gBg==='dark');
  if(!reduceMotion&&G.alpha>.004)graphTick();
  c.setTransform(dpr,0,0,dpr,0,0);const gr=c.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.75);gr.addColorStop(0,P.bg);gr.addColorStop(1,P.bg2);c.fillStyle=gr;c.fillRect(0,0,W,H);
  c.fillStyle=P.grid;const gs=26*Math.max(.6,Math.min(2,k));for(let x=((B.tx%gs)+gs)%gs;x<W;x+=gs)for(let y=((B.ty%gs)+gs)%gs;y<H;y+=gs)c.fillRect(x,y,1.2,1.2);
- const X=n=>n.x*k+B.tx,Y=n=>n.y*k+B.ty;
+ const tt=reduceMotion?0:now/1000,idle=!G.sel&&!G.hover&&!drag,amp=idle?1:.35;G.amp=(G.amp==null?amp:G.amp+(amp-G.amp)*.04);
+ for(const n of G.nodes){if(n.ph==null){n.ph=Math.random()*6.283;n.sp=.25+Math.random()*.35}const a=n.kind==='hub'?0:(n.kind==='stmt'?4.5:n.kind==='area'?3.2:2.4)*G.amp;n.dx=Math.sin(tt*n.sp+n.ph)*a;n.dy=Math.cos(tt*n.sp*.8+n.ph*1.3)*a}
+ const X=n=>(n.x+(n.dx||0))*k+B.tx,Y=n=>(n.y+(n.dy||0))*k+B.ty;
  const hv=G.hover&&graphVisible(G.hover)?G.hover:null,fd=B.focusDom;
  const sl=G.sel&&G.sel.kind!=='hub'?G.sel:null;const lit=n=>{if(hv)return n===hv||hv.nb.has(n);if(sl)return n===sl||sl.nb.has(n)||n.kind==='hub'||(sl.kind==='stmt'&&n.kind==='dom'&&n.di===sl.di);if(fd!=null)return n.kind==='hub'||n.di===fd;return true};
  // links
  c.lineWidth=Math.max(.4,.7*Math.sqrt(k));
  for(const l of G.links){if(!graphVisible(l.a)||!graphVisible(l.b))continue;const on=lit(l.a)&&lit(l.b);const hot=hv&&(l.a===hv||l.b===hv);
-  c.strokeStyle=P.link+(hot?.75:on?(l.k<.1?.14:.26):.05)+')';c.beginPath();c.moveTo(X(l.a),Y(l.a));c.lineTo(X(l.b),Y(l.b));c.stroke()}
+  c.strokeStyle=P.link+((hot?.75:on?(l.k<.1?.14:.26):.05)*Math.min(l.a.al==null?1:l.a.al,l.b.al==null?1:l.b.al)/(on?1:.16)*(on?1:.16))+')';c.beginPath();c.moveTo(X(l.a),Y(l.a));c.lineTo(X(l.b),Y(l.b));c.stroke()}
  // nodes, small first so big ones sit on top
  const order=G.nodes.filter(graphVisible).sort((p,q)=>p.r-q.r);
- for(const n of order){const x=X(n),y=Y(n),r=n.r*Math.sqrt(k)*(n.kind==='stmt'?B.dotScale:1),on=lit(n);c.globalAlpha=on?1:.18;
+ for(const n of order){const x=X(n),y=Y(n),r=n.r*Math.sqrt(k)*(n.kind==='stmt'?B.dotScale:1),on=lit(n);n.al=n.al==null?1:n.al+((on?1:.16)-n.al)*(reduceMotion?1:.12);c.globalAlpha=n.al;
   const col=n.kind==='hub'?P.hub:(n.kind==='skill'||n.kind==='app'||n.kind==='routine')?P.tool:P.dom(n.di);
   if(n.kind==='hub'||n.kind==='dom'||n.kind==='area'){c.fillStyle=P.halo+(n.kind==='area'?.06:.08)+')';c.beginPath();c.arc(x,y,r*1.75,0,7);c.fill();c.strokeStyle=P.halo+'.18)';c.lineWidth=1;c.stroke()}
   c.fillStyle=col;if(n.hexs){hexPath(c,x,y,r*1.1);c.fill();if(n.kind==='app'&&APPS[+n.key.slice(1)].cos){c.strokeStyle=COS.st==='on'?'#2FB67C':P.fg;c.lineWidth=1.5;c.stroke()}}else{c.beginPath();c.arc(x,y,r,0,7);c.fill()}
@@ -1629,7 +1651,7 @@ function paintGraph(now){if(!G)graphEnsure();const c=cx2,W=B.W,H=B.H,k=B.k,P=gra
  c.textBaseline='middle';
  G.lbox=[];const pri=n=>n===hv||n===sl?0:sl&&sl.nb.has(n)?1:n.kind==='hub'?1:n.kind==='dom'?2:hv&&hv.nb.has(n)?3:n.kind==='area'?4:5;const boxes=[];
  for(const n of order.slice().sort((p,q)=>pri(p)-pri(q))){const on=lit(n);let show=(sl&&(n===sl||sl.nb.has(n)))||n.kind==='hub'||n.kind==='dom'||(n.kind==='area'&&B.optLabels&&(k>=.95||on&&(hv||fd!=null)))||(hv&&(n===hv||(hv.nb.has(n)&&n.kind!=='stmt')))||(n.kind==='skill'&&B.optLabels&&k>=1.3);if(!show||!n.lab)continue;
-  const x=X(n),y=Y(n),r=n.r*Math.sqrt(k);c.globalAlpha=on?1:.25;
+  const x=X(n),y=Y(n),r=n.r*Math.sqrt(k);c.globalAlpha=Math.max(.2,n.al==null?1:n.al);
   if(n.kind==='hub'){c.font='700 14px "IBM Plex Mono",monospace';c.textAlign='center';c.fillStyle=P.fg;const hy=y+r*1.75+12;c.fillText(n.lab,x,hy);boxes.push({x0:x-40,y0:hy-9,x1:x+40,y1:hy+9});continue}
   c.font=n===sl?'700 14px Inter,system-ui,sans-serif':n.kind==='dom'?'700 13px Inter,system-ui,sans-serif':n.kind==='area'?'500 11px Inter,system-ui,sans-serif':'500 11px Inter,system-ui,sans-serif';
   c.textAlign='left';const mx=n===sl?60:34,t=n.lab.length>mx?n.lab.slice(0,mx-1)+'…':n.lab;const tx=x+r*(n.kind==='stmt'?1.6:1.85)+4;
@@ -1654,25 +1676,25 @@ function camTo(k,tx,ty,ms){cancelAnimationFrame(camAnim);if(reduceMotion||!ms){B
 const DOTZ={hub:1,dom:2.6,area:4.2,stmt:6,skill:3.4,routine:3.4,app:3.4};
 function dotParent(n){if(!n||n.kind==='hub')return null;if(n.kind==='stmt')return G.byKey['a'+n.ai];if(n.kind==='area')return G.byKey['d'+n.di];return G.byKey.hub}
 function dotPath(n){const p=[];for(let x=n;x;x=dotParent(x))p.unshift(x);return p}
-function dotFocusPoint(){const mob=B.W<760;return mob?[B.W/2,B.H*.28]:[(B.W-Math.min(380,B.W*.4)-24)/2,(B.H-40)/2]}
+function dotFocusPoint(){const mob=B.W<760;if(mob)return[B.W/2,B.H*.28];const L=$('#dotTocP')&&!$('#dotTocP').hidden?Math.min(290,B.W*.25)+12:0;return[L+(B.W-L-Math.min(380,B.W*.4)-24)/2,(B.H-40)/2]}
 function dotSelect(n){if(!G)return;if(n.kind==='hub'){dotHome();return}G.sel=n;B.focusDom=null;tip.hidden=true;
  const [fx,fy]=dotFocusPoint(),fk=G.fit?G.fit.k:1;const ds=[...n.nb].filter(m=>m.kind!=='hub'&&graphVisible(m)).map(m=>Math.hypot(m.x-n.x,m.y-n.y)).sort((a,b)=>a-b);
  const rr=ds.length?ds[Math.min(ds.length-1,Math.floor(ds.length*.92))]:60,half=Math.min(fx,fy,B.W<760?B.W/2:fx)*.82;
  const k=Math.max(fk*1.3,Math.min(fk*DOTZ[n.kind],half/Math.max(rr+n.r,30)));camTo(k,fx-n.x*k,fy-n.y*k,1400);renderDotPanel()}
 function dotStmt(i){const n=G.byKey['s'+i];if(n){dotSelect(n);return}const A=G.byKey['a'+st.area[i]];if(!A)return;
  const v={kind:'stmt',key:'s'+i,si:i,ai:A.ai,di:A.di,r:2.4,x:A.x,y:A.y,nb:new Set([A]),h:{type:'stmt',i},lab:sid(i),virt:true};dotSelect(v)}
-function dotHome(){if(!G)return;G.sel=null;$('#dotPanel').hidden=true;$('#dotNav').hidden=true;const f=G.fit||{k:1,tx:0,ty:0};camTo(f.k,f.tx,f.ty,1400)}
+function dotHome(){if(!G)return;G.sel=null;$('#dotPanel').hidden=true;dotReadClose();renderToc();const f=G.fit||{k:1,tx:0,ty:0};camTo(f.k,f.tx,f.ty,1400)}
 function dotUp(){if(!G||!G.sel)return false;const p=dotParent(G.sel);if(!p||p.kind==='hub')dotHome();else dotSelect(p);return true}
 function dotRow(n,extra){const lbl=n.kind==='stmt'?`<span class="mono">${sid(n.si)}</span> ${applyLens(esc(stmtText(n.si).slice(0,90)))}${stmtText(n.si).length>90?'…':''}`:esc(n.lab||'');
  return`<button class="dotrow" data-dotk="${n.key}"><span class="dotsw ${n.hexs?'hx':''}" style="background:${graphPal(false).dom(n.di||0)}"></span><span class="dotrl">${lbl}</span>${extra?`<span class="faint">${extra}</span>`:''}</button>`}
-function renderDotPanel(){const n=G.sel,el=$('#dotPanel');if(!n){el.hidden=true;return}$('#dotNav').hidden=false;
+function renderDotPanel(){const n=G.sel,el=$('#dotPanel');renderToc();if(!n){el.hidden=true;return}
  const crumbs=dotPath(n).map((x,i,a)=>i<a.length-1?`<button class="dotcr" data-dotk="${x.key}">${esc(x.kind==='hub'?'Whole map':x.kind==='dom'?domains[x.di].code:x.kind==='area'?areas[x.ai].id:x.lab)}</button><span class="faint">›</span>`:`<span>${esc(x.kind==='stmt'?sid(x.si):x.kind==='dom'?domains[x.di].code:x.kind==='area'?areas[x.ai].id:x.lab)}</span>`).join('');
  let h='',kids=[],rel=[];
  if(n.kind==='dom'){const d=domains[n.di],tot=d.areas.reduce((m,ai)=>m+areas[ai].stmts.length,0);
   h=`<div class="doteb"><i style="background:${graphPal(false).dom(n.di)}"></i>Domain · ${d.orient==='in'?'Inside-Out':d.orient==='out'?'Outside-In':'Orientation not set'}</div><h3>${d.code} ${esc(d.name)}</h3><div class="dotstats"><span><b>${d.areas.length}</b> areas</span><span><b>${fmtN(tot)}</b> statements</span></div><button class="btn dotgo" data-dotk="${G.byKey['a'+d.areas[0]]?G.byKey['a'+d.areas[0]].key:''}">Start with ${areas[d.areas[0]].id} →</button>`;
   kids=d.areas.map(ai=>G.byKey['a'+ai]).filter(Boolean);h+=`<div class="dotsec"><span>Knowledge areas</span><span>${kids.length}</span></div>`+kids.map(k=>dotRow(k,fmtN(areas[k.ai].stmts.length))).join('')}
  else if(n.kind==='area'){const a=areas[n.ai],S=areaStats(n.ai,B.t);
-  h=`<div class="doteb"><i style="background:${graphPal(false).dom(n.di)}"></i>Knowledge area · ${domains[a.d].code} ${esc(domains[a.d].short)}</div><h3>${a.id} ${esc(a.name)}</h3><div class="dotstats"><span><b>${fmtN(S.tot)}</b> statements</span><span><b>${S.c[3]}</b> stale</span><span><b>${S.c[1]+S.c[2]}</b> draft or in review</span></div><button class="btn dotgo" data-dotopen="1">Open all ${fmtN(S.tot)} statements →</button>`;
+  h=`<div class="doteb"><i style="background:${graphPal(false).dom(n.di)}"></i>Knowledge area · ${domains[a.d].code} ${esc(domains[a.d].short)}</div><h3>${a.id} ${esc(a.name)}</h3><div class="dotstats"><span><b>${fmtN(S.tot)}</b> statements</span><span><b>${S.c[3]}</b> stale</span><span><b>${S.c[1]+S.c[2]}</b> draft or in review</span></div><div class="dotbtns"><button class="btn dotgo" data-dotread="${n.ai}">Read the area →</button><button class="btn small" data-dotopen="1">Open in drawer</button></div>`;
   kids=[...n.nb].filter(x=>x.kind==='stmt');h+=`<div class="dotsec"><span>Sample statements on the map</span><span>${kids.length}</span></div>`+kids.map(k=>dotRow(k)).join('')}
  else if(n.kind==='stmt'){const i=n.si,s=statusAt(i,B.t),a=areas[st.area[i]];
   h=`<div class="doteb"><i style="background:${graphPal(false).dom(n.di)}"></i>Statement · ${a.id} ${esc(a.name)}</div><h3 class="mono">${sid(i)}</h3><p class="dottext">${applyLens(esc(stmtText(i)))}</p><div class="dotstats"><span class="pill"><span class="d" style="background:${SC[s]}"></span>${STATUS[s]?STATUS[s].l:''}</span><span>Version <b>${st.version[i]}</b></span><span><b>${(st.refs[i]||[]).length}</b> sources</span></div><button class="btn dotgo" data-dotopen="1">Open the statement →</button>`;
@@ -1680,29 +1702,65 @@ function renderDotPanel(){const n=G.sel,el=$('#dotPanel');if(!n){el.hidden=true;
   const sib=[...(G.byKey['a'+n.ai]||{nb:new Set()}).nb].filter(x=>x.kind==='stmt'&&x!==n);if(sib.length)h+=`<div class="dotsec"><span>More in ${a.id}</span><span>${sib.length}</span></div>`+sib.map(k=>dotRow(k)).join('')}
  else{const t=n.kind==='skill'?SKILLS[n.h.ref]:n.kind==='app'?APPS[n.h.ref]:ROUTINES[n.h.ref];
   h=`<div class="doteb"><i style="background:${graphPal(false).tool}"></i>${n.kind==='skill'?'Skill':n.kind==='app'?'Application':'Routine'}</div><h3>${esc(n.lab)}</h3>${t&&t.desc?`<p class="dottext">${esc(t.desc)}</p>`:''}${n.kind==='app'&&t&&t.cos?`<p class="dottext">${COS.st==='on'?'Connector: connected':'Connector: not connected'}</p>`:''}<button class="btn dotgo" data-dotopen="1">Open →</button>`}
- el.innerHTML=`<div class="dothd"><div class="dotcrumbs">${crumbs}</div><button class="btn small ghost" id="dotX" aria-label="Close and go back up a level" title="Back up a level (Esc)">×</button></div><div class="dotbody">${h}</div>`;el.hidden=false;el.scrollTop=0}
+ h+=dotPrevNext(n);el.innerHTML=`<div class="dothd"><div class="dotcrumbs">${crumbs}</div><button class="btn small ghost" id="dotX" aria-label="Close and go back up a level" title="Back up a level (Esc)">×</button></div><div class="dotbody dotfade">${h}</div>`;el.hidden=false;el.scrollTop=0}
 $('#dotPanel').addEventListener('click',e=>{const b=e.target.closest('[data-dotk]');if(b){const n=G.byKey[b.dataset.dotk];if(n)dotSelect(n);return}
  if(e.target.closest('#dotX')){dotUp();return}if(e.target.closest('[data-dotopen]')&&G.sel)openHit(G.sel.h)});
 $('#dotPanel').addEventListener('pointerover',e=>{const b=e.target.closest('[data-dotk]');G.hover=b?G.byKey[b.dataset.dotk]||null:null;drawBrain()});
 $('#dotPanel').addEventListener('pointerleave',()=>{G.hover=null;drawBrain()});
 $('#dotHome').onclick=dotHome;
+/* ---- Dots: contents, reader, previous/next ---- */
+const dotCol=n=>graphPal(false).dom(n.di||0);
+function dotSiblings(n){if(n.kind==='dom')return domains.map((_,i)=>G.byKey['d'+i]).filter(Boolean);if(n.kind==='area')return domains[n.di].areas.map(ai=>G.byKey['a'+ai]).filter(Boolean);
+ if(n.kind==='stmt'){const A=G.byKey['a'+n.ai];return A?[...A.nb].filter(x=>x.kind==='stmt'):[]}return[]}
+function dotPrevNext(n){const sb=dotSiblings(n),i=sb.indexOf(n);if(i<0||sb.length<2)return'';const p=sb[i-1],q=sb[i+1];const nm=x=>esc(x.kind==='stmt'?sid(x.si):x.kind==='dom'?domains[x.di].code+' '+domains[x.di].short:areas[x.ai].id+' '+areas[x.ai].name);
+ return`<div class="dotpn">${p?`<button data-dotk="${p.key}"><span class="faint">← previous</span>${nm(p)}</button>`:'<span></span>'}${q?`<button data-dotk="${q.key}" class="nx"><span class="faint">next →</span>${nm(q)}</button>`:''}</div>`}
+const TOCOPEN=new Set();
+function renderToc(){const el=$('#dotTocP');if(!el||el.hidden||!G)return;const sl=G.sel,cd=sl&&sl.di!=null?sl.di:-1,ca=sl&&sl.ai!=null?sl.ai:-1;
+ el.innerHTML=`<div class="tochd"><strong>Contents</strong><button class="btn small ghost" id="tocX" aria-label="Close contents">×</button></div>`+domains.map((d,di)=>{if(!domOk(d))return'';const open=di===cd||TOCOPEN.has(di);const tot=d.areas.reduce((m,ai)=>m+areas[ai].stmts.length,0);
+  return`<div class="tocd"><button class="tocrow tocdom${di===cd&&ca<0?' cur':''}" data-dotk="d${di}" aria-expanded="${open}"><i style="background:${dotCol({di})}"></i><span class="mono">${d.code}</span><span class="grow">${esc(d.short)}</span><span class="faint">${fmtN(tot)}</span></button>
+  ${open?d.areas.map(ai=>{const a=areas[ai],ao=ai===ca;const kids=ao&&G.byKey['a'+ai]?[...G.byKey['a'+ai].nb].filter(x=>x.kind==='stmt'):[];
+   return`<button class="tocrow tocarea${ao&&sl.kind==='area'?' cur':''}" data-dotk="a${ai}"><span class="mono">${a.id.slice(3)}</span><span class="grow">${esc(a.name)}</span><span class="faint">${fmtN(a.stmts.length)}</span></button>`+kids.map(k=>`<button class="tocrow tocst${sl===k?' cur':''}" data-dotk="${k.key}"><span class="grow">${sid(k.si)}</span></button>`).join('')}).join(''):''}</div>`}).join('');
+ const c=el.querySelector('.cur');if(c)c.scrollIntoView({block:'nearest'})}
+function tocToggle(force){const el=$('#dotTocP');const open=force!=null?force:el.hidden;el.hidden=!open;$('#dotToc').setAttribute('aria-expanded',open);if(open)renderToc()}
+$('#dotToc').onclick=()=>tocToggle();
+$('#dotTocP').addEventListener('click',e=>{if(e.target.closest('#tocX')){tocToggle(false);return}const b=e.target.closest('[data-dotk]');if(!b)return;const n=G.byKey[b.dataset.dotk];if(!n)return;
+ if(n.kind==='dom'&&G.sel===n){TOCOPEN.has(n.di)?TOCOPEN.delete(n.di):TOCOPEN.add(n.di);renderToc();return}if(n.kind==='dom')TOCOPEN.add(n.di);if(B.W<760)tocToggle(false);dotSelect(n)});
+$('#dotTocP').addEventListener('pointerover',e=>{const b=e.target.closest('[data-dotk]');G.hover=b?G.byKey[b.dataset.dotk]||null:null});
+$('#dotTocP').addEventListener('pointerleave',()=>{G.hover=null});
+let RD={ai:-1,n:60};
+function dotRead(ai){RD={ai,n:60};const el=$('#dotRead'),a=areas[ai],d=domains[a.d],sib=d.areas,ix=sib.indexOf(ai);
+ const list=a.stmts.filter(i=>statusAt(i,B.t)>=0);
+ const body=list.slice(0,RD.n).map(i=>{const s=statusAt(i,B.t);return`<section class="rdst" data-rdi="${i}"><div class="rdid"><span class="mono">${sid(i)}</span><span class="pill"><span class="d" style="background:${SC[s]}"></span>${STATUS[s].l}</span></div><p>${applyLens(esc(stmtText(i)))}</p></section>`}).join('');
+ el.innerHTML=`<div class="rdhd"><span><span class="mono">${d.code}</span> · ${esc(d.short)} · area ${ix+1} of ${sib.length}</span><button class="btn small ghost" id="rdX" aria-label="Close the reader" title="Close (Esc)">×</button></div>
+ <div class="rdbody dotfade"><div class="doteb"><i style="background:${dotCol({di:a.d})}"></i>Knowledge area</div><h2>${a.id} ${esc(a.name)}</h2><p class="muted">${fmtN(list.length)} statements. Click a statement to see it on the map.</p>${body}
+ ${list.length>RD.n?`<button class="btn small" id="rdMore">Show all ${fmtN(list.length)}</button>`:''}
+ <div class="dotpn">${ix>0?`<button data-rda="${sib[ix-1]}"><span class="faint">← previous area</span>${areas[sib[ix-1]].id} ${esc(areas[sib[ix-1]].name)}</button>`:'<span></span>'}${ix<sib.length-1?`<button class="nx" data-rda="${sib[ix+1]}"><span class="faint">next area →</span>${areas[sib[ix+1]].id} ${esc(areas[sib[ix+1]].name)}</button>`:''}</div></div>`;
+ el.hidden=false;el.scrollTop=0;$('#dotPanel').hidden=true;const A=G.byKey['a'+ai];if(A&&G.sel!==A){G.sel=A;const [fx,fy]=dotReadFocus();const k=Math.max(B.k,(G.fit?G.fit.k:1)*2.4);camTo(k,fx-A.x*k,fy-A.y*k,1400)}renderToc()}
+function dotReadFocus(){const rw=Math.min(720,B.W*.56)+24,L=!$('#dotTocP').hidden?Math.min(290,B.W*.25)+12:0;return B.W<760?[B.W/2,B.H*.18]:[L+(B.W-L-rw)/2,(B.H-40)/2]}
+function dotReadClose(){const el=$('#dotRead');if(el.hidden)return false;el.hidden=true;if(G&&G.sel)renderDotPanel();return true}
+$('#dotRead').addEventListener('click',e=>{if(e.target.closest('#rdX')){dotReadClose();return}if(e.target.closest('#rdMore')){RD.n=1e9;const sc=$('#dotRead').scrollTop;dotRead(RD.ai);RD.n=1e9;$('#dotRead').scrollTop=sc;return}
+ const a=e.target.closest('[data-rda]');if(a){dotRead(+a.dataset.rda);return}const st0=e.target.closest('[data-rdi]');if(st0){$('#dotRead').hidden=true;dotStmt(+st0.dataset.rdi)}});
+$('#dotPanel').addEventListener('click',e=>{const b=e.target.closest('[data-dotread]');if(b)dotRead(+b.dataset.dotread)});
+addEventListener('keydown',e=>{if(e.key!=='Escape'||viewNow!=='brain'||B.mode!=='graph'||!G)return;if(e.target.matches&&e.target.matches('input,textarea,[contenteditable]'))return;
+ if(!$('#dotRead').hidden){e.stopImmediatePropagation();dotReadClose();return}if(!$('#dotTocP').hidden&&!G.sel){e.stopImmediatePropagation();tocToggle(false)}},true);
+
 addEventListener('keydown',e=>{if(e.key!=='Escape'||viewNow!=='brain'||B.mode!=='graph'||!G||!G.sel)return;if(drawer.classList.contains('open'))return;if(e.target.matches&&e.target.matches('input,textarea,[contenteditable]'))return;dotUp()},true);
 
 $('#gLabels').addEventListener('change',e=>{B.optLabels=e.target.checked;$('#optLabels').checked=B.optLabels;drawBrain()});
 $('#gOuter').addEventListener('change',e=>{B.optOuter=e.target.checked;$('#optOuter').checked=B.optOuter;drawBrain()});
 $('#gSave').onclick=()=>{graphSavePins();$('#saveLayout').click()};
-$('#gRelayout').onclick=()=>{try{localStorage.removeItem(GKEY)}catch(_){}G=null;$('#dotPanel').hidden=true;$('#dotNav').hidden=true;B.k=1;B.tx=0;B.ty=0;graphEnsure();drawBrain()};
+$('#gRelayout').onclick=()=>{try{localStorage.removeItem(GKEY)}catch(_){}G=null;$('#dotPanel').hidden=true;$('#dotRead').hidden=true;B.k=1;B.tx=0;B.ty=0;graphEnsure();drawBrain()};
 $('#zReset').addEventListener('click',()=>{if(B.mode==='graph'&&G&&G.fit){B.k=G.fit.k;B.tx=G.fit.tx;B.ty=G.fit.ty;drawBrain()}});
 
 /* ============ brain controls ============ */
 function setSeg(id,v){$$('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
 function bindSeg(id,fn){$('#'+id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setSeg(id,b.dataset.v);fn(b.dataset.v)})}
-bindSeg('segLayout',v=>{B.mode=v;if(G){G.sel=null}$('#dotPanel').hidden=true;$('#dotNav').hidden=true;B.k=1;B.tx=0;B.ty=0;syncBrainControls();sizeBrain()});
+bindSeg('segLayout',v=>{B.mode=v;if(G){G.sel=null}$('#dotPanel').hidden=true;$('#dotTocP').hidden=true;$('#dotRead').hidden=true;B.k=1;B.tx=0;B.ty=0;syncBrainControls();sizeBrain()});
 bindSeg('segGBg',v=>{B.gBg=v;drawBrain()});
 bindSeg('segColor',v=>{B.colorBy=v;drawBrain()});
 bindSeg('segShade',v=>{B.shade=v;drawBrain()});
 bindSeg('segOrient',v=>{B.orient=v;drawBrain();renderDomList()});
-function syncBrainControls(){const gr=B.mode==='graph';$('#grpColor').hidden=B.mode==='hex'||gr;$('#grpShade').hidden=B.mode!=='hex';$('#grpDisplay').hidden=B.mode==='hex'||gr;$('#grpGraph').hidden=!gr;$('#ovKey').style.visibility=B.mode!=='hex'&&!gr?'visible':'hidden';setSeg('segGBg',B.gBg);$('#gLabels').checked=B.optLabels;$('#gOuter').checked=B.optOuter}
+function syncBrainControls(){const gr=B.mode==='graph';$('#dotNav').hidden=!gr;$('#grpColor').hidden=B.mode==='hex'||gr;$('#grpShade').hidden=B.mode!=='hex';$('#grpDisplay').hidden=B.mode==='hex'||gr;$('#grpGraph').hidden=!gr;$('#ovKey').style.visibility=B.mode!=='hex'&&!gr?'visible':'hidden';setSeg('segGBg',B.gBg);$('#gLabels').checked=B.optLabels;$('#gOuter').checked=B.optOuter}
 function renderLegend(){const c=[0,0,0,0,0];for(let i=0;i<st.area.length;i++){const s=statusAt(i,B.t);if(s>=0)c[s]++}
  $('#legend').innerHTML=STATUS.map((s,k)=>`<button class="legend-row" data-s="${k}" aria-pressed="${!!B.statusOn[k]}"><span class="sw" style="background:${SC[k]}"></span>${s.l}<span class="n">${fmtN(c[k])}</span></button>`).join('')}
 $('#legend').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const k=+b.dataset.s;B.statusOn[k]=B.statusOn[k]?0:1;renderLegend();drawBrain()});
@@ -3458,6 +3516,7 @@ const CHANGELOG=[
   ['improvement','Home','LEO now greets you by name on the Home page.','all'],
   ['feature','Home','What’s new: announcements about updates, new features and news.','all'],
   ['improvement','Navigation','Pages now fade in gently. Admins can adjust the effect and its speed.','all']]},
+ {v:'0.95.023',d:'Dec 27, 2026',items:[['improvement','Second Brain','Dots now works like the reference video: a Contents list of domains, areas and statements that follows where you are, dots that float gently when nothing is selected, smooth fades and flights on every click, a Read the area reader with previous and next, and previous and next links in the side panel.','all']]},
  {v:'0.95.022',d:'Dec 27, 2026',items:[['improvement','Second Brain','The Graph layout is now called Dots. Click a dot to bring it to the center and zoom in, with its details in a panel on the right. Keep clicking to go deeper (domain, area, statement), use the breadcrumb or Esc to go back up, and ⌂ Whole map to start again.','all']]},
  {v:'0.95.021',d:'Dec 25, 2026',items:[['feature','Second Brain','New Graph layout: movable dots of different sizes for domains, areas, sample statements, skills and apps. Choose a white canvas with blue dots or the dark blue reverse. Drag any dot and it stays put; hover to see its links; click to open it.','all']]},
  {v:'0.95.020',d:'Dec 1, 2026',items:[['improvement','Home','Cleaner welcome page: the four large cards moved into an Explore dropdown at the top of Home, and there is more space under the LEO mode icons.','all']]},
@@ -3480,7 +3539,7 @@ const CHANGELOG=[
  {v:'0.95.002',d:'Nov 29, 2026',items:[['feature','Concept Explorer','Search a concept and explore its satellites in a honeycomb.','all']]},
  {v:'0.95.001',d:'Nov 29, 2026',items:[['feature','Sectors','Industry sectors and subsectors, each with ontology maps at levels 0 to 3.','all'],['feature','Store','Sector packs you can buy (test mode).','all'],['feature','Admin','View as any tier, and set which tier unlocks each capability.','staff'],['improvement','Navigation','A Back button across the app.','all']]}];
 CHANGELOG.sort((a,b)=>b.v.localeCompare(a.v,undefined,{numeric:true}));CHANGELOG.forEach(r=>r.items=r.items.map((x,n)=>({id:r.v+'.'+n,t:x[0],area:x[1],text:x[2],aud:x[3]})));
-const APP_VER='0.95.022';
+const APP_VER='0.95.023';
 const ANN_SEED=[{id:'a4',title:'Meet the Lexicon',type:'feature',ver:'0.95.007',date:'Nov 30, 2026',pin:true,aud:0,live:true,src:['0.95.007.0','0.95.007.1'],body:'The Glossary is now the Lexicon. It opens on a mind map, so you can see broader, narrower and related terms at a glance. Click any term to move to it, or switch to the list to search.'},
  {id:'a3',title:'Resizable LEO window',type:'improvement',ver:'0.95.006',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.006.0'],body:'Drag any edge or corner of the LEO window to make it the size you want. It remembers your choice.'},
  {id:'a2',title:'Start a consultation with LEO',type:'feature',ver:'0.95.003',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.003.0'],body:'Tell LEO what brings you in today. It walks you through listen, analyze, probe, solve and treat, and ends with a consult note you can copy.'},
