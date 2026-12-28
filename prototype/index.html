@@ -817,6 +817,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
 .dotbar{flex:0 0 56px;height:4px;border-radius:2px;background:var(--line)}.dotbar i{display:block;height:100%;border-radius:2px;background:var(--accent)}
 .gkeys{font-size:12px;color:var(--muted)}.gkeys summary{cursor:pointer;color:var(--accent)}.gkeys dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:6px 0 0}.gkeys dt{font-family:"IBM Plex Mono",monospace;color:var(--fg)}.gkeys dd{margin:0}
 #dotBack,#dotFwd{min-width:30px;font-size:15px;padding-inline:8px}
+.dotsub{margin:-4px 0 8px;font-weight:600;color:var(--muted,#6b7a90)}.dotov p{font-size:13.5px;line-height:1.55;margin:0 0 8px}.dotovsrc{font-size:11.5px;color:var(--muted,#6b7a90);margin:-2px 0 6px;font-style:italic}
 </style>
 
 <div class="backdrop" aria-hidden="true"><img class="pz pz-light" src="puzzle-light.png" alt=""><img class="pz pz-dark" src="puzzle-dark.png" alt=""><canvas id="amb"></canvas></div>
@@ -855,7 +856,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
     <span class="demochip" id="demoChip" hidden title="You are viewing the shared demo at Level 1">Demo · Level 1</span>
     <button class="iconbtn annbell" id="annBell" aria-haspopup="dialog" aria-expanded="false" aria-controls="annPop" title="What's new" aria-label="What's new"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="annn" id="annN" hidden></span></button>
     <div class="annpop" id="annPop" role="dialog" aria-label="What's new" hidden></div>
-    <span class="appver" id="appVer" title="Prototype version">v0.95.029</span>
+    <span class="appver" id="appVer" title="Prototype version">v0.95.030</span>
   </header>
 
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle"><div class="gatecard" id="gateCard"><p class="faint" style="margin:0">Checking access…</p></div></div>
@@ -1694,7 +1695,7 @@ const DOTZ={hub:1,dom:2.6,area:4.2,stmt:6,skill:3.4,routine:3.4,app:3.4,term:2.2
 function dotParent(n){if(!n||n.kind==='hub')return null;if(n.kind==='stmt')return G.byKey['a'+n.ai];if(n.kind==='area')return G.byKey['d'+n.di];return G.byKey.hub}
 function dotPath(n){const p=[];for(let x=n;x;x=dotParent(x))p.unshift(x);return p}
 function dotFocusPoint(){const mob=B.W<760;if(mob)return[B.W/2,B.H*.28];const L=$('#dotTocP')&&!$('#dotTocP').hidden?Math.min(290,B.W*.25)+12:0;return[L+(B.W-L-Math.min(380,B.W*.4)-24)/2,(B.H-40)/2]}
-function dotSelect(n,o){if(!G)return;if(n.kind==='hub'){dotHome(o);return}if(!(o&&o.nohist))dotHistPush(n);G.sel=n;B.focusDom=null;tip.hidden=true;
+function dotSelect(n,o){if(!G)return;if(n.kind==='hub'){if(!(o&&o.nohist))dotHistPush(n);G.sel=n;B.focusDom=null;tip.hidden=true;dotReadClose();const f=G.fit||{k:1,tx:0,ty:0},sh=B.W<760?0:(Math.min(380,B.W*.4)+24)/2;camTo(f.k,f.tx-sh,f.ty,o&&o.ms!=null?o.ms:1400);if(!(o&&o.keep))renderDotPanel();return}if(!(o&&o.nohist))dotHistPush(n);G.sel=n;B.focusDom=null;tip.hidden=true;
  const [fx,fy]=dotFocusPoint(),fk=G.fit?G.fit.k:1;const ds=[...n.nb].filter(m=>m.kind!=='hub'&&graphVisible(m)).map(m=>Math.hypot(m.x-n.x,m.y-n.y)).sort((a,b)=>a-b);
  const rr=ds.length?ds[Math.min(ds.length-1,Math.floor(ds.length*.92))]:60,half=Math.min(fx,fy,B.W<760?B.W/2:fx)*.82;
  let k=Math.max(fk*1.3,Math.min(fk*DOTZ[n.kind],half/Math.max(rr+n.r,30)));
@@ -1705,10 +1706,15 @@ function dotHome(o){if(!G)return;if(!(o&&o.nohist))dotHistPush(null);G.sel=null;
 function dotUp(){if(!G||!G.sel)return false;const p=dotParent(G.sel);if(!p||p.kind==='hub')dotHome();else dotSelect(p);return true}
 function dotRow(n,extra){const lbl=n.kind==='stmt'?`<span class="mono">${sid(n.si)}</span> ${applyLens(esc(stmtText(n.si).slice(0,90)))}${stmtText(n.si).length>90?'…':''}`:esc(n.lab||'');
  return`<button class="dotrow" data-dotk="${n.key}"><span class="dotsw ${n.hexs?'hx':''}" style="background:${graphPal(false).dom(n.di||0)}"></span><span class="dotrl">${lbl}</span>${extra?`<span class="faint">${extra}</span>`:''}</button>`}
+function hubHTML(){const all=st.area.length,real=realCount(st.area.map((_,i)=>i));const O=BOOK&&BOOK.overview;
+ let h=`<div class="doteb"><i style="background:${graphPal(false).hub||'#0B2A4A'}"></i>Master home · USMBOK.md</div><h3>USMBOK<sup>®</sup></h3><p class="dotsub">Universal Service Management Body of Knowledge</p><div class="dotstats"><span><b>${domains.length}</b> domains</span><span><b>${areas.length}</b> areas</span><span><b>${fmtN(real)}</b> real statements</span><span class="faint">${fmtN(all-real)} placeholders</span></div><div class="dotbtns"><button class="btn dotgo" data-dotk="d0">Start with ${domains[0].code} →</button><button class="btn small" data-dotopen="1">Open USMBOK.md</button></div>`;
+ if(O&&O.sections)h+=O.sections.map(sec=>`<div class="dotsec"><span>${esc(sec.h)}</span></div><div class="dotov">${sec.p.map(t=>`<p>${esc(t)}</p>`).join('')}<div class="dotovsrc">${esc(sec.src)}</div></div>`).join('')+(O.note?`<p class="relnote">${esc(O.note)}</p>`:'');
+ const ds=domains.map(d=>G.byKey['d'+d.idx]).filter(Boolean);h+=`<div class="dotsec"><span>Knowledge domains</span><span>real / all</span></div>`+ds.map(k=>{const d=domains[k.di];return dotRow(k,fmtN(d.areas.reduce((m,ai)=>m+realCount(areas[ai].stmts),0))+' / '+fmtN(d.areas.reduce((m,ai)=>m+areas[ai].stmts.length,0)))}).join('');return h}
 function renderDotPanel(){const n=G.sel,el=$('#dotPanel');renderToc();if(!n){el.hidden=true;return}
  const crumbs=dotPath(n).map((x,i,a)=>i<a.length-1?`<button class="dotcr" data-dotk="${x.key}">${esc(x.kind==='hub'?'Whole map':x.kind==='dom'?domains[x.di].code:x.kind==='area'?areas[x.ai].id:x.lab)}</button><span class="faint">›</span>`:`<span>${esc(x.kind==='stmt'?sid(x.si):x.kind==='dom'?domains[x.di].code:x.kind==='area'?areas[x.ai].id:x.lab)}</span>`).join('');
  let h='',kids=[],rel=[];
- if(n.kind==='dom'){const d=domains[n.di],tot=d.areas.reduce((m,ai)=>m+areas[ai].stmts.length,0);
+ if(n.kind==='hub'){h=hubHTML()}
+ else if(n.kind==='dom'){const d=domains[n.di],tot=d.areas.reduce((m,ai)=>m+areas[ai].stmts.length,0);
   h=`<div class="doteb"><i style="background:${graphPal(false).dom(n.di)}"></i>Domain · ${d.orient==='in'?'Inside-Out':d.orient==='out'?'Outside-In':'Orientation not set'}</div><h3>${d.code} ${esc(d.name)}</h3><div class="dotstats"><span><b>${d.areas.length}</b> areas</span><span><b>${fmtN(d.areas.reduce((m,ai)=>m+realCount(areas[ai].stmts),0))}</b> real statements</span><span class="faint">${fmtN(tot)} with placeholders</span></div><button class="btn dotgo" data-dotk="${G.byKey['a'+d.areas[0]]?G.byKey['a'+d.areas[0]].key:''}">Start with ${areas[d.areas[0]].id} →</button>`;
   kids=d.areas.map(ai=>G.byKey['a'+ai]).filter(Boolean);h+=`<div class="dotsec"><span>Knowledge areas</span><span>real / all</span></div>`+kids.map(k=>dotRow(k,fmtN(realCount(areas[k.ai].stmts))+' / '+fmtN(areas[k.ai].stmts.length))).join('')}
  else if(n.kind==='area'){const a=areas[n.ai],S=areaStats(n.ai,B.t);
@@ -3637,6 +3643,7 @@ const CHANGELOG=[
   ['improvement','Home','LEO now greets you by name on the Home page.','all'],
   ['feature','Home','What’s new: announcements about updates, new features and news.','all'],
   ['improvement','Navigation','Pages now fade in gently. Admins can adjust the effect and its speed.','all']]},
+ {v:'0.95.030',d:'Dec 28, 2026',items:[['improvement','Second Brain','Clicking the USMBOK.md center dot in Dots now opens an overview of the USMBOK in the side panel, with real statement counts and every domain.','all']]},
  {v:'0.95.029',d:'Dec 28, 2026',items:[['improvement','Second Brain','The Replay bar now ends on the date of the latest update and counts real statements separately from generated placeholders. Domain and area totals show real statements too.','all']]},
  {v:'0.95.028',d:'Dec 28, 2026',items:[['improvement','Second Brain','The LEO companion button now stays visible on the map: the Dots side panel and reader stop above it, and hover cards move out of its way.','all']]},
  {v:'0.95.027',d:'Dec 27, 2026',items:[['feature','Lexicon','Export the Lexicon to a file, or import one from the BPS Library. An import only adds: your own definitions stay, a different wording is stored beside yours, and the last import can be undone.','staff']]},
@@ -3666,7 +3673,7 @@ const CHANGELOG=[
  {v:'0.95.002',d:'Nov 29, 2026',items:[['feature','Concept Explorer','Search a concept and explore its satellites in a honeycomb.','all']]},
  {v:'0.95.001',d:'Nov 29, 2026',items:[['feature','Sectors','Industry sectors and subsectors, each with ontology maps at levels 0 to 3.','all'],['feature','Store','Sector packs you can buy (test mode).','all'],['feature','Admin','View as any tier, and set which tier unlocks each capability.','staff'],['improvement','Navigation','A Back button across the app.','all']]}];
 CHANGELOG.sort((a,b)=>b.v.localeCompare(a.v,undefined,{numeric:true}));CHANGELOG.forEach(r=>r.items=r.items.map((x,n)=>({id:r.v+'.'+n,t:x[0],area:x[1],text:x[2],aud:x[3]})));
-const APP_VER='0.95.029';
+const APP_VER='0.95.030';
 const ANN_SEED=[{id:'a4',title:'Meet the Lexicon',type:'feature',ver:'0.95.007',date:'Nov 30, 2026',pin:true,aud:0,live:true,src:['0.95.007.0','0.95.007.1'],body:'The Glossary is now the Lexicon. It opens on a mind map, so you can see broader, narrower and related terms at a glance. Click any term to move to it, or switch to the list to search.'},
  {id:'a3',title:'Resizable LEO window',type:'improvement',ver:'0.95.006',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.006.0'],body:'Drag any edge or corner of the LEO window to make it the size you want. It remembers your choice.'},
  {id:'a2',title:'Start a consultation with LEO',type:'feature',ver:'0.95.003',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.003.0'],body:'Tell LEO what brings you in today. It walks you through listen, analyze, probe, solve and treat, and ends with a consult note you can copy.'},

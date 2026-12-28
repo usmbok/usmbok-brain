@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.95.030 (Dec 28, 2026)
+- Second Brain: clicking the USMBOK.md center dot in Dots opens a USMBOK overview in the side panel (name, what USMBOK stands for, real statement counts, all domains, and a link to USMBOK.md).
+
 ## v0.95.029 (Dec 28, 2026)
 - Second Brain: the Replay bar ends on the date of the newest change-log entry instead of a fixed Nov 2026, and counts real statements (Guide wording or accepted in the session) separately from generated placeholders. Domain and area totals in the sidebar, Dots side panel and area drawer show real statements too.
 
