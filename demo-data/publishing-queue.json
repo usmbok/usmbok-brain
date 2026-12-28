@@ -1,0 +1,743 @@
+[
+ {
+  "id": "P1",
+  "kind": "stmt",
+  "ref": 3104,
+  "title": "USM210-0530",
+  "text": "Leadership should review service marketing arrangements at planned intervals and after major change using an agreed, repeatable method.",
+  "stage": "draft",
+  "dest": [
+   {
+    "dom": 1,
+    "area": 6,
+    "sec": 9,
+    "sub": 0
+   }
+  ],
+  "ch": [
+   "usmbok.com"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 3"
+   ]
+  ]
+ },
+ {
+  "id": "P2",
+  "kind": "stmt",
+  "ref": 4559,
+  "title": "USM240-0390",
+  "text": "The service management program should define and maintain a documented approach to service capability across the full service lifecycle.",
+  "stage": "review",
+  "dest": [
+   {
+    "dom": 1,
+    "area": 9,
+    "sec": -1,
+    "sub": -1
+   }
+  ],
+  "ch": [
+   "usmbok.com",
+   "Guide 2027 edition"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 12"
+   ]
+  ]
+ },
+ {
+  "id": "P3",
+  "kind": "stmt",
+  "ref": 4753,
+  "title": "USM240-0584",
+  "text": "Service owners should review service capability arrangements at planned intervals and after major change in consultation with service consumers.",
+  "stage": "approved",
+  "dest": [
+   {
+    "dom": 1,
+    "area": 9,
+    "sec": -1,
+    "sub": -1
+   }
+  ],
+  "ch": [
+   "usmbok.com"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 19"
+   ]
+  ]
+ },
+ {
+  "id": "P4",
+  "kind": "stmt",
+  "ref": 9021,
+  "title": "USM410-0496",
+  "text": "Service owners should measure service level against the desired outcomes of service consumers and record the result.",
+  "stage": "scheduled",
+  "dest": [
+   {
+    "dom": 3,
+    "area": 18,
+    "sec": 5,
+    "sub": 0
+   }
+  ],
+  "ch": [
+   "usmbok.com",
+   "Guide 2027 edition"
+  ],
+  "when": "Jan 7, 2027",
+  "log": [
+   [
+    "Created",
+    "Nov 24"
+   ]
+  ]
+ },
+ {
+  "id": "P5",
+  "kind": "stmt",
+  "ref": 12028,
+  "title": "USM510-0620",
+  "text": "Service owners must evidence service support performance with verifiable data in consultation with service consumers.",
+  "stage": "published",
+  "dest": [
+   {
+    "dom": 4,
+    "area": 24,
+    "sec": -1,
+    "sub": -1
+   }
+  ],
+  "ch": [
+   "usmbok.com"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 3"
+   ]
+  ]
+ },
+ {
+  "id": "P6",
+  "kind": "stmt",
+  "ref": 12610,
+  "title": "USM520-0561",
+  "text": "A service provider must communicate changes to service data commitments before they take effect across the full service lifecycle.",
+  "stage": "draft",
+  "dest": [
+   {
+    "dom": 4,
+    "area": 25,
+    "sec": -1,
+    "sub": -1
+   }
+  ],
+  "ch": [
+   "usmbok.com",
+   "Guide 2027 edition"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 12"
+   ]
+  ]
+ },
+ {
+  "id": "P7",
+  "kind": "stmt",
+  "ref": 14162,
+  "title": "USM550-0551",
+  "text": "A service provider should communicate changes to service problem commitments before they take effect and record the result.",
+  "stage": "review",
+  "dest": [
+   {
+    "dom": 4,
+    "area": 28,
+    "sec": 16,
+    "sub": 0
+   }
+  ],
+  "ch": [
+   "usmbok.com"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 19"
+   ]
+  ]
+ },
+ {
+  "id": "P8",
+  "kind": "stmt",
+  "ref": 14841,
+  "title": "USM560-0636",
+  "text": "Service owners must retire service impact practices that no longer create value for the consumer and record the result.",
+  "stage": "approved",
+  "dest": [
+   {
+    "dom": 4,
+    "area": 29,
+    "sec": -1,
+    "sub": -1
+   }
+  ],
+  "ch": [
+   "usmbok.com",
+   "Guide 2027 edition"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 24"
+   ]
+  ]
+ },
+ {
+  "id": "P9",
+  "kind": "stmt",
+  "ref": 15229,
+  "title": "USM610-0370",
+  "text": "The service management program must assign a named owner accountable for service facilities decisions.",
+  "stage": "scheduled",
+  "dest": [
+   {
+    "dom": 5,
+    "area": 30,
+    "sec": -1,
+    "sub": -1
+   }
+  ],
+  "ch": [
+   "usmbok.com"
+  ],
+  "when": "Jan 12, 2027",
+  "log": [
+   [
+    "Created",
+    "Nov 3"
+   ]
+  ]
+ },
+ {
+  "id": "P10",
+  "kind": "stmt",
+  "ref": 18721,
+  "title": "USM710-0592",
+  "text": "Leadership should evidence value strategy and lifecycle performance with verifiable data.",
+  "stage": "published",
+  "dest": [
+   {
+    "dom": 6,
+    "area": 36,
+    "sec": 9,
+    "sub": 0
+   }
+  ],
+  "ch": [
+   "usmbok.com",
+   "Guide 2027 edition"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 12"
+   ]
+  ]
+ },
+ {
+  "id": "P11",
+  "kind": "stmt",
+  "ref": 19109,
+  "title": "USM720-0385",
+  "text": "Service owners must align investment and value planning practices with the expectations agreed with service consumers and report the outcome through the governance framework.",
+  "stage": "draft",
+  "dest": [
+   {
+    "dom": 6,
+    "area": 37,
+    "sec": -1,
+    "sub": -1
+   }
+  ],
+  "ch": [
+   "usmbok.com"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 19"
+   ]
+  ]
+ },
+ {
+  "id": "P12",
+  "kind": "stmt",
+  "ref": 20370,
+  "title": "USM750-0281",
+  "text": "Each service team should retire value metrics, evidence and reporting practices that no longer create value for the consumer.",
+  "stage": "review",
+  "dest": [
+   {
+    "dom": 6,
+    "area": 40,
+    "sec": -1,
+    "sub": -1
+   }
+  ],
+  "ch": [
+   "usmbok.com",
+   "Guide 2027 edition"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 24"
+   ]
+  ]
+ },
+ {
+  "id": "P13",
+  "kind": "stmt",
+  "ref": 20855,
+  "title": "USM760-0358",
+  "text": "A service provider must measure value realization and optimization against the desired outcomes of service consumers in consultation with service consumers.",
+  "stage": "approved",
+  "dest": [
+   {
+    "dom": 6,
+    "area": 41,
+    "sec": 12,
+    "sub": 0
+   }
+  ],
+  "ch": [
+   "usmbok.com"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 3"
+   ]
+  ]
+ },
+ {
+  "id": "P14",
+  "kind": "stmt",
+  "ref": 21243,
+  "title": "USM810-0379",
+  "text": "The service provider must assign a named owner accountable for governance and ethics framework decisions and record the result.",
+  "stage": "scheduled",
+  "dest": [
+   {
+    "dom": 7,
+    "area": 42,
+    "sec": -1,
+    "sub": -1
+   }
+  ],
+  "ch": [
+   "usmbok.com",
+   "Guide 2027 edition"
+  ],
+  "when": "Jan 17, 2027",
+  "log": [
+   [
+    "Created",
+    "Nov 12"
+   ]
+  ]
+ },
+ {
+  "id": "P15",
+  "kind": "term",
+  "ref": 4472,
+  "title": "Service Portal",
+  "text": "Definition of Service Portal for the 2027 glossary.",
+  "stage": "review",
+  "dest": [
+   {
+    "dom": -1,
+    "area": -1,
+    "sec": -1,
+    "sub": -1
+   }
+  ],
+  "ch": [
+   "usmbok.com",
+   "LEO and API"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 18"
+   ]
+  ]
+ },
+ {
+  "id": "P16",
+  "kind": "term",
+  "ref": 4352,
+  "title": "Service Catalog",
+  "text": "Definition of Service Catalog for the 2027 glossary.",
+  "stage": "approved",
+  "dest": [
+   {
+    "dom": -1,
+    "area": -1,
+    "sec": 5,
+    "sub": 1
+   }
+  ],
+  "ch": [
+   "usmbok.com",
+   "LEO and API"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 18"
+   ]
+  ]
+ },
+ {
+  "id": "P17",
+  "kind": "term",
+  "ref": 4473,
+  "title": "Service Portfolio",
+  "text": "Definition of Service Portfolio for the 2027 glossary.",
+  "stage": "scheduled",
+  "dest": [
+   {
+    "dom": -1,
+    "area": -1,
+    "sec": -1,
+    "sub": -1
+   }
+  ],
+  "ch": [
+   "usmbok.com",
+   "LEO and API"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 18"
+   ]
+  ]
+ },
+ {
+  "id": "P18",
+  "kind": "term",
+  "ref": 4368,
+  "title": "Service Consumer",
+  "text": "Definition of Service Consumer for the 2027 glossary.",
+  "stage": "published",
+  "dest": [
+   {
+    "dom": -1,
+    "area": -1,
+    "sec": 4,
+    "sub": 0
+   }
+  ],
+  "ch": [
+   "usmbok.com",
+   "LEO and API"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 18"
+   ]
+  ]
+ },
+ {
+  "id": "P19",
+  "kind": "term",
+  "ref": 4480,
+  "title": "Service Provider",
+  "text": "Definition of Service Provider for the 2027 glossary.",
+  "stage": "draft",
+  "dest": [
+   {
+    "dom": -1,
+    "area": -1,
+    "sec": -1,
+    "sub": -1
+   }
+  ],
+  "ch": [
+   "usmbok.com",
+   "LEO and API"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 18"
+   ]
+  ]
+ },
+ {
+  "id": "P20",
+  "kind": "term",
+  "ref": 4500,
+  "title": "Service Request",
+  "text": "Definition of Service Request for the 2027 glossary.",
+  "stage": "review",
+  "dest": [
+   {
+    "dom": -1,
+    "area": -1,
+    "sec": 7,
+    "sub": 2
+   }
+  ],
+  "ch": [
+   "usmbok.com",
+   "LEO and API"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 18"
+   ]
+  ]
+ },
+ {
+  "id": "P21",
+  "kind": "term",
+  "title": "service level",
+  "text": "Definition of service level for the 2027 glossary.",
+  "stage": "approved",
+  "dest": [
+   {
+    "dom": -1,
+    "area": -1,
+    "sec": -1,
+    "sub": -1
+   }
+  ],
+  "ch": [
+   "usmbok.com",
+   "LEO and API"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 18"
+   ]
+  ]
+ },
+ {
+  "id": "P22",
+  "kind": "term",
+  "title": "value stream",
+  "text": "Definition of value stream for the 2027 glossary.",
+  "stage": "scheduled",
+  "dest": [
+   {
+    "dom": -1,
+    "area": -1,
+    "sec": 6,
+    "sub": 1
+   }
+  ],
+  "ch": [
+   "usmbok.com",
+   "LEO and API"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 18"
+   ]
+  ]
+ },
+ {
+  "id": "P23",
+  "kind": "onto",
+  "ref": 3,
+  "title": "Automotive and Transportation ontology",
+  "text": "In Automotive and Transportation, Service Consumer is labeled \"Traveler\".",
+  "stage": "approved",
+  "dest": [
+   {
+    "dom": -1,
+    "area": -1,
+    "sec": 3,
+    "sub": 0
+   }
+  ],
+  "ch": [
+   "Sector pack"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 21"
+   ]
+  ]
+ },
+ {
+  "id": "P24",
+  "kind": "onto",
+  "ref": 10,
+  "title": "Facilities Management ontology",
+  "text": "In Facilities Management, Service Provider is labeled \"FM provider\".",
+  "stage": "scheduled",
+  "dest": [
+   {
+    "dom": -1,
+    "area": -1,
+    "sec": 10,
+    "sub": 1
+   }
+  ],
+  "ch": [
+   "Sector pack"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 21"
+   ]
+  ]
+ },
+ {
+  "id": "P25",
+  "kind": "onto",
+  "ref": 17,
+  "title": "Information Technology ontology",
+  "text": "New subsector under Information Technology: Cloud and infrastructure.",
+  "stage": "published",
+  "dest": [
+   {
+    "dom": -1,
+    "area": -1,
+    "sec": 17,
+    "sub": 2
+   }
+  ],
+  "ch": [
+   "Sector pack"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 21"
+   ]
+  ]
+ },
+ {
+  "id": "P26",
+  "kind": "onto",
+  "ref": 6,
+  "title": "Customer Service ontology",
+  "text": "Relation: Service Offering is delivered through a Service Channel (Customer Service).",
+  "stage": "draft",
+  "dest": [
+   {
+    "dom": -1,
+    "area": -1,
+    "sec": 6,
+    "sub": 0
+   }
+  ],
+  "ch": [
+   "Sector pack"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 21"
+   ]
+  ]
+ },
+ {
+  "id": "P27",
+  "kind": "onto",
+  "ref": 13,
+  "title": "Government and Public Sector ontology",
+  "text": "Citizen journey stages for Local government.",
+  "stage": "review",
+  "dest": [
+   {
+    "dom": -1,
+    "area": -1,
+    "sec": 13,
+    "sub": 1
+   }
+  ],
+  "ch": [
+   "Sector pack"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 21"
+   ]
+  ]
+ },
+ {
+  "id": "P28",
+  "kind": "onto",
+  "ref": 2,
+  "title": "Arts and Culture ontology",
+  "text": "Map \"Patron portal\" to the core term Service Portal.",
+  "stage": "approved",
+  "dest": [
+   {
+    "dom": -1,
+    "area": -1,
+    "sec": 2,
+    "sub": 2
+   }
+  ],
+  "ch": [
+   "Sector pack"
+  ],
+  "when": "",
+  "log": [
+   [
+    "Created",
+    "Nov 21"
+   ]
+  ]
+ }
+]

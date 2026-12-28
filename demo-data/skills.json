@@ -1,0 +1,58 @@
+[
+ {
+  "id": "service-doctor",
+  "tier": "Level 1",
+  "category": "Consulting",
+  "description": "Consult on a service problem the way a doctor sees a patient: listen, analyze, probe, solve, treat. Cites USMBOK good practice, keeps a consult note and ends with a 30/60/90-day plan. Portable to any AI assistant.",
+  "version": "1.0.1",
+  "package": "skills/service-doctor"
+ },
+ {
+  "id": "draft-statement",
+  "g": "DS",
+  "model": "Opus 5.5",
+  "effort": "High",
+  "days": 1,
+  "desc": "Draft or revise a best practice statement in an area, in USMBOK house style, citing its sources."
+ },
+ {
+  "id": "area-gap-analysis",
+  "g": "GA",
+  "model": "Opus 5.5",
+  "effort": "High",
+  "days": 3,
+  "desc": "Compare an area against its references and research to find missing or weak statements."
+ },
+ {
+  "id": "offering-impact",
+  "g": "OI",
+  "model": "Sonnet 5.5",
+  "effort": "Medium",
+  "days": 6,
+  "desc": "Show which courses, certifications and publications a statement change affects."
+ },
+ {
+  "id": "mine-research",
+  "g": "MR",
+  "model": "Sonnet 5.5",
+  "effort": "Medium",
+  "days": 0,
+  "desc": "Extract candidate statements from a source and map them to areas, concepts and sectors."
+ },
+ {
+  "id": "os-audit",
+  "g": "OA",
+  "model": "Sonnet 5.5",
+  "effort": "Medium",
+  "days": 6,
+  "desc": "Read-only audit of routing, index truth, freshness and duplication, scored red, amber or green."
+ },
+ {
+  "id": "horizon-scan",
+  "g": "HS",
+  "model": "Opus 5.5",
+  "effort": "Medium",
+  "days": 16,
+  "desc": "Scan new standards and industry reports and write an \"implications for USMBOK\" page."
+ }
+]

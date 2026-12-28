@@ -1,0 +1,288 @@
+[
+ {
+  "sec": "Information Technology",
+  "t": "Our service desk is overwhelmed with tickets",
+  "cues": [
+   "ticket volume",
+   "backlog",
+   "repeat calls",
+   "long waits"
+  ],
+  "concepts": [
+   "e:Service Request",
+   "e:Service Catalog",
+   "t:knowledge management",
+   "e:Service Channel"
+  ],
+  "areas": [
+   510,
+   530,
+   250,
+   540
+  ],
+  "probe": [
+   "What share of tickets are requests rather than incidents?",
+   "Which ten ticket types repeat most often?",
+   "Is there a published service catalog users can order from?",
+   "Can users find answers without calling?",
+   "How is work prioritized and routed today?"
+  ],
+  "treat": [
+   "Quick win: publish answers to the ten most repeated questions",
+   "Route requests through the catalog, separate from incidents",
+   "Set response targets per priority and report them weekly",
+   "Match desk staffing to hourly demand"
+  ]
+ },
+ {
+  "sec": "Information Technology",
+  "t": "The same outages keep happening",
+  "cues": [
+   "recurring incidents",
+   "firefighting",
+   "no root cause"
+  ],
+  "concepts": [
+   "t:problem management",
+   "e:Service Owner",
+   "e:Service Level Agreement"
+  ],
+  "areas": [
+   540,
+   550,
+   560,
+   460
+  ],
+  "probe": [
+   "Which incidents recurred in the last 90 days?",
+   "Who owns root cause analysis, and is it time-boxed?",
+   "Are known errors recorded and shared with the desk?",
+   "How is business impact measured during an outage?"
+  ],
+  "treat": [
+   "Quick win: run a root cause review on the top three repeat incidents",
+   "Create a known error record the service desk can search",
+   "Name a problem owner per critical service",
+   "Track repeat incident rate as a headline measure"
+  ]
+ },
+ {
+  "sec": "Information Technology",
+  "t": "Changes keep breaking production",
+  "cues": [
+   "failed changes",
+   "unplanned downtime",
+   "weekend fixes"
+  ],
+  "concepts": [
+   "e:Service Owner",
+   "e:Service Level Agreement"
+  ],
+  "areas": [
+   650,
+   660,
+   640,
+   450
+  ],
+  "probe": [
+   "What share of changes failed or were rolled back last quarter?",
+   "Is there an accurate record of what depends on what?",
+   "Who approves high-risk changes, and on what evidence?",
+   "Are releases tested in a production-like environment?"
+  ],
+  "treat": [
+   "Quick win: require a back-out plan for every high-risk change",
+   "Classify changes by risk and pre-approve the routine ones",
+   "Link changes to configuration records to see impact",
+   "Review failed changes monthly with service owners"
+  ]
+ },
+ {
+  "sec": "Information Technology",
+  "t": "The business says IT doesn't deliver value",
+  "cues": [
+   "cost pressure",
+   "no shared measures",
+   "unclear priorities"
+  ],
+  "concepts": [
+   "e:Desired Outcome",
+   "e:Service Portfolio",
+   "e:Service Level Agreement"
+  ],
+  "areas": [
+   710,
+   750,
+   410,
+   220
+  ],
+  "probe": [
+   "Which business outcomes does each major service support?",
+   "What measures does the business actually look at?",
+   "How are new investments prioritized and reviewed?",
+   "When did IT last review services with business owners?"
+  ],
+  "treat": [
+   "Quick win: map the top ten services to the outcomes they enable",
+   "Agree three value measures per service with business owners",
+   "Run a quarterly service review instead of ticket reports",
+   "Use the portfolio to retire low-value services"
+  ]
+ },
+ {
+  "sec": "Information Technology",
+  "t": "We don't know what services we offer",
+  "cues": [
+   "no catalog",
+   "shadow IT",
+   "unclear ownership"
+  ],
+  "concepts": [
+   "e:Service Catalog",
+   "e:Service Portfolio",
+   "e:Service Offering",
+   "e:Service Owner"
+  ],
+  "areas": [
+   220,
+   120,
+   230,
+   250
+  ],
+  "probe": [
+   "Can anyone list the services IT provides, with owners?",
+   "How do users find out what they can request?",
+   "Which services are being retired or planned?"
+  ],
+  "treat": [
+   "Quick win: list the twenty most-used services with a named owner each",
+   "Publish a first catalog in the service portal",
+   "Add request options and targets to each catalog entry",
+   "Review the portfolio twice a year"
+  ]
+ },
+ {
+  "sec": "Customer Service",
+  "t": "Customer satisfaction scores are dropping",
+  "cues": [
+   "falling CSAT",
+   "complaints",
+   "churn risk"
+  ],
+  "concepts": [
+   "t:customer satisfaction",
+   "e:Service Experience",
+   "e:Touchpoint"
+  ],
+  "areas": [
+   950,
+   930,
+   140,
+   310
+  ],
+  "probe": [
+   "Which touchpoints get the lowest scores?",
+   "What do customers say in their own words?",
+   "How quickly is feedback acted on and closed?",
+   "Are front-line staff measured on speed or on resolution?"
+  ],
+  "treat": [
+   "Quick win: call back a sample of low scorers this week",
+   "Map the journey and mark the pain points",
+   "Close the loop on every complaint within an agreed time",
+   "Balance speed measures with resolution and effort"
+  ]
+ },
+ {
+  "sec": "Customer Service",
+  "t": "Customers get bounced between teams",
+  "cues": [
+   "transfers",
+   "repeat explanations",
+   "no ownership"
+  ],
+  "concepts": [
+   "e:Service Episode",
+   "e:Touchpoint",
+   "e:Service Channel"
+  ],
+  "areas": [
+   930,
+   920,
+   530,
+   130
+  ],
+  "probe": [
+   "How many hand-offs does a typical case have?",
+   "Does the customer have to repeat their story?",
+   "Who owns a case end to end?"
+  ],
+  "treat": [
+   "Quick win: give every case a single named owner",
+   "Share case history across channels",
+   "Redesign the top three journeys to cut hand-offs",
+   "Measure customer effort, not just handle time"
+  ]
+ },
+ {
+  "sec": "Human Resources",
+  "t": "Onboarding new employees is slow and inconsistent",
+  "cues": [
+   "day-one gaps",
+   "missing equipment",
+   "manual steps"
+  ],
+  "concepts": [
+   "e:Journey Phase",
+   "e:Service Request",
+   "e:Service Episode"
+  ],
+  "areas": [
+   920,
+   930,
+   250,
+   330
+  ],
+  "probe": [
+   "What must be ready on day one, and how often is it?",
+   "How many teams take part, and who coordinates them?",
+   "Which steps are still on paper or email?"
+  ],
+  "treat": [
+   "Quick win: a day-one checklist owned by one coordinator",
+   "Bundle onboarding into a single catalog request",
+   "Track time-to-productive for new starters",
+   "Ask new starters for feedback at 30 days"
+  ]
+ },
+ {
+  "sec": "Human Resources",
+  "t": "Employees can't get answers to HR questions",
+  "cues": [
+   "email overload",
+   "policy confusion",
+   "slow replies"
+  ],
+  "concepts": [
+   "e:Service Portal",
+   "t:knowledge management",
+   "e:Service Support"
+  ],
+  "areas": [
+   510,
+   250,
+   930
+  ],
+  "probe": [
+   "What are the twenty questions HR answers most?",
+   "Where do employees look first for answers?",
+   "How are HR queries tracked and timed today?"
+  ],
+  "treat": [
+   "Quick win: publish answers to the top twenty questions",
+   "Offer one front door for HR questions",
+   "Track and report response times",
+   "Review answers when policies change"
+  ]
+ }
+]

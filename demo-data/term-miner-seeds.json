@@ -1,0 +1,118 @@
+{
+ "seeds": {
+  "Information Technology": [
+   "Shift-left support",
+   "Knowledge-centered service",
+   "Observability",
+   "Site reliability engineering",
+   "Error budget",
+   "Change advisory board",
+   "Configuration drift",
+   "Runbook automation",
+   "Mean time to restore",
+   "Incident swarming",
+   "Toil",
+   "Service mesh",
+   "Golden signals",
+   "Blameless postmortem",
+   "Platform team",
+   "Experience level agreement",
+   "Digital employee experience",
+   "AIOps",
+   "Major incident bridge",
+   "Service dependency map",
+   "Incident"
+  ],
+  "Service desk": [
+   "Ticket deflection",
+   "First contact resolution",
+   "Swarming support",
+   "Tier zero support",
+   "Walk-up service bar"
+  ],
+  "Cybersecurity": [
+   "Zero trust",
+   "Security incident",
+   "Vulnerability window",
+   "Privileged access review",
+   "Threat intelligence feed"
+  ],
+  "Cloud and infrastructure": [
+   "FinOps",
+   "Cloud landing zone",
+   "Infrastructure as code",
+   "Capacity headroom",
+   "Right-sizing"
+  ],
+  "Customer Service": [
+   "Customer effort score",
+   "Omnichannel routing",
+   "Average handle time",
+   "Escalation matrix",
+   "Voice of the customer",
+   "Callback queue",
+   "Agent assist",
+   "Contact deflection",
+   "Sentiment tagging",
+   "Service recovery paradox",
+   "Net promoter score"
+  ],
+  "Human Resources": [
+   "Employee experience",
+   "Onboarding journey",
+   "HR case management",
+   "Employee self-service",
+   "Total rewards",
+   "People analytics",
+   "Offboarding checklist",
+   "Moments that matter",
+   "HR service delivery model",
+   "Stay interview"
+  ],
+  "Healthcare and Medical": [
+   "Patient portal",
+   "Care pathway",
+   "Discharge summary",
+   "Clinical handoff",
+   "Patient flow",
+   "Bed management",
+   "Patient experience score"
+  ],
+  "Radiology": [
+   "Imaging order",
+   "Modality worklist",
+   "Radiology information system",
+   "Report turnaround time",
+   "Contrast reaction protocol",
+   "Radiology peer review",
+   "Critical result notification"
+  ]
+ },
+ "heads": [
+  "journey",
+  "intake",
+  "handoff",
+  "wait time",
+  "charter",
+  "escalation path",
+  "self-service portal",
+  "experience survey",
+  "entitlement",
+  "case record",
+  "backlog",
+  "capacity plan",
+  "quality review",
+  "feedback loop",
+  "service window",
+  "outcome measure",
+  "knowledge article",
+  "triage",
+  "safety check",
+  "consent record",
+  "satisfaction index",
+  "onboarding checklist",
+  "service owner",
+  "routing rule",
+  "recovery playbook"
+ ]
+}

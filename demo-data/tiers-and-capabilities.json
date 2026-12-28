@@ -1,0 +1,206 @@
+{
+ "tiers": [
+  {
+   "n": "Registered",
+   "p": 0,
+   "d": "Free with registration. Read-only starter access."
+  },
+  {
+   "n": "Level 1",
+   "p": 19,
+   "d": "Deeper reading, LEO Ask and ontology level 1."
+  },
+  {
+   "n": "Level 2",
+   "p": 49,
+   "d": "Research, LEO dictate and polish, skills and level 2 maps."
+  },
+  {
+   "n": "Level 3",
+   "p": 99,
+   "d": "Everything a subscriber can have, including level 3 detail."
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "view:home",
+   "name": "Home and consultation",
+   "group": "Views",
+   "minTier": 0
+  },
+  {
+   "id": "view:concept",
+   "name": "Concept pages",
+   "group": "Views",
+   "minTier": 0
+  },
+  {
+   "id": "view:command",
+   "name": "Command Center",
+   "group": "Views",
+   "minTier": 0
+  },
+  {
+   "id": "view:brain",
+   "name": "Second Brain",
+   "group": "Views",
+   "minTier": 0
+  },
+  {
+   "id": "view:glossary",
+   "name": "Lexicon",
+   "group": "Views",
+   "minTier": 0
+  },
+  {
+   "id": "glossary-edit",
+   "name": "Edit Lexicon definitions, links and terms",
+   "group": "Content (staff)",
+   "minTier": 9
+  },
+  {
+   "id": "lexicon-mine",
+   "name": "Lexicon term miner",
+   "group": "Content (staff)",
+   "minTier": 9
+  },
+  {
+   "id": "view:sectors",
+   "name": "Sectors",
+   "group": "Views",
+   "minTier": 0
+  },
+  {
+   "id": "view:skills",
+   "name": "Skills catalog (browse)",
+   "group": "Views",
+   "minTier": 0
+  },
+  {
+   "id": "view:ontology",
+   "name": "Ontology",
+   "group": "Views",
+   "minTier": 1
+  },
+  {
+   "id": "view:research",
+   "name": "Research",
+   "group": "Views",
+   "minTier": 2
+  },
+  {
+   "id": "view:explore",
+   "name": "Concept Explorer",
+   "group": "Views",
+   "minTier": 2
+  },
+  {
+   "id": "view:roadmap",
+   "name": "Roadmap",
+   "group": "Views",
+   "minTier": 9
+  },
+  {
+   "id": "leo-ask",
+   "name": "LEO companion: Ask",
+   "group": "LEO",
+   "minTier": 1
+  },
+  {
+   "id": "leo-focus",
+   "name": "LEO focus on what is on screen",
+   "group": "LEO",
+   "minTier": 2
+  },
+  {
+   "id": "leo-write",
+   "name": "LEO dictate and polish",
+   "group": "LEO",
+   "minTier": 2
+  },
+  {
+   "id": "brain-layout",
+   "name": "Save my Second Brain layout",
+   "group": "Second Brain",
+   "minTier": 1
+  },
+  {
+   "id": "stmt-copy",
+   "name": "Copy statements and IDs",
+   "group": "Statements",
+   "minTier": 1
+  },
+  {
+   "id": "omap-1",
+   "name": "Ontology maps: level 1",
+   "group": "Ontology maps",
+   "minTier": 1
+  },
+  {
+   "id": "omap-2",
+   "name": "Ontology maps: level 2",
+   "group": "Ontology maps",
+   "minTier": 2
+  },
+  {
+   "id": "omap-3",
+   "name": "Ontology maps: level 3",
+   "group": "Ontology maps",
+   "minTier": 3
+  },
+  {
+   "id": "omap-export",
+   "name": "Export ontology images",
+   "group": "Ontology maps",
+   "minTier": 2
+  },
+  {
+   "id": "explore",
+   "name": "Concept explorer",
+   "group": "Knowledge",
+   "minTier": 2
+  },
+  {
+   "id": "skill-run",
+   "name": "Run skills in LEO",
+   "group": "Skills",
+   "minTier": 2
+  },
+  {
+   "id": "research-run",
+   "name": "Find and mine research",
+   "group": "Research",
+   "minTier": 2
+  },
+  {
+   "id": "research-edit",
+   "name": "Edit, compare and delete research items",
+   "group": "Content (staff)",
+   "minTier": 9
+  },
+  {
+   "id": "pack-buy",
+   "name": "Buy sector packs",
+   "group": "Store",
+   "minTier": 0
+  },
+  {
+   "id": "stmt-edit",
+   "name": "Draft, revise and save statements",
+   "group": "Content (staff)",
+   "minTier": 9
+  },
+  {
+   "id": "link-review",
+   "name": "Accept or reject statement links",
+   "group": "Content (staff)",
+   "minTier": 9
+  },
+  {
+   "id": "content-edit",
+   "name": "Edit ontology, sectors and roadmap",
+   "group": "Content (staff)",
+   "minTier": 9
+  }
+ ]
+}
