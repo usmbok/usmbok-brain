@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.95.028 (Dec 28, 2026)
+- Second Brain: the LEO companion button stays visible on the map. The Dots side panel and reader stop above it, and hover cards move out of its way.
+
+## v0.95.027 (Dec 27, 2026)
+- Lexicon: export the Lexicon to a file, or import one from the BPS Library. An import only adds; the last import can be undone. (Made in another session; backed up here.)
+
 ## v0.95.026 (Dec 27, 2026)
 - Second Brain: the map re-centers in the visible space when the window is resized or when Contents, the side panel or the reader open or close. A selected dot stays centered; zoomed Rings, Orbit and Hex views keep their center on resize.
 

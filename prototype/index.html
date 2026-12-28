@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>USMBOK Brain</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -260,7 +256,7 @@ textarea.inp,input.inp,select.inp{width:100%;border:1px solid var(--line-2);back
 .minigrid{width:100%;height:auto;display:block;border-radius:5px;background:var(--canvas);cursor:pointer}
 
 /* LEO assistant */
-.leo-fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(40px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;align-items:center;gap:8px;border:1px solid var(--line-2);background:var(--bg);color:var(--fg);border-radius:999px;padding:6px 14px 6px 6px;font-weight:700;box-shadow:var(--shadow)}
+.leo-fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(40px + env(safe-area-inset-bottom,0px));z-index:28;display:flex;align-items:center;gap:8px;border:1px solid var(--line-2);background:var(--bg);color:var(--fg);border-radius:999px;padding:6px 14px 6px 6px;font-weight:700;box-shadow:var(--shadow)}
 .leo-fab .orb,.leo-orb{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--accent-strong),var(--accent) 55%,var(--glow-2) 100%);display:grid;place-items:center;color:var(--accent-fg);font-size:12px;font-weight:800;letter-spacing:.02em}
 .leo{position:fixed;left:0;top:0;width:min(440px,calc(100vw - 32px));height:min(560px,calc(100vh - 120px));min-width:300px;min-height:300px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);z-index:35;background:var(--bg);border:1px solid var(--line-2);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
 .leo-head{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:move;user-select:none;flex-wrap:wrap}
@@ -776,7 +772,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
 .popm .pmrich{display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:normal;max-width:340px;padding:8px 12px}.popm .pmrich .pmt{font-weight:600}.popm .pmrich .faint{font-size:12px;line-height:1.35}
 .hexp{margin-right:2px}
 
-.dotp{position:absolute;top:66px;right:12px;bottom:56px;width:min(380px,40%);z-index:4;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line-2);border-radius:14px;box-shadow:var(--shadow);overflow:auto;animation:dotin .3s ease}
+.dotp{position:absolute;top:66px;right:12px;bottom:max(56px,var(--fabclear,56px));width:min(380px,40%);z-index:4;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line-2);border-radius:14px;box-shadow:var(--shadow);overflow:auto;animation:dotin .3s ease}
 @keyframes dotin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
 .dothd{position:sticky;top:0;display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--surface);border-bottom:1px solid var(--line);z-index:1}
 .dotcrumbs{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px;min-width:0}.dotcr{border:0;background:none;color:var(--accent);font:inherit;cursor:pointer;padding:2px 3px;border-radius:5px}.dotcr:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
@@ -789,7 +785,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
 .dotsw{flex:none;width:10px;height:10px;border-radius:50%}.dotsw.hx{border-radius:2px}
 .dotbody .btn{align-self:flex-start;margin-top:6px}
 .dotnav{position:absolute;left:12px;top:40px;z-index:3}
-@media (max-width:760px){.dotp{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:46%}.dotnav{top:auto;bottom:calc(46% + 16px)}.dotbody{padding-bottom:80px}}
+@media (max-width:760px){.dotp{top:auto;left:8px;right:8px;bottom:var(--fabclear,8px);width:auto;height:min(46%,calc(100% - var(--fabclear,8px) - 70px))}.dotnav{top:auto;bottom:calc(46% + 16px)}.dotbody{padding-bottom:80px}}
 
 .doteb{display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.doteb i{width:8px;height:8px;border-radius:50%;flex:none}
 .dotbody h3{font-size:21px}
@@ -810,11 +806,11 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
 .tocdom{font-weight:600;margin-top:4px}.tocdom i{width:8px;height:8px;border-radius:50%;flex:none}
 .tocarea{padding-left:22px;color:var(--muted)}.tocst{padding-left:44px;font-size:11.5px;color:var(--muted)}.tocst .grow{font-family:"IBM Plex Mono",monospace}
 .tocrow.cur{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--fg);box-shadow:inset 2px 0 0 var(--accent)}
-.dotread{position:absolute;top:66px;right:12px;bottom:56px;width:min(720px,56%);z-index:5;overflow:auto;background:var(--surface);border:1px solid var(--line-2);border-radius:14px;box-shadow:var(--shadow);animation:dotin .35s ease}
+.dotread{position:absolute;top:66px;right:12px;bottom:max(56px,var(--fabclear,56px));width:min(720px,56%);z-index:5;overflow:auto;background:var(--surface);border:1px solid var(--line-2);border-radius:14px;box-shadow:var(--shadow);animation:dotin .35s ease}
 .rdhd{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted);z-index:1}
 .rdbody{padding:18px 28px 28px;max-width:680px}.rdbody h2{margin:6px 0 4px;font-size:26px;line-height:1.2}
 .rdst{padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.rdst:hover p{color:var(--accent)}.rdst p{margin:6px 0 0;font-size:15.5px;line-height:1.6}.rdid{display:flex;gap:10px;align-items:center;font-size:12.5px}
-@media (max-width:760px){.dottoc{left:8px;right:8px;width:auto;top:8px;bottom:auto;max-height:calc(54% - 64px);z-index:6}.dotread{left:8px;right:8px;width:auto;top:8px;bottom:8px}.rdbody{padding:14px 16px 80px}}
+@media (max-width:760px){.dottoc{left:8px;right:8px;width:auto;top:8px;bottom:auto;max-height:calc(54% - 64px);z-index:6}.dotread{left:8px;right:8px;width:auto;top:8px;bottom:var(--fabclear,8px)}.rdbody{padding:14px 16px 80px}}
 
 .dotchips{display:flex;flex-wrap:wrap;gap:6px}.dotchip{border:1px solid color-mix(in srgb,#B04A3A 45%,var(--line-2));background:color-mix(in srgb,#B04A3A 7%,transparent);color:var(--fg);border-radius:99px;padding:3px 10px;font:inherit;font-size:12px;font-style:italic;cursor:pointer}.dotchip:hover{border-color:#B04A3A}.dotchip .faint{font-style:normal;font-size:11px}
 .dotsrc{display:flex;align-items:center;gap:8px;font-size:13px;padding:4px 8px}.dotsrc i{width:6px;height:6px;border-radius:50%;background:var(--muted);flex:none}
@@ -859,7 +855,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
     <span class="demochip" id="demoChip" hidden title="You are viewing the shared demo at Level 1">Demo · Level 1</span>
     <button class="iconbtn annbell" id="annBell" aria-haspopup="dialog" aria-expanded="false" aria-controls="annPop" title="What's new" aria-label="What's new"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="annn" id="annN" hidden></span></button>
     <div class="annpop" id="annPop" role="dialog" aria-label="What's new" hidden></div>
-    <span class="appver" id="appVer" title="Prototype version">v0.95.026</span>
+    <span class="appver" id="appVer" title="Prototype version">v0.95.028</span>
   </header>
 
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle"><div class="gatecard" id="gateCard"><p class="faint" style="margin:0">Checking access…</p></div></div>
@@ -997,6 +993,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
             <div class="grow" style="min-width:0"><div class="eyebrow">USMBOK<sup>®</sup> Lexicon</div><h3 style="margin:2px 0 0">Key Terms and Concepts</h3><span class="meta" id="gMeta"></span></div>
             <div class="field lxfind"><input id="gq" placeholder="Find a term" aria-label="Find a term in the Lexicon" autocomplete="off"><div class="lxres" id="gqRes" hidden></div></div>
             <button class="btn lxhome" id="lxHome" data-lxmap="R" title="Lexicon home: 0-9 and A to Z" aria-label="Lexicon home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></button>
+            <button class="btn small" id="lxExport" data-gmedit="1" title="Save your Lexicon entries to a file for the BPS Library">Export</button><button class="btn small" id="lxImport" data-gmedit="1" title="Add Lexicon entries from a BPS Library or 2nd Brain file">Import</button><input type="file" id="lxFile" accept=".json,application/json" aria-label="Lexicon file to import" hidden>
             <div class="seg" id="lxMode" role="group" aria-label="Lexicon view"><button data-v="map" aria-pressed="true">Map</button><button data-v="list" aria-pressed="false">List</button><button data-v="mine" aria-pressed="false" data-lxmine="1" title="Find new terms for a sector or subsector">⛏ Term miner</button></div>
           </div>
           <div id="lxMap">
@@ -1511,7 +1508,9 @@ function renderFocusChip(){setTimeout(renderBAttn,0);const el=$('#ovFocus');if(B
 
 /* ============ brain canvas plumbing ============ */
 const cv=$('#brain'),cx2=cv.getContext('2d');let dpr=1;
-function sizeBrain(){const r=$('#stage').getBoundingClientRect();if(!r.width)return;dpr=window.devicePixelRatio||1;const oW=B.W,oH=B.H,chg=oW&&(Math.abs(r.width-oW)>1||Math.abs(r.height-oH)>1);B.W=r.width;B.H=r.height;if(chg&&B.mode!=='graph'&&B.k!==1){B.tx+=(B.W-oW)/2*(1-B.k);B.ty+=(B.H-oH)/2*(1-B.k)}cv.width=r.width*dpr;cv.height=r.height*dpr;B.L0=B.mode==='orbit'?layoutOrbit(B.W,B.H-30):layoutRings(B.W,B.H-30);B.L=rotL(B.L0,B.rot);B.HX=layoutHex(B.W,B.H);if(B.mode==='graph'){const had=!!(G&&G.bb);graphEnsure();if(had&&chg){graphFitCalc();clearTimeout(recT);recT=setTimeout(()=>dotRecenter(450),120)}}drawBrain()}
+function fabClear(){const st=$('#stage'),fb=$('#leoFab');if(!st||!fb)return;const r=st.getBoundingClientRect(),f=fb.getBoundingClientRect();const c=f.height?Math.max(8,Math.round(r.bottom-f.top+10)):56;st.style.setProperty('--fabclear',c+'px')}
+addEventListener('resize',fabClear);
+function sizeBrain(){const r=$('#stage').getBoundingClientRect();if(!r.width)return;fabClear();dpr=window.devicePixelRatio||1;const oW=B.W,oH=B.H,chg=oW&&(Math.abs(r.width-oW)>1||Math.abs(r.height-oH)>1);B.W=r.width;B.H=r.height;if(chg&&B.mode!=='graph'&&B.k!==1){B.tx+=(B.W-oW)/2*(1-B.k);B.ty+=(B.H-oH)/2*(1-B.k)}cv.width=r.width*dpr;cv.height=r.height*dpr;B.L0=B.mode==='orbit'?layoutOrbit(B.W,B.H-30):layoutRings(B.W,B.H-30);B.L=rotL(B.L0,B.rot);B.HX=layoutHex(B.W,B.H);if(B.mode==='graph'){const had=!!(G&&G.bb);graphEnsure();if(had&&chg){graphFitCalc();clearTimeout(recT);recT=setTimeout(()=>dotRecenter(450),120)}}drawBrain()}
 const bcan=document.createElement('canvas'),bctx=bcan.getContext('2d');
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let raf=0;function drawBrain(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!B.L)return;bcan.width=cv.width;bcan.height=cv.height;bctx.setTransform(dpr,0,0,dpr,0,0);bctx.fillStyle=tok('--canvas');bctx.fillRect(0,0,B.W,B.H);
@@ -1573,7 +1572,7 @@ function showTip(h,e){if(!h){tip.hidden=true;return}let html='';if(B.mode==='gra
  else if(h.type==='app'){html=`<strong>${APPS[h.ref].name}</strong><br><span class="muted">${APPS[h.ref].cos?(COS.st==='on'?'Connector: connected':'Connector: not connected. Click to set up.'):'Connected application'}</span>`}
  else if(h.type==='claude'){html='<strong class="mono">USMBOK.md</strong><br><span class="muted">Master router. Click to view.</span>'}
  if(B.mode==='graph'){const lb={stmt:'Statement',area:'Knowledge area',domain:'Domain',skill:'Skill',routine:'Routine',app:'Application',claude:'Master router'}[h.type]||'';let ds='';if(h.type==='area'){const n=G&&G.byKey['a'+h.ai];ds=n?`<div class="faint" style="font-size:11.5px;margin-top:3px">${[...n.nb].filter(x=>x.kind==='stmt').length} sample statements on the map</div>`:''}html=`<div class="eyebrow" style="font-size:10.5px;margin-bottom:2px">${lb}</div>`+html+ds+'<div class="faint" style="font-size:11px;margin-top:5px">Click to open</div>'}
- tip.innerHTML=html;tip.hidden=false;const x=Math.min(e.clientX+14,innerWidth-330),y=Math.min(e.clientY+14,innerHeight-140);tip.style.left=x+'px';tip.style.top=y+'px'}
+ tip.innerHTML=html;tip.hidden=false;let x=Math.min(e.clientX+14,innerWidth-330),y=Math.min(e.clientY+14,innerHeight-140);tip.style.left=x+'px';tip.style.top=y+'px';const fb=$('#leoFab');if(fb&&fb.offsetParent!==null){const f=fb.getBoundingClientRect(),t=tip.getBoundingClientRect();if(t.right>f.left-6&&t.left<f.right+6&&t.bottom>f.top-6&&t.top<f.bottom+6){y=Math.max(8,f.top-t.height-10);tip.style.top=y+'px'}}}
 let drag=null;
 cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,tx:B.tx,ty:B.ty,moved:false};
  if(B.mode==='graph'&&G){const r=cv.getBoundingClientRect();const[wx,wy]=toWorld(e.clientX-r.left,e.clientY-r.top);const n=graphHit(wx,wy);if(n&&B.gView!=='3d'){drag.node=n;drag.ox=n.x-wx;drag.oy=n.y-wy}if(B.gView==='3d'&&!n){drag.orb=true;drag.th0=G.th||0}}
@@ -3372,6 +3371,54 @@ async function rtAction(a){const ed=$('#rtEd');const ex=(c,v)=>{try{document.exe
   lexSave();LXED.html=html;LXED.dirty=false;toast('Saved.');if(GM.mode==='map')renderGMap();else renderTermList();if(a==='saveclose'){LXED=null;renderSide()}else renderEditor()}}
 
 
+/* ============ Lexicon import and export: one JSON file, shared with the BPS Library ============
+   The file is the LEX object plus LEX.x, which holds what this page has no place for (every definition, sources, ownership).
+   An import only adds. It never deletes a term or replaces a definition written here; the other wording stays in LEX.x. */
+const LEX_PREV='usmbok-brain-lexicon-prev';
+let LXDL=null;(async()=>{try{if(window.claude&&claude.use)LXDL=await claude.use('downloads')}catch(_){}})();
+const lxDate=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const lxPlain=v=>v&&typeof v==='object'&&!Array.isArray(v);
+function lxExportData(){const o=JSON.parse(JSON.stringify(LEX));o.x=Object.assign({terms:{}},lxPlain(o.x)?o.x:{},{format:'usmbok-lexicon',version:1,source:'USMBOK 2nd Brain',exported:lxDate()});return o}
+async function lxExport(){if(!can('glossary-edit')){openPlans('glossary-edit');return}if(!LXDL){toast('Saving files is not available in this view. Open the page on claude.ai and try again.');return}
+ try{await LXDL.save({filename:`usmbok-lexicon-2nd-brain-${lxDate()}.json`,data:JSON.stringify(lxExportData())});toast('Lexicon exported.')}catch(_){toast('The file was not saved.')}}
+function lxCheck(z){if(!lxPlain(z))return null;const S=(v,n)=>typeof v==='string'&&v.trim()&&v.length<=n&&!/^(__proto__|constructor|prototype)$/.test(v);const K=v=>S(v,220)&&(v==='R'||/^(t:|L:)/.test(v));const A=v=>Array.isArray(v)?v:[];
+ if(!['terms','notes','meta','add'].some(k=>k in z))return null;
+ const o={terms:A(z.terms).filter(t=>lxPlain(t)&&S(t.name,200)).map(t=>({name:t.name.trim(),cat:LX_TYPES[t.cat]?t.cat:'Concept'})),add:[],del:[],notes:{},meta:{},tagList:A(z.tagList).filter(g=>S(g,60)),gone:A(z.gone).filter(n=>S(n,200)),x:{terms:{}}};
+ ['add','del'].forEach(f=>{o[f]=A(z[f]).filter(q=>Array.isArray(q)&&K(q[0])&&K(q[1])&&(q[2]==='child'||q[2]==='jump')).map(q=>[q[0],q[1],q[2]])});
+ if(lxPlain(z.notes))Object.entries(z.notes).forEach(([k,n])=>{if(K(k)&&lxPlain(n)&&typeof n.html==='string'){const h=cleanHTML(n.html);if(h)o.notes[k]={html:h,at:S(n.at,40)?n.at:'on import'}}});
+ if(lxPlain(z.meta))Object.entries(z.meta).forEach(([n,m])=>{if(S(n,200)&&lxPlain(m)){const q={tags:A(m.tags).filter(g=>S(g,60))};if(LX_TYPES[m.cat])q.cat=m.cat;o.meta[n.toLowerCase()]=q}});
+ if(lxPlain(z.x)&&lxPlain(z.x.terms))Object.entries(z.x.terms).forEach(([k,t])=>{if(K(k)&&lxPlain(t))o.x.terms[k]=t});return o}
+const lxPrimary=t=>{if(!lxPlain(t)||!Array.isArray(t.defs))return null;const d=t.defs.filter(d=>lxPlain(d)&&d.id===t.primary&&typeof d.html==='string').sort((a,b)=>(b.version||1)-(a.version||1))[0];return d?cleanHTML(d.html):null};
+function lxMerge(z){const N=JSON.parse(JSON.stringify(LEX)),c={terms:0,defs:0,updated:0,kept:0,links:0,gone:z.gone.length};
+ const have=new Set(TERMS.map(t=>t.name.toLowerCase()));z.terms.forEach(t=>{const k=t.name.toLowerCase();if(!have.has(k)){have.add(k);N.terms.push(t);c.terms++}});
+ const X=lxPlain(N.x)?N.x:{};if(!lxPlain(X.terms))X.terms={};
+ Object.entries(z.notes).forEach(([k,n])=>{if(k.startsWith('t:')&&!have.has(k.slice(2).toLowerCase()))return;const mine=N.notes[k];if(!mine){N.notes[k]=n;c.defs++;return}
+  const h=cleanHTML(mine.html);if(h===n.html)return;if(lxPrimary(X.terms[k])===h){N.notes[k]=n;c.updated++;return}
+  c.kept++;if(!z.x.terms[k])z.x.terms[k]={primary:'2nd-brain-import',defs:[{id:'2nd-brain-import',source:'Imported file',version:1,html:n.html}]}});
+ ['add','del'].forEach(f=>{const other=f==='add'?'del':'add';z[f].forEach(([a,b,t])=>{if(!hasLink(N[f],a,b,t)&&!hasLink(N[other],a,b,t)){N[f].push([a,b,t]);if(f==='add')c.links++}})});
+ Object.entries(z.meta).forEach(([n,m])=>{const q=N.meta[n]||{};const tags=[...new Set([...(q.tags||[]),...m.tags])];N.meta[n]=Object.assign({},m,q,{tags})});
+ N.tagList=[...new Set([...N.tagList,...z.tagList,...Object.values(z.meta).flatMap(m=>m.tags)])];
+ Object.entries(z.x.terms).forEach(([k,t])=>{const o=X.terms[k];const defs=Array.isArray(t.defs)?[...t.defs]:[];if(o&&Array.isArray(o.defs))o.defs.forEach(d=>{if(!defs.some(e=>e.id===d.id&&(e.version||1)===(d.version||1)&&e.html===d.html))defs.push(d)});X.terms[k]=Object.assign({},o,t,{defs})});
+ N.x=X;return{N,c}}
+function lxApplyNew(N){const cur=GM.cur;LEX=N;buildGlossary();buildAreaConcepts();GM.cur=cur.startsWith('t:')&&!liveTerm(kIdx(cur))?'R':cur;GM.hist=[];GM.page=0;gSel=null;renderGlossary()}
+async function lxImportFile(f){if(f.size>2e7){toast('That file is too large.');return}let z=null;try{z=lxCheck(JSON.parse(await f.text()))}catch(_){}
+ if(!z){toast('That is not a USMBOK lexicon file. Nothing was changed.');return}const{N,c}=lxMerge(z);
+ if(!c.terms&&!c.defs&&!c.updated&&!c.links&&JSON.stringify(N)===JSON.stringify(LEX)){toast('Everything in that file is already here.');return}
+ const q=(n,w)=>`${fmtN(n)} ${w}${n===1?'':'s'}`;const say=[q(c.terms,'new term'),q(c.defs,'new definition'),q(c.links,'new link')];if(c.updated)say.push(q(c.updated,'updated definition'));
+ let msg=`This file adds ${say.join(', ')}. Nothing is deleted.`;if(c.kept)msg+=` For ${q(c.kept,'term')}, the wording differs from yours. Yours stays on the page, and the other wording is stored with it.`;if(c.gone)msg+=` The file marks ${q(c.gone,'term')} as deleted. Nothing marked that way is removed here.`;msg+=' You can undo this import.';
+ if(!(await confirmBox('Import this lexicon file?',msg,'Import')))return;const before=JSON.stringify(LEX);
+ try{localStorage.removeItem(LEX_PREV);localStorage.setItem(LEX_KEY,JSON.stringify(N))}catch(_){try{localStorage.setItem(LEX_KEY,before)}catch(e){}toast('There is not enough room in this browser to save the import. Nothing was changed.');return}
+ let undo=true;try{localStorage.setItem(LEX_PREV,before)}catch(_){undo=false}lxApplyNew(N);toast(undo?'Import complete. To undo it, choose Import again.':'Import complete. This browser had no room to keep an undo copy.')}
+async function lxImport(){if(!can('glossary-edit')){openPlans('glossary-edit');return}if(!(await lxLeaveOk()))return;let prev=null;try{prev=localStorage.getItem(LEX_PREV)}catch(_){}
+ if(!prev){$('#lxFile').click();return}
+ const d=document.createElement('div');d.className='cfm';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Import a lexicon file');
+ d.innerHTML='<div class="cfmcard"><h3>Import a lexicon file</h3><p class="muted">Choose a file to add its entries, or undo your last import. Undo also removes Lexicon changes you made after that import.</p><div class="actions" style="justify-content:flex-end;flex-wrap:wrap"><button class="btn" data-li="x">Cancel</button><button class="btn" data-li="undo">Undo last import</button><button class="btn primary" data-li="file">Choose a file</button></div></div>';
+ document.body.appendChild(d);const close=()=>{d.remove();document.removeEventListener('keydown',kd,true)};const kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);
+ d.onclick=e=>{const b=e.target.closest('[data-li]');if(e.target===d||(b&&b.dataset.li==='x'))close();else if(b&&b.dataset.li==='file'){close();$('#lxFile').click()}
+  else if(b){close();try{const o=JSON.parse(prev);localStorage.setItem(LEX_KEY,prev);localStorage.removeItem(LEX_PREV);lxApplyNew(o);toast('The last import was undone.')}catch(_){toast('The import could not be undone.')}}};d.querySelector('[data-li="file"]').focus()}
+$('#lxExport').addEventListener('click',lxExport);$('#lxImport').addEventListener('click',lxImport);
+$('#lxFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)lxImportFile(f)});
+
 /* ============ Lexicon term miner: find new terms for a sector or subsector, skip existing ones, review, define, publish ============ */
 const MINE_SEEDS={'Information Technology':['Shift-left support','Knowledge-centered service','Observability','Site reliability engineering','Error budget','Change advisory board','Configuration drift','Runbook automation','Mean time to restore','Incident swarming','Toil','Service mesh','Golden signals','Blameless postmortem','Platform team','Experience level agreement','Digital employee experience','AIOps','Major incident bridge','Service dependency map','Incident'],
  'Service desk':['Ticket deflection','First contact resolution','Swarming support','Tier zero support','Walk-up service bar'],'Cybersecurity':['Zero trust','Security incident','Vulnerability window','Privileged access review','Threat intelligence feed'],'Cloud and infrastructure':['FinOps','Cloud landing zone','Infrastructure as code','Capacity headroom','Right-sizing'],
@@ -3586,6 +3633,8 @@ const CHANGELOG=[
   ['improvement','Home','LEO now greets you by name on the Home page.','all'],
   ['feature','Home','What’s new: announcements about updates, new features and news.','all'],
   ['improvement','Navigation','Pages now fade in gently. Admins can adjust the effect and its speed.','all']]},
+ {v:'0.95.028',d:'Dec 28, 2026',items:[['improvement','Second Brain','The LEO companion button now stays visible on the map: the Dots side panel and reader stop above it, and hover cards move out of its way.','all']]},
+ {v:'0.95.027',d:'Dec 27, 2026',items:[['feature','Lexicon','Export the Lexicon to a file, or import one from the BPS Library. An import only adds: your own definitions stay, a different wording is stored beside yours, and the last import can be undone.','staff']]},
  {v:'0.95.026',d:'Dec 27, 2026',items:[['improvement','Second Brain','The map now re-centers in the space you can see whenever that space changes: resizing the window, or opening and closing Contents, the side panel or the reader. A selected dot stays centered, and zoomed Rings, Orbit and Hex views stay centered too.','all']]},
  {v:'0.95.025',d:'Dec 27, 2026',items:[['improvement','Second Brain','Dots is now the default layout on the Second Brain page. Rings, Orbit and Hex map are still one click away under Layout.','all']]},
  {v:'0.95.024',d:'Dec 27, 2026',items:[['feature','Second Brain','Dots gets more ways to explore: an optional 3D view that slowly spins (drag to turn it), Lexicon term tags on statements with a term panel showing where each term is used most, back and forward through where you have been, keyboard shortcuts, legend filters, related areas and sources in the side panel, and richer hover cards.','all']]},
@@ -3612,7 +3661,7 @@ const CHANGELOG=[
  {v:'0.95.002',d:'Nov 29, 2026',items:[['feature','Concept Explorer','Search a concept and explore its satellites in a honeycomb.','all']]},
  {v:'0.95.001',d:'Nov 29, 2026',items:[['feature','Sectors','Industry sectors and subsectors, each with ontology maps at levels 0 to 3.','all'],['feature','Store','Sector packs you can buy (test mode).','all'],['feature','Admin','View as any tier, and set which tier unlocks each capability.','staff'],['improvement','Navigation','A Back button across the app.','all']]}];
 CHANGELOG.sort((a,b)=>b.v.localeCompare(a.v,undefined,{numeric:true}));CHANGELOG.forEach(r=>r.items=r.items.map((x,n)=>({id:r.v+'.'+n,t:x[0],area:x[1],text:x[2],aud:x[3]})));
-const APP_VER='0.95.026';
+const APP_VER='0.95.028';
 const ANN_SEED=[{id:'a4',title:'Meet the Lexicon',type:'feature',ver:'0.95.007',date:'Nov 30, 2026',pin:true,aud:0,live:true,src:['0.95.007.0','0.95.007.1'],body:'The Glossary is now the Lexicon. It opens on a mind map, so you can see broader, narrower and related terms at a glance. Click any term to move to it, or switch to the list to search.'},
  {id:'a3',title:'Resizable LEO window',type:'improvement',ver:'0.95.006',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.006.0'],body:'Drag any edge or corner of the LEO window to make it the size you want. It remembers your choice.'},
  {id:'a2',title:'Start a consultation with LEO',type:'feature',ver:'0.95.003',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.003.0'],body:'Tell LEO what brings you in today. It walks you through listen, analyze, probe, solve and treat, and ends with a consult note you can copy.'},
@@ -3999,4 +4048,4 @@ document.fonts&&document.fonts.ready.then(()=>{drawBrain();drawPulse()});
 })();
 </script>
 
-</html>
+</body></html>
