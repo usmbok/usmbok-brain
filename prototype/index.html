@@ -855,7 +855,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
     <span class="demochip" id="demoChip" hidden title="You are viewing the shared demo at Level 1">Demo · Level 1</span>
     <button class="iconbtn annbell" id="annBell" aria-haspopup="dialog" aria-expanded="false" aria-controls="annPop" title="What's new" aria-label="What's new"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="annn" id="annN" hidden></span></button>
     <div class="annpop" id="annPop" role="dialog" aria-label="What's new" hidden></div>
-    <span class="appver" id="appVer" title="Prototype version">v0.95.028</span>
+    <span class="appver" id="appVer" title="Prototype version">v0.95.029</span>
   </header>
 
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle"><div class="gatecard" id="gateCard"><p class="faint" style="margin:0">Checking access…</p></div></div>
@@ -914,7 +914,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
             <div class="seg" id="segOrient"><button data-v="all" aria-pressed="true">All</button><button data-v="out" aria-pressed="false">Outside-In</button><button data-v="in" aria-pressed="false">Inside-Out</button></div></div>
           <div class="cgroup"><span class="lbl">Status</span><div id="legend"></div></div>
           <div class="cgroup"><span class="lbl">Connectors</span><div id="cosCard"></div></div>
-          <div class="cgroup"><span class="lbl">Domains</span><div id="domlist"></div>
+          <div class="cgroup"><span class="lbl">Domains <span class="faint" style="text-transform:none;letter-spacing:0;font-weight:400">· real / all statements</span></span><div id="domlist"></div>
             <button class="btn small" id="addDomain">+ Add a domain</button>
             <span class="faint" style="font-size:12px">Domains and areas are rows in a table, so a new one slots in and the layout rebalances.</span></div>
         </aside>
@@ -938,7 +938,7 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
           <button class="battn-tab" id="bAttnTab" aria-expanded="false" aria-controls="bAttn">Needs attention</button>
           <aside class="overlay battn" id="bAttn" hidden aria-label="Areas needing attention"><div class="ph"><h3>Needs attention</h3><button class="iconbtn" id="bAttnClose" aria-label="Close">✕</button></div><div class="list" id="bAttnBody"></div></aside>
           <div class="overlay ov-zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button><button id="rotL" aria-label="Rotate left">↺</button><button id="rotR" aria-label="Rotate right">↻</button><button id="zReset" aria-label="Reset view" style="font-size:12px">⟲</button></div>
-          <div class="overlay ov-time"><button class="btn small" id="play" aria-label="Replay the canon over time">▶ Replay</button><input type="range" id="time" min="2009" max="2026.91" step="0.05" value="2026.91" aria-label="Canon as of date"><span class="when" id="when"></span></div>
+          <div class="overlay ov-time"><button class="btn small" id="play" aria-label="Replay the canon over time">▶ Replay</button><input type="range" id="time" min="2009" max="2027" step="0.01" value="2027" aria-label="Canon as of date"><span class="when" id="when"></span></div>
         </div>
       </div>
     </section>
@@ -1168,7 +1168,8 @@ body.on-leo #leoFab,body.on-leo #leo{display:none!important}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const rnd=mulberry32(20261129);
-const NOW=2026.91;
+/* The map's 'now' is the date of the newest change-log entry, so it moves with every release */
+const NOW=(()=>{const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];let best=0;try{const src=(document.currentScript&&document.currentScript.textContent)||'';for(const m of src.matchAll(/\{v:'\d+\.\d+\.\d+',d:'([A-Z][a-z]{2}) (\d{1,2}), (\d{4})'/g)){const mi=M.indexOf(m[1]);if(mi>=0)best=Math.max(best,+m[3]+(mi+(+m[2]-.5)/31)/12)}}catch(_){}if(best)return best;const d=new Date();return d.getFullYear()+(d.getMonth()+(d.getDate()-.5)/31)/12})();
 let viewNow='command';
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fmtY=y=>MON[Math.min(11,Math.floor((y%1)*12))]+' '+Math.floor(y);
@@ -1708,10 +1709,10 @@ function renderDotPanel(){const n=G.sel,el=$('#dotPanel');renderToc();if(!n){el.
  const crumbs=dotPath(n).map((x,i,a)=>i<a.length-1?`<button class="dotcr" data-dotk="${x.key}">${esc(x.kind==='hub'?'Whole map':x.kind==='dom'?domains[x.di].code:x.kind==='area'?areas[x.ai].id:x.lab)}</button><span class="faint">›</span>`:`<span>${esc(x.kind==='stmt'?sid(x.si):x.kind==='dom'?domains[x.di].code:x.kind==='area'?areas[x.ai].id:x.lab)}</span>`).join('');
  let h='',kids=[],rel=[];
  if(n.kind==='dom'){const d=domains[n.di],tot=d.areas.reduce((m,ai)=>m+areas[ai].stmts.length,0);
-  h=`<div class="doteb"><i style="background:${graphPal(false).dom(n.di)}"></i>Domain · ${d.orient==='in'?'Inside-Out':d.orient==='out'?'Outside-In':'Orientation not set'}</div><h3>${d.code} ${esc(d.name)}</h3><div class="dotstats"><span><b>${d.areas.length}</b> areas</span><span><b>${fmtN(tot)}</b> statements</span></div><button class="btn dotgo" data-dotk="${G.byKey['a'+d.areas[0]]?G.byKey['a'+d.areas[0]].key:''}">Start with ${areas[d.areas[0]].id} →</button>`;
-  kids=d.areas.map(ai=>G.byKey['a'+ai]).filter(Boolean);h+=`<div class="dotsec"><span>Knowledge areas</span><span>${kids.length}</span></div>`+kids.map(k=>dotRow(k,fmtN(areas[k.ai].stmts.length))).join('')}
+  h=`<div class="doteb"><i style="background:${graphPal(false).dom(n.di)}"></i>Domain · ${d.orient==='in'?'Inside-Out':d.orient==='out'?'Outside-In':'Orientation not set'}</div><h3>${d.code} ${esc(d.name)}</h3><div class="dotstats"><span><b>${d.areas.length}</b> areas</span><span><b>${fmtN(d.areas.reduce((m,ai)=>m+realCount(areas[ai].stmts),0))}</b> real statements</span><span class="faint">${fmtN(tot)} with placeholders</span></div><button class="btn dotgo" data-dotk="${G.byKey['a'+d.areas[0]]?G.byKey['a'+d.areas[0]].key:''}">Start with ${areas[d.areas[0]].id} →</button>`;
+  kids=d.areas.map(ai=>G.byKey['a'+ai]).filter(Boolean);h+=`<div class="dotsec"><span>Knowledge areas</span><span>real / all</span></div>`+kids.map(k=>dotRow(k,fmtN(realCount(areas[k.ai].stmts))+' / '+fmtN(areas[k.ai].stmts.length))).join('')}
  else if(n.kind==='area'){const a=areas[n.ai],S=areaStats(n.ai,B.t);
-  h=`<div class="doteb"><i style="background:${graphPal(false).dom(n.di)}"></i>Knowledge area · ${domains[a.d].code} ${esc(domains[a.d].short)}</div><h3>${a.id} ${esc(a.name)}</h3><div class="dotstats"><span><b>${fmtN(S.tot)}</b> statements</span><span><b>${S.c[3]}</b> stale</span><span><b>${S.c[1]+S.c[2]}</b> draft or in review</span></div><div class="dotbtns"><button class="btn dotgo" data-dotread="${n.ai}">Read the area →</button><button class="btn small" data-dotopen="1">Open in drawer</button></div>`;
+  h=`<div class="doteb"><i style="background:${graphPal(false).dom(n.di)}"></i>Knowledge area · ${domains[a.d].code} ${esc(domains[a.d].short)}</div><h3>${a.id} ${esc(a.name)}</h3><div class="dotstats"><span><b>${fmtN(realCount(a.stmts))}</b> real statements</span><span class="faint">${fmtN(S.tot)} with placeholders</span><span><b>${S.c[3]}</b> stale</span><span><b>${S.c[1]+S.c[2]}</b> draft or in review</span></div><div class="dotbtns"><button class="btn dotgo" data-dotread="${n.ai}">Read the area →</button><button class="btn small" data-dotopen="1">Open in drawer</button></div>`;
   kids=[...n.nb].filter(x=>x.kind==='stmt');h+=`<div class="dotsec"><span>Sample statements on the map</span><span>${kids.length}</span></div>`+kids.map(k=>dotRow(k)).join('');
   const tc=new Map();a.stmts.slice(0,80).forEach(si=>termsIn(si).forEach(t=>tc.set(t,(tc.get(t)||0)+1)));const tt=[...tc].sort((x,y)=>y[1]-x[1]).slice(0,10);
   if(tt.length)h+=`<div class="dotsec"><span>Terms used most here</span><span>${tt.length}</span></div><div class="dotchips">${tt.map(([t,c])=>`<button class="dotchip" data-dott="${t}">${esc(TERMS[t].name)} <span class="faint">${c}</span></button>`).join('')}</div>`;
@@ -1833,14 +1834,17 @@ function syncBrainControls(){const gr=B.mode==='graph';$('#dotNav').hidden=!gr;$
 function renderLegend(){const c=[0,0,0,0,0];for(let i=0;i<st.area.length;i++){const s=statusAt(i,B.t);if(s>=0)c[s]++}
  $('#legend').innerHTML=STATUS.map((s,k)=>`<button class="legend-row" data-s="${k}" aria-pressed="${!!B.statusOn[k]}"><span class="sw" style="background:${SC[k]}"></span>${s.l}<span class="n">${fmtN(c[k])}</span></button>`).join('')}
 $('#legend').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const k=+b.dataset.s;B.statusOn[k]=B.statusOn[k]?0:1;renderLegend();drawBrain()});
-function renderDomList(){$('#domlist').innerHTML=domains.map((d,di)=>`<button class="legend-row dom-row" data-d="${di}" aria-pressed="${domOk(d)}"><span class="sw" style="background:${d.color}"></span><span class="mono" style="font-size:12px">${d.code}</span> ${esc(d.short)}<span class="n">${fmtN(d.areas.reduce((n,ai)=>n+areas[ai].stmts.length,0))}</span></button>`).join('')}
+function renderDomList(){$('#domlist').innerHTML=domains.map((d,di)=>`<button class="legend-row dom-row" data-d="${di}" aria-pressed="${domOk(d)}"><span class="sw" style="background:${d.color}"></span><span class="mono" style="font-size:12px">${d.code}</span> ${esc(d.short)}<span class="n" title="Real statements / all statements, including placeholders"><b>${fmtN(d.areas.reduce((n,ai)=>n+realCount(areas[ai].stmts),0))}</b> / ${fmtN(d.areas.reduce((n,ai)=>n+areas[ai].stmts.length,0))}</span></button>`).join('')}
 $('#domlist').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)focusDomain(+b.dataset.d)});
 function runSearch(q){q=q.trim();if(!q){B.mask=null;$('#bsearchInfo').textContent='';drawBrain();return}
  const ql=q.toLowerCase();const m=new Uint8Array(st.area.length);let n=0;const isId=/^usm\d/i.test(q);
  for(let i=0;i<st.area.length;i++){const hit=isId?sid(i).toLowerCase().startsWith(ql):stmtText(i).toLowerCase().includes(ql);if(hit){m[i]=1;n++}}
  B.mask=m;$('#bsearchInfo').textContent=`${fmtN(n)} matching statements highlighted`;drawBrain();return n}
 let sT;$('#bsearch').addEventListener('input',e=>{clearTimeout(sT);sT=setTimeout(()=>runSearch(e.target.value),200)});
-const timeEl=$('#time');function setTime(t){B.t=t;timeEl.value=t;let n=0;for(let i=0;i<st.area.length;i++)if(st.created[i]<=t)n++;$('#when').textContent=`${fmtY(t)} · ${fmtN(n)} statements`;renderLegend();drawBrain()}
+const timeEl=$('#time');timeEl.max=NOW;timeEl.value=NOW;
+const isReal=i=>!!(st.src[i]||bookFor(i));
+function realCount(list){let r=0;for(const i of list)if(isReal(i))r++;return r}
+function setTime(t){B.t=t;timeEl.value=t;let r=0,n=0;for(let i=0;i<st.area.length;i++)if(st.created[i]<=t){n++;if(isReal(i))r++}const w=$('#when');w.innerHTML=`${fmtY(t)} · <b>${fmtN(r)}</b> real · ${fmtN(n-r)} placeholder`;w.title=`${fmtN(r)} statements have real wording (from the Guide or accepted in this session). ${fmtN(n-r)} are generated placeholders that show how the map handles a full library.`;renderLegend();renderDomList();drawBrain()}
 timeEl.addEventListener('input',()=>setTime(+timeEl.value));
 let playing=0;$('#play').onclick=()=>{if(playing){cancelAnimationFrame(playing);playing=0;$('#play').textContent='▶ Replay';return}let t=2009;$('#play').textContent='❚❚ Pause';const step=()=>{t+=.06;if(t>=NOW){setTime(NOW);playing=0;$('#play').textContent='▶ Replay';return}setTime(t);playing=requestAnimationFrame(step)};playing=requestAnimationFrame(step)};
 let added=0;$('#addDomain').onclick=()=>{if(added>=3){toast('Three new domains is enough for a demo.');return}const n=10+added;added++;
@@ -1878,7 +1882,7 @@ function openArea(ai){B.selArea=ai;B.sel=null;B.selDom=null;drawBrain();const a=
  openDrawer(`<div class="eyebrow">Knowledge area · ${d.code}</div><h2>${a.id} ${esc(a.name)}</h2>`,
  `<div class="chips"><button class="chip" data-dom="${d.idx}" style="border-color:${d.color}">${d.code} ${esc(d.name)}</button><span class="pill">${d.orient==='in'?'Inside-Out':'Outside-In'}</span></div>
  <div class="bar">${S.c.map((n,k)=>`<span style="width:${100*n/Math.max(1,S.tot)}%;background:${SC[k]}"></span>`).join('')}</div>
- <dl class="kv">${STATUS.map((s,k)=>`<dt>${s.l}</dt><dd class="mono">${fmtN(S.c[k])}</dd>`).join('')}<dt>From the 2026 Guide</dt><dd class="mono">${bookN}</dd></dl>
+ <dl class="kv">${STATUS.map((s,k)=>`<dt>${s.l}</dt><dd class="mono">${fmtN(S.c[k])}</dd>`).join('')}<dt>From the 2026 Guide</dt><dd class="mono">${bookN}</dd><dt>Real statements</dt><dd class="mono">${fmtN(realCount(a.stmts))}</dd><dt>Placeholders</dt><dd class="mono">${fmtN(a.stmts.length-realCount(a.stmts))}</dd></dl>
  <div class="dsec"><h4>Statements · click a dot</h4><canvas class="minigrid" id="mini" data-area="${ai}"></canvas></div>
  <div class="dsec"><h4>Gaps flagged (sample)</h4><ul style="margin:0;padding-left:18px;font-size:13px"><li>${S.c[3]} statements not reviewed since 2022</li><li>${oldDrafts} drafts or reviews open longer than 5 months</li><li>${2+ai%4} research sources mined but not yet linked to this area</li><li>${S.c[4]} superseded statements still cited by an offering</li></ul></div>
  <div class="dsec"><h4>Core concepts</h4><div class="chips">${conc.map(t=>`<button class="chip" data-term="${t}">${esc(TERMS[t].name)}</button>`).join('')}</div></div>
@@ -3633,6 +3637,7 @@ const CHANGELOG=[
   ['improvement','Home','LEO now greets you by name on the Home page.','all'],
   ['feature','Home','What’s new: announcements about updates, new features and news.','all'],
   ['improvement','Navigation','Pages now fade in gently. Admins can adjust the effect and its speed.','all']]},
+ {v:'0.95.029',d:'Dec 28, 2026',items:[['improvement','Second Brain','The Replay bar now ends on the date of the latest update and counts real statements separately from generated placeholders. Domain and area totals show real statements too.','all']]},
  {v:'0.95.028',d:'Dec 28, 2026',items:[['improvement','Second Brain','The LEO companion button now stays visible on the map: the Dots side panel and reader stop above it, and hover cards move out of its way.','all']]},
  {v:'0.95.027',d:'Dec 27, 2026',items:[['feature','Lexicon','Export the Lexicon to a file, or import one from the BPS Library. An import only adds: your own definitions stay, a different wording is stored beside yours, and the last import can be undone.','staff']]},
  {v:'0.95.026',d:'Dec 27, 2026',items:[['improvement','Second Brain','The map now re-centers in the space you can see whenever that space changes: resizing the window, or opening and closing Contents, the side panel or the reader. A selected dot stays centered, and zoomed Rings, Orbit and Hex views stay centered too.','all']]},
@@ -3661,7 +3666,7 @@ const CHANGELOG=[
  {v:'0.95.002',d:'Nov 29, 2026',items:[['feature','Concept Explorer','Search a concept and explore its satellites in a honeycomb.','all']]},
  {v:'0.95.001',d:'Nov 29, 2026',items:[['feature','Sectors','Industry sectors and subsectors, each with ontology maps at levels 0 to 3.','all'],['feature','Store','Sector packs you can buy (test mode).','all'],['feature','Admin','View as any tier, and set which tier unlocks each capability.','staff'],['improvement','Navigation','A Back button across the app.','all']]}];
 CHANGELOG.sort((a,b)=>b.v.localeCompare(a.v,undefined,{numeric:true}));CHANGELOG.forEach(r=>r.items=r.items.map((x,n)=>({id:r.v+'.'+n,t:x[0],area:x[1],text:x[2],aud:x[3]})));
-const APP_VER='0.95.028';
+const APP_VER='0.95.029';
 const ANN_SEED=[{id:'a4',title:'Meet the Lexicon',type:'feature',ver:'0.95.007',date:'Nov 30, 2026',pin:true,aud:0,live:true,src:['0.95.007.0','0.95.007.1'],body:'The Glossary is now the Lexicon. It opens on a mind map, so you can see broader, narrower and related terms at a glance. Click any term to move to it, or switch to the list to search.'},
  {id:'a3',title:'Resizable LEO window',type:'improvement',ver:'0.95.006',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.006.0'],body:'Drag any edge or corner of the LEO window to make it the size you want. It remembers your choice.'},
  {id:'a2',title:'Start a consultation with LEO',type:'feature',ver:'0.95.003',date:'Nov 30, 2026',pin:false,aud:0,live:true,src:['0.95.003.0'],body:'Tell LEO what brings you in today. It walks you through listen, analyze, probe, solve and treat, and ends with a consult note you can copy.'},
@@ -4021,7 +4026,7 @@ annBadge();
 readColors();buildGlossary();buildAreaConcepts();seedSources();
 renderSkills();renderRoutines();renderCal();renderInbox();renderActivity();renderLegend();renderDomList();syncBrainControls();setTime(NOW);refreshCC();
 applyRole();capStyle();loadLayoutPrefs();const startV=location.hash.slice(1);go(VIEWS.includes(startV)&&startV!=='concept'?startV:'home');
-fetch('book.json').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;BOOK=j;buildGlossary();buildAreaConcepts();sources.forEach((s,k)=>{if(s.cands.length&&s.status!=='reviewed')s.cands=mkCands(s,s.n,900+k)});refreshCC();if(viewNow==='glossary')renderGlossary();if(viewNow==='research')renderResearch()}).catch(()=>{});
+fetch('book.json').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;BOOK=j;setTime(B.t);buildGlossary();buildAreaConcepts();sources.forEach((s,k)=>{if(s.cands.length&&s.status!=='reviewed')s.cands=mkCands(s,s.n,900+k)});refreshCC();if(viewNow==='glossary')renderGlossary();if(viewNow==='research')renderResearch()}).catch(()=>{});
 document.fonts&&document.fonts.ready.then(()=>{drawBrain();drawPulse()});
 
 /* themed dropdown: replaces every native <select> popup, including selects added later */

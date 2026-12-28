@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.95.029 (Dec 28, 2026)
+- Second Brain: the Replay bar ends on the date of the newest change-log entry instead of a fixed Nov 2026, and counts real statements (Guide wording or accepted in the session) separately from generated placeholders. Domain and area totals in the sidebar, Dots side panel and area drawer show real statements too.
+
 ## v0.95.028 (Dec 28, 2026)
 - Second Brain: the LEO companion button stays visible on the map. The Dots side panel and reader stop above it, and hover cards move out of its way.
 
